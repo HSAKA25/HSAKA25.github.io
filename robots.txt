@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hsaka25.github.io/sitemap.xml
+
