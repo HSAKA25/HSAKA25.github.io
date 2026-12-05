@@ -1,6 +1,6 @@
 /* script.js — page logic for hsaka25.github.io: config block (EMAIL, LINKEDIN_URL, FORMSPREE_ENDPOINT, RESUME_PATH,
    Play Store and repo links), PROJECTS and SKILLS data, and all UI modules (config, projects, skills, theme, resume,
-   navigation & drawer, copy/share, contact form, typewriter, scroll reveal). Loaded with defer from index.html. */
+   navigation & drawer, copy/share, contact form, scroll reveal). Loaded with defer from index.html. */
     /**
      * ==========================================================================
      * 1. SINGLE PORTFOLIO CONFIGURATION BLOCK
@@ -30,8 +30,8 @@
 
     /**
      * ==========================================================================
-     * 2. PROJECT DATA (single source of truth for the project cards)
-     *    rgb: two "r, g, b" accent colours for the generated cover.
+     * 2. PROJECT DATA (single source of truth for the project rows)
+     *    tone: colour family of the flat cover block (featured rows only; see .tone-* in style.css).
      *    image: optional screenshot; shown only if the file actually loads.
      * ==========================================================================
      */
@@ -43,9 +43,9 @@
         featured: true,
         categories: ['android', 'web'],
         domain: 'Full-Stack Web & Native Android Rebuild',
-        status: { label: 'Published on Google Play', tone: 'accent' },
+        status: 'Published on Google Play',
         note: 'IEEE paper in progress',
-        rgb: ['16, 185, 129', '132, 204, 22'],
+        tone: 'vermilion',
         kpis: [
           { value: 'Google Play', label: 'Published' },
           { value: 'IEEE Paper', label: 'In progress' }
@@ -56,8 +56,8 @@
         image: 'assets/projects/grocify.png',
         imageAlt: 'Grocify smart inventory management platform',
         links: [
-          { id: 'playstore-grocify-link', href: PLAY_STORE_GROCIFY_URL, label: 'Get it on Google Play', icon: 'play', primary: true },
-          { id: 'repo-grocify-link', href: REPO_GROCIFY, label: 'View Grocify Source', icon: 'github' }
+          { id: 'playstore-grocify-link', href: PLAY_STORE_GROCIFY_URL, label: 'Get it on Google Play', primary: true },
+          { id: 'repo-grocify-link', href: REPO_GROCIFY, label: 'View Grocify Source' }
         ]
       },
       {
@@ -67,8 +67,8 @@
         featured: true,
         categories: ['android'],
         domain: 'Native Android Application',
-        status: { label: 'Android App', tone: 'info' },
-        rgb: ['56, 189, 248', '99, 102, 241'],
+        status: 'Android App',
+        tone: 'umber',
         kpis: [
           { value: '10 Tracks', label: 'Programming Languages' },
           { value: 'Firebase', label: 'Auth + Firestore' }
@@ -79,7 +79,7 @@
         image: 'assets/projects/quizzai.png',
         imageAlt: 'QuizzAI Android application',
         links: [
-          { id: 'repo-quizzai-link', href: REPO_QUIZZAI, label: 'View QuizzAI Source', icon: 'github' }
+          { id: 'repo-quizzai-link', href: REPO_QUIZZAI, label: 'View QuizzAI Source' }
         ]
       },
       {
@@ -88,8 +88,7 @@
         monogram: 'TF',
         categories: ['android'],
         domain: 'Android Application',
-        status: { label: 'Mobile Productivity', tone: 'info' },
-        rgb: ['45, 212, 191', '14, 165, 233'],
+        status: 'Mobile Productivity',
         kpis: [
           { value: 'Google Auth', label: 'One-Tap Sign-In' },
           { value: 'Firestore', label: 'Real-Time Cloud Sync' }
@@ -100,7 +99,7 @@
         image: 'assets/projects/taskflow.png',
         imageAlt: 'TaskFlow Android productivity application',
         links: [
-          { id: 'repo-taskflow-link', href: REPO_TASKFLOW, label: 'View TaskFlow Source', icon: 'github' }
+          { id: 'repo-taskflow-link', href: REPO_TASKFLOW, label: 'View TaskFlow Source' }
         ]
       },
       {
@@ -109,8 +108,7 @@
         monogram: 'LF',
         categories: ['web'],
         domain: 'Full-Stack Web Development',
-        status: { label: 'Campus Utility', tone: 'info' },
-        rgb: ['236, 72, 153', '251, 146, 60'],
+        status: 'Campus Utility',
         kpis: [
           { value: '3 States', label: 'Lost · Found · Claimed' },
           { value: 'Location', label: 'Labs, Library, Blocks' }
@@ -121,7 +119,7 @@
         image: 'assets/projects/lost-found.png',
         imageAlt: 'Smart College Lost and Found web portal',
         links: [
-          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source', icon: 'github' }
+          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source' }
         ]
       }
     ];
@@ -129,19 +127,18 @@
     /**
      * ==========================================================================
      * 2b. SKILLS DATA (single source of truth for the Core stack, Core languages,
-     *     and domain cards). No proficiency levels by design.
-     *     accent: emerald | cyan | amber (domain colour)
+     *     and domain groups). No proficiency levels by design.
      * ==========================================================================
      */
     const SKILLS = {
       core: ['Java', 'Android Studio', 'MVVM', 'Firebase', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'SQL'],
       languages: ['Java', 'Python', 'JavaScript (ES6+)', 'C', 'SQL'],
       domains: [
-        { title: 'Android Development', accent: 'emerald', icon: 'phone', tags: ['Java', 'Android Studio', 'MVVM Architecture', 'Material Design 3', 'Firebase Auth', 'Google Play Console'] },
-        { title: 'Full-Stack & Web', accent: 'cyan', icon: 'code', tags: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Dialogflow Webhooks'] },
-        { title: 'Prompt Engineering & AI Tools', accent: 'amber', icon: 'prompt', tags: ['Prompt Engineering', 'Dialogflow', 'Conversational Chatbots', 'NumPy', 'Pandas', 'scikit-learn'] },
-        { title: 'Databases & Cloud', accent: 'cyan', icon: 'database', tags: ['MongoDB', 'Cloud Firestore', 'Firebase', 'MySQL'] },
-        { title: 'Tools & Platforms', accent: 'emerald', icon: 'git', tags: ['Git', 'GitHub', 'Google Colab', 'Netlify', 'GitHub Pages'] }
+        { title: 'Android Development', tags: ['Java', 'Android Studio', 'MVVM Architecture', 'Material Design 3', 'Firebase Auth', 'Google Play Console'] },
+        { title: 'Full-Stack & Web', tags: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Dialogflow Webhooks'] },
+        { title: 'Prompt Engineering & AI Tools', tags: ['Prompt Engineering', 'Dialogflow', 'Conversational Chatbots', 'NumPy', 'Pandas', 'scikit-learn'] },
+        { title: 'Databases & Cloud', tags: ['MongoDB', 'Cloud Firestore', 'Firebase', 'MySQL'] },
+        { title: 'Tools & Platforms', tags: ['Git', 'GitHub', 'Google Colab', 'Netlify', 'GitHub Pages'] }
       ],
       // Project stacks list Firebase by product name, so these entries count as "Firebase" when matching.
       aliases: { firebase: ['Firebase Auth', 'Cloud Firestore'] }
@@ -296,47 +293,41 @@
        * ========================================================================
        */
       const CATEGORY_LABELS = { all: 'all', android: 'Android', web: 'Web' };
-      const ICONS = {
-        github: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>',
-        play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.793 12 3.61 22.186a1.97 1.97 0 01-.61-1.428V3.242c0-.555.226-1.056.609-1.428zm11.602 11.604l2.259 2.259-11.832 6.832 9.573-9.091zm0-2.836L5.638 1.491l11.832 6.832-2.259 2.259zm1.414 1.418l3.966 2.29a1.503 1.503 0 010 2.604l-3.966 2.29-2.076-2.076 2.076-2.076z"/></svg>'
-      };
-      const TONE_CLASS = { accent: '', info: ' info', amber: ' amber' };
 
-      const renderProjectCard = (p, index) => {
+      const renderProjectRow = (p, index) => {
         const cats = p.categories.map((c) => CATEGORY_LABELS[c] || c).join(' · ');
-        const kpis = p.kpis.map((k) => `<li class="cover-kpi"><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></li>`).join('');
-        const stack = p.stack.map((s) => `<li class="stack-badge">${esc(s)}</li>`).join('');
+        const facts = p.kpis.map((k) => `<li><strong>${esc(k.value)}</strong> <span>${esc(k.label)}</span></li>`).join('');
+        const stack = p.stack.map((s) => `<li>${esc(s)}</li>`).join('');
         const links = p.links.map((l) => `
-          <a href="${esc(l.href)}" id="${esc(l.id)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm ${l.primary ? 'btn-primary' : 'btn-secondary'}">
-            ${ICONS[l.icon] || ''}<span>${esc(l.label)}</span><span class="visually-hidden"> (opens in a new tab)</span>
-          </a>`).join('');
+          <a href="${esc(l.href)}" id="${esc(l.id)}" target="_blank" rel="noopener noreferrer" class="text-link project-link${l.primary ? ' is-primary' : ''}">${esc(l.label)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> &nearr;</span></a>`).join('');
         const photo = p.image
-          ? `<img class="project-photo" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" width="1200" height="675" loading="lazy" decoding="async">`
+          ? `<img class="project-photo" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" width="1200" height="675"${p.featured ? ' loading="lazy"' : ''} decoding="async">`
           : '';
+        const cover = p.featured
+          ? `<div class="project-cover tone-${esc(p.tone || 'vermilion')}">
+              <div class="cover-art">
+                <span class="cover-mono" aria-hidden="true">${esc(p.monogram)}</span>
+                <ul class="cover-facts" role="list">${facts}</ul>
+              </div>
+              ${photo}
+            </div>`
+          : `<div class="project-cover">${photo}</div>`;
         const delay = (index % 2) * 90;
 
         return `
-          <article class="project-card glass lift reveal${p.featured ? ' is-featured' : ''}" id="project-${esc(p.key)}" data-categories="${esc(p.categories.join(' '))}" style="--p1: ${esc(p.rgb[0])}; --p2: ${esc(p.rgb[1])}; --d: ${delay}ms;" aria-labelledby="project-${esc(p.key)}-title">
-            <div class="project-cover">
-              <div class="cover-art" aria-hidden="true">
-                <div class="cover-top">
-                  <span class="cover-index">${String(index + 1).padStart(2, '0')}</span>
-                  <span class="cover-cats">${esc(cats)}</span>
-                </div>
-                <span class="cover-mono">${esc(p.monogram)}</span>
-                <ul class="cover-kpis">${kpis}</ul>
-              </div>
-              ${photo}
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-domain">${esc(p.domain)}</span>
+          <article class="project-row reveal${p.featured ? ' is-featured' : ''}" id="project-${esc(p.key)}" data-categories="${esc(p.categories.join(' '))}" style="--d: ${delay}ms;" aria-labelledby="project-${esc(p.key)}-title">
+            <span class="project-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+            <div class="project-main">
+              <p class="project-meta">
+                <span class="project-cats">${esc(cats)}</span>
                 <span class="project-pills">
-                  <span class="status-pill${TONE_CLASS[p.status.tone] || ''}">${esc(p.status.label)}</span>
-                  ${p.note ? `<span class="status-pill quiet">${esc(p.note)}</span>` : ''}
+                  <span class="project-status">${esc(p.status)}</span>
+                  ${p.note ? `<span class="project-note">${esc(p.note)}</span>` : ''}
                 </span>
-              </div>
+              </p>
               <h3 class="project-heading" id="project-${esc(p.key)}-title">${esc(p.name)}</h3>
+              <p class="project-domain">${esc(p.domain)}</p>
+              ${p.featured ? '' : `<ul class="project-facts" role="list">${facts}</ul>`}
               <dl class="project-case">
                 <div>
                   <dt class="case-label">Problem</dt>
@@ -350,6 +341,7 @@
               <ul class="project-stack-list" role="list" aria-label="${esc(p.name)} tech stack">${stack}</ul>
               <div class="project-links">${links}</div>
             </div>
+            ${cover}
           </article>`;
       };
 
@@ -358,7 +350,7 @@
 
       safe('projects', () => {
         if (!projectsList) return;
-        projectsList.innerHTML = PROJECTS.map(renderProjectCard).join('');
+        projectsList.innerHTML = PROJECTS.map(renderProjectRow).join('');
         const fallback = document.getElementById('projects-fallback');
         if (fallback) fallback.remove();
 
@@ -373,8 +365,8 @@
           if (img.complete) settle();
         });
 
-        // Filter chips
-        const filterChips = document.querySelectorAll('.filter-chip');
+        // Filter tabs
+        const filterChips = document.querySelectorAll('.filter-tab');
         const countStatusEl = document.getElementById('projects-count-status');
         const counts = { all: PROJECTS.length };
         PROJECTS.forEach((p) => p.categories.forEach((c) => { counts[c] = (counts[c] || 0) + 1; }));
@@ -392,7 +384,7 @@
           projectsList.dataset.view = selected === 'all' ? 'all' : 'filtered';
 
           let visibleCount = 0;
-          projectsList.querySelectorAll('.project-card').forEach((card) => {
+          projectsList.querySelectorAll('.project-row').forEach((card) => {
             const cats = (card.getAttribute('data-categories') || '').split(/\s+/);
             const matches = selected === 'all' || cats.includes(selected);
             card.hidden = !matches;
@@ -436,23 +428,8 @@
        * 5b. SKILLS: CORE STACK, DOMAIN CARDS, EVIDENCE & PROJECT HIGHLIGHT
        * ========================================================================
        */
-      const SKILL_ICONS = {
-        phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
-        code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-        prompt: '<path d="M6.5 3.5h11a2.5 2.5 0 012.5 2.5v8a2.5 2.5 0 01-2.5 2.5H11l-4.5 4v-4a2.5 2.5 0 01-2.5-2.5V6a2.5 2.5 0 012.5-2.5z"/><path d="M8.5 8l2.5 2-2.5 2M13 12h3"/>',
-        database: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/>',
-        git: '<circle cx="6" cy="5.5" r="2.25"/><circle cx="6" cy="18.5" r="2.25"/><circle cx="18" cy="8" r="2.25"/><path d="M6 7.75v8.5"/><path d="M18 10.25c0 3.75-5.5 3.25-10.4 6.6"/>'
-      };
-      const svgIcon = (inner) => `<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
-
       // Normalised comparison key: "React.js" ≈ "React", "MVVM Architecture" ≈ "MVVM", "JavaScript (ES6+)" ≈ "JavaScript"
       const skillKey = (name) => String(name).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/\s+architecture$/, '').replace(/\.js$/, '').trim();
-
-      const accentFor = (name) => {
-        const key = skillKey(name);
-        const domain = SKILLS.domains.find((d) => d.tags.some((t) => skillKey(t) === key));
-        return domain ? domain.accent : 'emerald';
-      };
 
       // Evidence comes ONLY from PROJECTS[].stack (plus the Firebase product aliases in SKILLS).
       const projectsUsing = (name) => {
@@ -472,25 +449,24 @@
         try {
           const renderChip = (name, row) => {
             const used = projectsUsing(name);
-            const acc = accentFor(name);
             if (!used.length) {
-              return `<li class="core-item"><span class="core-chip acc-${acc} is-static">${esc(name)}</span></li>`;
+              return `<li class="core-item"><span class="core-chip is-static">${esc(name)}</span></li>`;
             }
             const evId = `ev-${row}-${slug(name)}`;
             return `<li class="core-item">
-                <button type="button" class="core-chip acc-${acc}" data-skill="${esc(name)}" aria-pressed="false" aria-describedby="${evId}">${esc(name)}</button>
+                <button type="button" class="core-chip" data-skill="${esc(name)}" aria-pressed="false" aria-describedby="${evId}">${esc(name)}</button>
                 <span class="chip-evidence" id="${evId}"><span class="ev-label">Used in:</span> ${esc(used.map((p) => p.name).join(' · '))}</span>
               </li>`;
           };
 
           if (corePanel) {
             corePanel.innerHTML = `
-              <div class="core-row">
-                <h3 class="core-label" id="core-stack-label">Core stack</h3>
+              <div class="core-row core-row-stack">
+                <h3 class="core-label label" id="core-stack-label">Core stack</h3>
                 <ul class="core-chips" role="list" aria-labelledby="core-stack-label">${SKILLS.core.map((s) => renderChip(s, 'stack')).join('')}</ul>
               </div>
-              <div class="core-row">
-                <h3 class="core-label" id="core-lang-label">Core languages</h3>
+              <div class="core-row core-row-lang">
+                <h3 class="core-label label" id="core-lang-label">Core languages</h3>
                 <ul class="core-chips" role="list" aria-labelledby="core-lang-label">${SKILLS.languages.map((s) => renderChip(s, 'lang')).join('')}</ul>
               </div>
               <p class="core-hint">Select a skill to highlight the projects that use it.</p>`;
@@ -498,11 +474,8 @@
 
           if (grid) {
             grid.innerHTML = SKILLS.domains.map((d, i) => `
-              <article class="skill-card glass lift acc-${d.accent}">
-                <div class="skill-head">
-                  <span class="skill-icon" aria-hidden="true">${svgIcon(SKILL_ICONS[d.icon] || '')}</span>
-                  <h3 class="spec-domain"><span class="spec-domain-num">${String(i + 1).padStart(2, '0')}</span> ${esc(d.title)}</h3>
-                </div>
+              <article class="skill-group">
+                <h3 class="spec-domain"><span class="spec-domain-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${esc(d.title)}</h3>
                 <ul class="spec-tags" role="list">${d.tags.map((t) => `<li class="spec-tag">${esc(t)}</li>`).join('')}</ul>
               </article>`).join('');
           }
@@ -534,7 +507,7 @@
           if (e.key === 'Escape') corePanel.classList.add('ev-dismissed');
         });
 
-        // Click a skill → highlight the project cards that use it, then scroll to Projects
+        // Click a skill → highlight the project rows that use it, then scroll to Projects
         const projectsSection = document.getElementById('projects');
         const matchBar = document.getElementById('skill-match-bar');
         const matchText = document.getElementById('skill-match-text');
@@ -551,10 +524,10 @@
         const clearHighlight = (announce) => {
           activeSkill = null;
           if (projectsList) {
-            projectsList.querySelectorAll('.project-card').forEach((card) => {
+            projectsList.querySelectorAll('.project-row').forEach((card) => {
               card.classList.remove('is-skill-match');
-              const pill = card.querySelector('.match-pill');
-              if (pill) pill.remove();
+              const label = card.querySelector('.match-label');
+              if (label) label.remove();
             });
           }
           setChipState(null);
@@ -574,14 +547,14 @@
           });
           if (hiddenMatch && applyProjectFilter) applyProjectFilter('all', false);
 
-          projectsList.querySelectorAll('.project-card').forEach((card) => {
+          projectsList.querySelectorAll('.project-row').forEach((card) => {
             const match = ids.has(card.id);
             card.classList.toggle('is-skill-match', match);
-            const old = card.querySelector('.match-pill');
+            const old = card.querySelector('.match-label');
             if (old) old.remove();
             if (match) {
               const pills = card.querySelector('.project-pills');
-              if (pills) pills.insertAdjacentHTML('afterbegin', `<span class="match-pill">Uses ${esc(skill)}</span>`);
+              if (pills) pills.insertAdjacentHTML('afterbegin', `<span class="match-label">Uses ${esc(skill)}</span>`);
             }
           });
 
@@ -605,7 +578,7 @@
         if (clearBtn) {
           clearBtn.addEventListener('click', () => {
             clearHighlight(true);
-            const pressedFilter = document.querySelector('.filter-chip[aria-pressed="true"]');
+            const pressedFilter = document.querySelector('.filter-tab[aria-pressed="true"]');
             if (pressedFilter) pressedFilter.focus();
           });
         }
@@ -623,7 +596,7 @@
         const applyTheme = (theme, persist = true) => {
           root.setAttribute('data-theme', theme);
           if (metaThemeColor) {
-            metaThemeColor.setAttribute('content', theme === 'light' ? '#f6f6f2' : '#070a11');
+            metaThemeColor.setAttribute('content', theme === 'light' ? '#F6F1E7' : '#14120F');
           }
           if (themeToggleBtn) {
             themeToggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -635,7 +608,7 @@
           }
         };
 
-        applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
 
         if (themeToggleBtn) {
           themeToggleBtn.addEventListener('click', () => {
@@ -703,7 +676,6 @@
        * ========================================================================
        */
       safe('navigation', () => {
-        const header = document.getElementById('site-header');
         const mobileToggleBtn = document.getElementById('mobile-toggle');
         const drawer = document.getElementById('mobile-drawer');
         const drawerPanel = document.getElementById('drawer-panel');
@@ -719,7 +691,6 @@
           if (open === isMenuOpen()) return;
           drawer.classList.toggle('open', open);
           mobileToggleBtn.classList.toggle('open', open);
-          if (header) header.classList.toggle('menu-open', open);
           mobileToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
           mobileToggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
           root.classList.toggle('is-locked', open);
@@ -762,9 +733,8 @@
           }
         }
 
-        // Active section highlighting, header state & scroll progress (rAF-throttled)
+        // Active section highlighting, scroll progress (rAF-throttled)
         const sections = Array.from(document.querySelectorAll('main section[id]'));
-        const journeyList = document.querySelector('.journey-list');
         let ticking = false;
 
         const updateScrollState = () => {
@@ -773,14 +743,6 @@
           const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
           const pct = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
           if (progressBar) progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
-          if (header) header.classList.toggle('is-scrolled', scrollTop > 8);
-
-          // Journey line fill follows the reader (skipped under reduced motion)
-          if (journeyList && !reduceMotion.matches) {
-            const jr = journeyList.getBoundingClientRect();
-            const fill = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - jr.top) / Math.max(1, jr.height)));
-            journeyList.style.setProperty('--journey-progress', fill.toFixed(4));
-          }
 
           let currentSectionId = 'hero';
           const triggerLine = window.innerHeight * 0.35;
@@ -1039,51 +1001,7 @@
 
       /**
        * ========================================================================
-       * 12. TYPEWRITER ROLE LINE (static under reduced motion / without JS)
-       * ========================================================================
-       */
-      safe('typewriter', () => {
-        const el = document.getElementById('rotator-text');
-        if (!el || reduceMotion.matches) return;
-        const roles = (el.getAttribute('data-roles') || '').split('|').map((r) => r.trim()).filter(Boolean);
-        if (roles.length < 2) return;
-
-        let roleIdx = 0;
-        let charIdx = roles[0].length;
-        let deleting = true;
-
-        const tick = () => {
-          let delay;
-          if (document.hidden) {
-            delay = 800;
-          } else if (deleting) {
-            charIdx -= 1;
-            el.textContent = roles[roleIdx].slice(0, Math.max(0, charIdx));
-            delay = 32;
-            if (charIdx <= 0) {
-              deleting = false;
-              roleIdx = (roleIdx + 1) % roles.length;
-              delay = 360;
-            }
-          } else {
-            const word = roles[roleIdx];
-            charIdx += 1;
-            el.textContent = word.slice(0, charIdx);
-            delay = 55 + Math.random() * 45;
-            if (charIdx >= word.length) {
-              deleting = true;
-              delay = 2100;
-            }
-          }
-          window.setTimeout(tick, delay);
-        };
-
-        window.setTimeout(tick, 2400);
-      });
-
-      /**
-       * ========================================================================
-       * 13. SCROLL REVEAL (IntersectionObserver; instant under reduced motion)
+       * 12. SCROLL REVEAL (IntersectionObserver; instant under reduced motion)
        * ========================================================================
        */
       safe('reveal', () => {

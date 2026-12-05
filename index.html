@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -11,7 +11,7 @@
   <meta name="title" content="Akash Singh | Android &amp; Full-Stack (MERN) Developer">
   <meta name="description" content="Android, Java, MERN, Firebase and Prompt Engineering — developer portfolio and journey of Akash Singh, MCA student at CHRIST (Deemed to be University) building native Android apps and full-stack MERN web platforms.">
   <meta name="author" content="Akash Singh">
-  <meta name="theme-color" content="#070a11" id="meta-theme-color">
+  <meta name="theme-color" content="#F6F1E7" id="meta-theme-color">
   <link rel="canonical" href="https://hsaka25.github.io/">
 
   <!-- Open Graph / Facebook -->
@@ -33,7 +33,7 @@
   <meta name="twitter:image:alt" content="Akash Singh - Android &amp; Full-Stack (MERN) Developer Portfolio">
 
   <!-- Favicon (Inline SVG Data URI with "AS" Monogram) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23070a11'/><rect x='5' y='5' width='90' height='90' rx='16' fill='none' stroke='%2310b981' stroke-width='4'/><text x='50' y='65' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='42' fill='%2310b981' text-anchor='middle'>AS</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%231B1A17'/><text x='50' y='66' font-family='Georgia,serif' font-weight='700' font-size='46' fill='%23F6F1E7' text-anchor='middle'>AS</text><rect x='18' y='78' width='64' height='4' fill='%23C2410C'/></svg>">
 
   <!-- JSON-LD Person Schema (No placeholder LinkedIn in sameAs) -->
   <script type="application/ld+json" id="person-schema">
@@ -70,19 +70,22 @@
   }
   </script>
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
+  <!-- Google Fonts: Fraunces (display/headings) + Instrument Sans (body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,400;72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Early Synchronous Theme Detection + "js" flag (Prevents flash on load) -->
   <script>
     (function () {
       var root = document.documentElement;
-      // JS-only states (scroll reveal, tab panels, drawer) apply only under html.js
+      // JS-only states (scroll reveal, drawer) apply only under html.js
       root.classList.add('js');
 
-      var theme = 'dark';
+      var prefersDark = function () {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      };
+      var theme = prefersDark() ? 'dark' : 'light';
       try {
         var params = new URLSearchParams(window.location.search);
         var urlTheme = params.get('theme');
@@ -91,18 +94,12 @@
           theme = urlTheme;
         } else if (saved === 'light' || saved === 'dark') {
           theme = saved;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
         }
-      } catch (e) {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
-        }
-      }
+      } catch (e) {}
       root.setAttribute('data-theme', theme);
       var meta = document.getElementById('meta-theme-color');
       if (meta) {
-        meta.setAttribute('content', theme === 'light' ? '#f6f6f2' : '#070a11');
+        meta.setAttribute('content', theme === 'light' ? '#F6F1E7' : '#14120F');
       }
 
       // Failsafe: if the main script never finished, drop JS-only hidden states so all content stays visible.
@@ -119,18 +116,12 @@
   <!-- Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Decorative atmosphere (aurora glow + grid texture) -->
-  <div class="backdrop" aria-hidden="true"></div>
-
   <!-- ==========================================================================
        SITE HEADER / NAVIGATION
        ========================================================================== -->
   <header class="site-header" id="site-header">
     <div class="container nav-container">
-      <a href="#hero" class="brand-link" id="brand-link">
-        <span class="brand-mark" aria-hidden="true">AS</span>
-        <span class="brand-name">Akash Singh</span>
-      </a>
+      <a href="#hero" class="brand-link" id="brand-link">Akash Singh</a>
 
       <nav class="nav-menu" id="nav-menu" aria-label="Primary">
         <a href="#hero" class="nav-link active">Home</a>
@@ -143,25 +134,20 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="assets/resume.pdf" class="btn btn-secondary btn-sm nav-resume resume-btn" id="nav-resume-btn">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Resume</span>
-        </a>
+        <a href="assets/resume.pdf" class="text-link nav-resume resume-btn" id="nav-resume-btn">Resume</a>
 
         <button type="button" class="btn-icon nav-share share-portfolio-btn" id="nav-share-btn" aria-label="Share portfolio">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
         </button>
 
-        <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch to light theme">
+        <button type="button" class="btn-icon theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
           <span class="theme-icon-wrap" aria-hidden="true">
-            <svg class="theme-icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="theme-icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg class="theme-icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="theme-icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </span>
@@ -184,9 +170,9 @@
   </header>
 
   <!-- Mobile drawer: sibling of the header so position:fixed is relative to the viewport -->
-  <div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer" id="mobile-drawer" role="region" aria-label="Site menu">
     <div class="drawer-panel" id="drawer-panel">
-      <p class="drawer-kicker" aria-hidden="true">// navigate</p>
+      <p class="drawer-kicker label" aria-hidden="true">Navigate</p>
       <nav aria-label="Mobile primary">
         <ul class="drawer-links" role="list">
           <li><a href="#hero" class="drawer-link active" style="--i:0"><span class="drawer-idx" aria-hidden="true">00</span><span>Home</span></a></li>
@@ -200,36 +186,15 @@
       </nav>
 
       <div class="drawer-actions" style="--i:7">
-        <a href="assets/resume.pdf" class="btn btn-secondary resume-btn" id="drawer-resume-btn">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Resume</span>
-        </a>
-        <button type="button" class="btn btn-secondary share-portfolio-btn" id="drawer-share-btn">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>Share</span>
-        </button>
         <a href="#contact" class="btn btn-primary drawer-cta">Let's Connect</a>
+        <a href="assets/resume.pdf" class="text-link resume-btn" id="drawer-resume-btn">Resume</a>
+        <button type="button" class="text-link share-portfolio-btn" id="drawer-share-btn">Share</button>
       </div>
 
       <div class="drawer-meta" style="--i:8">
-        <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" id="drawer-email-link">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>as524610@gmail.com</span>
-        </a>
-        <a href="https://github.com/HSAKA25" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          <span>github.com/HSAKA25</span>
-        </a>
-        <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" target="_blank" rel="noopener noreferrer" class="linkedin-element" id="drawer-linkedin-link">
-          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          <span class="linkedin-text">linkedin.com/in/akash-singh-b32bb42b8</span>
-        </a>
+        <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" class="text-link" id="drawer-email-link">as524610@gmail.com</a>
+        <a href="https://github.com/HSAKA25" class="text-link" target="_blank" rel="noopener noreferrer">github.com/HSAKA25<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" target="_blank" rel="noopener noreferrer" class="text-link linkedin-element" id="drawer-linkedin-link"><span class="linkedin-text">linkedin.com/in/akash-singh-b32bb42b8</span><span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
     </div>
   </div>
@@ -242,171 +207,125 @@
     <!-- HERO SECTION -->
     <section class="hero-section" id="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Pursuing MCA &middot; Open to Internships &amp; SDE Roles</span>
-          </div>
+        <p class="hero-status label">Pursuing MCA &middot; Open to Internships &amp; SDE Roles</p>
 
+        <h1 class="hero-title" id="hero-title"><span class="visually-hidden">Hi, I'm </span>Akash Singh<span class="name-dot">.</span></h1>
+
+        <p class="hero-roleline">Android developer. Full-stack (MERN) developer. Prompt engineering.</p>
+
+        <div class="hero-main">
           <div class="hero-intro">
             <img class="hero-portrait" src="assets/avatar.jpg" alt="Akash Singh" width="100" height="100" decoding="async" fetchpriority="high">
-            <div class="hero-headline">
-              <h1 class="hero-title" id="hero-title">
-                <span class="hero-hello">Hi, I'm</span>
-                <span class="accent-name">Akash Singh</span><span class="name-dot">.</span>
-              </h1>
-
-              <p class="hero-rotator">
-                <span class="visually-hidden">Android Developer, Full-Stack (MERN) Developer, Prompt Engineering Enthusiast</span>
-                <span class="rotator-line" aria-hidden="true"><span class="rotator-text" id="rotator-text" data-roles="Android Developer|Full-Stack (MERN) Developer|Prompt Engineering Enthusiast">Android Developer</span><span class="rotator-caret"></span></span>
+            <div class="hero-intro-text">
+              <p class="hero-role">
+                Android &amp; Full-Stack (MERN) Developer &middot; MCA Student at <span>CHRIST (Deemed to be University), Delhi NCR</span>
+              </p>
+              <p class="hero-bio">
+                I build production Android applications with Java and MVVM, and full-stack web platforms with the MERN stack. From publishing Grocify on Google Play to building QuizzAI with Firebase and MVVM, I focus on modular, reliable engineering — with prompt engineering as an added skill I'm actively sharpening.
               </p>
             </div>
           </div>
 
           <div class="hero-skills-wrap">
-            <span class="hero-skills-label" id="hero-skills-label">Top skills</span>
+            <span class="hero-skills-label label" id="hero-skills-label">Top skills</span>
             <ul class="hero-skills" role="list" aria-labelledby="hero-skills-label">
-              <li><a href="#skills" class="hero-skill acc-emerald">Java</a></li>
-              <li><a href="#skills" class="hero-skill acc-emerald">Android (MVVM)</a></li>
-              <li><a href="#skills" class="hero-skill acc-cyan">Firebase</a></li>
-              <li><a href="#skills" class="hero-skill acc-cyan">React</a></li>
-              <li><a href="#skills" class="hero-skill acc-cyan">Node.js</a></li>
-              <li><a href="#skills" class="hero-skill acc-cyan">MongoDB</a></li>
-              <li><a href="#skills" class="hero-skill acc-emerald">Python</a></li>
-              <li><a href="#skills" class="hero-skill acc-amber">Prompt Engineering</a></li>
+              <li><a href="#skills" class="hero-skill">Java</a></li>
+              <li><a href="#skills" class="hero-skill">Android (MVVM)</a></li>
+              <li><a href="#skills" class="hero-skill">Firebase</a></li>
+              <li><a href="#skills" class="hero-skill">React</a></li>
+              <li><a href="#skills" class="hero-skill">Node.js</a></li>
+              <li><a href="#skills" class="hero-skill">MongoDB</a></li>
+              <li><a href="#skills" class="hero-skill">Python</a></li>
+              <li><a href="#skills" class="hero-skill">Prompt Engineering</a></li>
             </ul>
           </div>
 
-          <p class="hero-role">
-            Android &amp; Full-Stack (MERN) Developer &middot; MCA Student at <span>CHRIST (Deemed to be University), Delhi NCR</span>
-          </p>
-
-          <p class="hero-bio">
-            I build production Android applications with Java and MVVM, and full-stack web platforms with the MERN stack. From publishing Grocify on Google Play to building QuizzAI with Firebase and MVVM, I focus on modular, reliable engineering — with prompt engineering as an added skill I'm actively sharpening.
-          </p>
-
           <div class="hero-cta-row">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore My Projects</span>
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              <span>Contact Me</span>
-            </a>
-            <a href="assets/resume.pdf" class="btn btn-ghost resume-btn" id="hero-resume-btn">
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span><span class="hide-xs">Download </span>Resume</span>
-            </a>
+            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+            <a href="#contact" class="text-link">Contact Me</a>
+            <a href="assets/resume.pdf" class="text-link resume-btn" id="hero-resume-btn"><span class="hide-xs">Download </span>Resume</a>
           </div>
 
-          <div class="hero-links-bar">
-            <span class="hero-links-label">Direct:</span>
-            <a href="https://github.com/HSAKA25" target="_blank" rel="noopener noreferrer" class="meta-link-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              <span>github.com/HSAKA25</span>
-            </a>
-
-            <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" class="meta-link-pill" id="hero-email-link">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <span>as524610@gmail.com</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" target="_blank" rel="noopener noreferrer" class="meta-link-pill linkedin-element" id="hero-linkedin-link">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-              </svg>
-              <span class="linkedin-text">linkedin.com/in/akash-singh-b32bb42b8</span>
-            </a>
-          </div>
+          <p class="hero-links-bar">
+            <span class="hero-links-label label">Direct</span>
+            <a href="https://github.com/HSAKA25" target="_blank" rel="noopener noreferrer" class="text-link">github.com/HSAKA25<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" class="text-link" id="hero-email-link">as524610@gmail.com</a>
+            <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" target="_blank" rel="noopener noreferrer" class="text-link linkedin-element" id="hero-linkedin-link"><span class="linkedin-text">linkedin.com/in/akash-singh-b32bb42b8</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          </p>
         </div>
 
-        <!-- "At a glance" profile card -->
-        <div class="hero-console">
-          <aside class="glance-card glass accent-top" aria-labelledby="glance-title">
-            <h2 class="glance-title" id="glance-title">At a glance</h2>
-            <div class="glance-head">
-              <div class="glance-avatar" aria-hidden="true">AS</div>
-              <div>
-                <p class="glance-name">Akash Singh</p>
-                <p class="glance-role">Android + full-stack (MERN) developer</p>
-              </div>
+        <!-- "At a glance" fact sheet -->
+        <aside class="fact-sheet" aria-labelledby="glance-title">
+          <h2 class="fact-title label" id="glance-title">At a glance</h2>
+          <p class="fact-name">Akash Singh</p>
+          <p class="fact-role">Android + full-stack (MERN) developer</p>
+
+          <dl class="fact-list">
+            <div class="fact-row">
+              <dt>Education</dt>
+              <dd>
+                <span class="fact-line">MCA (pursuing), CHRIST (Deemed to be University), Delhi NCR campus</span>
+                <span class="fact-line">BCA in Data Science &amp; AI, SRMU, Lucknow, 2023&#8288;&ndash;&#8288;2026</span>
+              </dd>
             </div>
+            <div class="fact-row">
+              <dt>Core stack</dt>
+              <dd>
+                <ul class="fact-inline" role="list">
+                  <li><a href="#skills" class="fact-link">Java</a></li>
+                  <li><a href="#skills" class="fact-link">Android (MVVM)</a></li>
+                  <li><a href="#skills" class="fact-link">Firebase</a></li>
+                  <li><a href="#skills" class="fact-link">React</a></li>
+                  <li><a href="#skills" class="fact-link">Node.js</a></li>
+                  <li><a href="#skills" class="fact-link">MongoDB</a></li>
+                  <li><a href="#skills" class="fact-link">Python</a></li>
+                </ul>
+              </dd>
+            </div>
+            <div class="fact-row">
+              <dt>Published</dt>
+              <dd>
+                <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="glance-play-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on Google Play<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> &nearr;</span></a>
+              </dd>
+            </div>
+            <div class="fact-row">
+              <dt>Research</dt>
+              <dd>IEEE-format paper on Grocify (in&nbsp;progress)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Added skill</dt>
+              <dd>Prompt Engineering</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Recognition</dt>
+              <dd><strong class="fact-strong">SIH 2025 Grand Finalist</strong> <span class="fact-sub">(Team UnderCover Coders)</span></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Internship</dt>
+              <dd>Internship in Mobile App Development using Android, NIELIT, Jun 2025</dd>
+            </div>
+          </dl>
+        </aside>
 
-            <dl class="glance-list">
-              <div class="glance-row">
-                <dt class="glance-label">Education</dt>
-                <dd class="glance-value">
-                  <span class="glance-line">MCA (pursuing), CHRIST (Deemed to be University), Delhi NCR campus</span>
-                  <span class="glance-line">BCA in Data Science &amp; AI, SRMU, Lucknow, 2023&#8288;&ndash;&#8288;2026</span>
-                </dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Core stack</dt>
-                <dd class="glance-value">
-                  <ul class="glance-chips" role="list">
-                    <li><a href="#skills" class="glance-chip">Java</a></li>
-                    <li><a href="#skills" class="glance-chip">Android (MVVM)</a></li>
-                    <li><a href="#skills" class="glance-chip">Firebase</a></li>
-                    <li><a href="#skills" class="glance-chip">React</a></li>
-                    <li><a href="#skills" class="glance-chip">Node.js</a></li>
-                    <li><a href="#skills" class="glance-chip">MongoDB</a></li>
-                    <li><a href="#skills" class="glance-chip">Python</a></li>
-                  </ul>
-                </dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Published</dt>
-                <dd class="glance-value">
-                  <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="glance-play-link" class="glance-link" target="_blank" rel="noopener noreferrer">Grocify on Google Play<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true">&nearr;</span></a>
-                </dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Research</dt>
-                <dd class="glance-value">IEEE-format paper on Grocify (in&nbsp;progress)</dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Added skill</dt>
-                <dd class="glance-value">Prompt Engineering</dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Recognition</dt>
-                <dd class="glance-value"><span class="glance-amber">SIH 2025 Grand Finalist</span> <span class="glance-sub">(Team UnderCover Coders)</span></dd>
-              </div>
-              <div class="glance-row">
-                <dt class="glance-label">Internship</dt>
-                <dd class="glance-value">Internship in Mobile App Development using Android, NIELIT, Jun 2025</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-
-        <!-- Credibility stats -->
+        <!-- Credibility figures -->
         <ul class="hero-stats" id="credibility" role="list" aria-label="Highlights">
-          <li class="stat glass accent-top">
-            <span class="stat-kicker">Android</span>
+          <li class="stat">
+            <span class="stat-kicker label">Android</span>
             <strong class="stat-value">Google Play</strong>
             <span class="stat-label">Grocify published</span>
           </li>
-          <li class="stat glass accent-top">
-            <span class="stat-kicker">Research</span>
+          <li class="stat">
+            <span class="stat-kicker label">Research</span>
             <strong class="stat-value">IEEE Paper</strong>
             <span class="stat-label">Grocify, in progress</span>
           </li>
-          <li class="stat glass accent-top">
-            <span class="stat-kicker">Recognition</span>
+          <li class="stat">
+            <span class="stat-kicker label">Recognition</span>
             <strong class="stat-value">SIH 2025</strong>
             <span class="stat-label">Grand Finalist</span>
           </li>
-          <li class="stat glass accent-top">
-            <span class="stat-kicker">Portfolio</span>
+          <li class="stat">
+            <span class="stat-kicker label">Portfolio</span>
             <strong class="stat-value">4 Projects</strong>
             <span class="stat-label">Android &middot; Web</span>
           </li>
@@ -429,236 +348,238 @@
       ]
       Adding a date later (e.g. from LinkedIn): put <span class="journey-period">YYYY – YYYY</span> right after the
       .journey-stage span in that chapter's .journey-meta. With no period, only the stage label is shown.
+      The large numeral (.journey-num) is decorative: number new chapters in order.
     -->
     <section class="section" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">01 / Journey</span>
-          <h2 class="section-title" id="journey-title">From first Android apps to a release on Google Play</h2>
-          <p class="section-lead">How I got here, chapter by chapter.</p>
+          <span class="section-index label">01 / Journey</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="journey-title">From first Android apps to a release on Google Play</h2>
+            <p class="section-lead">How I got here, chapter by chapter.</p>
+          </div>
         </div>
 
         <ol class="journey-list" role="list">
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Foundation</span><span class="journey-period">2023&#8288;&ndash;&#8288;2026</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">01</span><span class="journey-stage label">Foundation</span><span class="journey-period">2023&#8288;&ndash;&#8288;2026</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">BCA in Data Science &amp; AI</h3>
               <p class="journey-story">I completed my BCA in Data Science &amp; AI at Shri Ramswaroop Memorial University (SRMU), Lucknow, 2023&#8288;&ndash;&#8288;2026. It gave me my base in data structures, statistics, Python and applied machine learning.</p>
             </div>
           </li>
 
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Learning to build</span><span class="journey-period">2025</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">02</span><span class="journey-stage label">Learning to build</span><span class="journey-period">2025</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">Mobile app development internship</h3>
               <p class="journey-story">I completed an Internship in Mobile App Development using Android at NIELIT in June 2025.</p>
               <ul class="journey-links" role="list">
-                <li><a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" id="journey-nielit-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>NIELIT credential</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" id="journey-nielit-link" class="text-link" target="_blank" rel="noopener noreferrer">NIELIT credential<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
             </div>
           </li>
 
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">First apps</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">03</span><span class="journey-stage label">First apps</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">QuizzAI and TaskFlow</h3>
               <p class="journey-story">I built QuizzAI, a native Android quiz app covering 10 programming languages with Firebase and a Dialogflow chatbot, and TaskFlow, a notes and checklists app inspired by Google Keep.</p>
               <ul class="journey-links" role="list">
-                <li><a href="https://github.com/HSAKA25/QuizzAI" id="journey-quizzai-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>QuizzAI on GitHub</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                <li><a href="https://github.com/HSAKA25/TaskFlow" id="journey-taskflow-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>TaskFlow on GitHub</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://github.com/HSAKA25/QuizzAI" id="journey-quizzai-link" class="text-link" target="_blank" rel="noopener noreferrer">QuizzAI on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://github.com/HSAKA25/TaskFlow" id="journey-taskflow-link" class="text-link" target="_blank" rel="noopener noreferrer">TaskFlow on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
             </div>
           </li>
 
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Shipping</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">04</span><span class="journey-stage label">Shipping</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">Grocify goes live on Google Play</h3>
               <p class="journey-story">I built Grocify first as a MERN web app, then rebuilt it as a native Android app in Java and published it on Google Play. Alongside it, I built Smart College Lost &amp; Found, a web portal for reporting and claiming lost items on campus.</p>
               <ul class="journey-links" role="list">
-                <li><a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="journey-play-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.793 12 3.61 22.186a1.97 1.97 0 01-.61-1.428V3.242c0-.555.226-1.056.609-1.428zm11.602 11.604l2.259 2.259-11.832 6.832 9.573-9.091zm0-2.836L5.638 1.491l11.832 6.832-2.259 2.259zm1.414 1.418l3.966 2.29a1.503 1.503 0 010 2.604l-3.966 2.29-2.076-2.076 2.076-2.076z"/></svg><span>Grocify on Google Play</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                <li><a href="https://github.com/HSAKA25/Grocify" id="journey-grocify-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>Grocify on GitHub</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                <li><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" id="journey-lostfound-link" class="journey-link" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>Lost &amp; Found on GitHub</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="journey-play-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on Google Play<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://github.com/HSAKA25/Grocify" id="journey-grocify-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" id="journey-lostfound-link" class="text-link" target="_blank" rel="noopener noreferrer">Lost &amp; Found on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
             </div>
           </li>
 
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Recognition</span><span class="journey-period">2025</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">05</span><span class="journey-stage label">Recognition</span><span class="journey-period">2025</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">Smart India Hackathon Grand Finalist</h3>
               <p class="journey-story">With Team UnderCover Coders, I was a Grand Finalist at Smart India Hackathon 2025, building as a team under tight time limits.</p>
             </div>
           </li>
 
           <li class="journey-item is-now reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Now</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">06</span><span class="journey-stage label">Now</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">MCA, research and prompt engineering</h3>
               <p class="journey-story">I'm currently pursuing my MCA at CHRIST (Deemed to be University), Delhi NCR campus. I'm also writing an IEEE-format research paper on Grocify (in&nbsp;progress) and adding prompt engineering to my skills.</p>
             </div>
           </li>
 
           <li class="journey-item reveal">
-            <span class="journey-dot" aria-hidden="true"></span>
-            <div class="journey-card glass">
-              <p class="journey-meta"><span class="journey-stage">Next</span></p>
+            <p class="journey-meta"><span class="journey-num" aria-hidden="true">07</span><span class="journey-stage label">Next</span></p>
+            <div class="journey-body">
               <h3 class="journey-title">Internships and SDE roles</h3>
               <p class="journey-story">I'm open to internships and SDE roles in Android and full-stack development.</p>
               <div class="journey-actions">
                 <a href="#contact" class="btn btn-primary btn-sm">Contact me</a>
-                <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="journey-linkedin-link" class="journey-link linkedin-element" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg><span>Full timeline on LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="journey-linkedin-link" class="text-link linkedin-element" target="_blank" rel="noopener noreferrer">Full timeline on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
               </div>
             </div>
           </li>
         </ol>
 
         <div class="journey-exploring reveal">
-          <h3 class="journey-exploring-title">Currently exploring</h3>
-          <ul class="explore-pills" role="list">
-            <li class="explore-pill">Data structures and algorithms in Java &amp; Python</li>
-            <li class="explore-pill">Modular full-stack web and mobile apps</li>
-            <li class="explore-pill">Clean architecture &amp; software design</li>
-            <li class="explore-pill">Prompt engineering</li>
+          <h3 class="journey-exploring-title label">Currently exploring</h3>
+          <ul class="explore-list" role="list">
+            <li class="explore-item">Data structures and algorithms in Java &amp; Python</li>
+            <li class="explore-item">Modular full-stack web and mobile apps</li>
+            <li class="explore-item">Clean architecture &amp; software design</li>
+            <li class="explore-item">Prompt engineering</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 02 / TECHNICAL SKILLS SECTION (core stack, languages and domain cards render from SKILLS in the script) -->
+    <!-- 02 / TECHNICAL SKILLS SECTION (core stack, languages and domain groups render from SKILLS in the script) -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">02 / Technical Toolkit</span>
-          <h2 class="section-title" id="skills-title">Tools &amp; technologies I build with</h2>
-          <p class="section-lead">Organized by domain across Android, full-stack web, databases, and prompt engineering.</p>
-          <p class="skills-summary">Android and full-stack developer: Java, MERN, Firebase, with prompt engineering as an added skill.</p>
+          <span class="section-index label">02 / Technical Toolkit</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="skills-title">Tools &amp; technologies I build with</h2>
+            <p class="section-lead">Organized by domain across Android, full-stack web, databases, and prompt engineering.</p>
+            <p class="skills-summary">Android and full-stack developer: Java, MERN, Firebase, with prompt engineering as an added skill.</p>
+          </div>
         </div>
 
-        <div class="core-panel glass accent-top reveal" id="core-panel"></div>
+        <div class="core-panel reveal" id="core-panel"></div>
 
         <div class="skills-grid reveal" id="skills-grid"></div>
 
         <!-- Fallback shown only if JavaScript is unavailable (keep in sync with SKILLS in the script) -->
         <div class="skills-fallback" id="skills-fallback">
-          <div class="fallback-item glass"><h3>Core stack</h3><p>Java, Android Studio, MVVM, Firebase, React.js, Node.js, Express.js, MongoDB, Python, SQL</p></div>
-          <div class="fallback-item glass"><h3>Core languages</h3><p>Java, Python, JavaScript (ES6+), C, SQL</p></div>
-          <div class="fallback-item glass"><h3>Android Development</h3><p>Java, Android Studio, MVVM Architecture, Material Design 3, Firebase Auth, Google Play Console</p></div>
-          <div class="fallback-item glass"><h3>Full-Stack &amp; Web</h3><p>React.js, Node.js, Express.js, RESTful APIs, JavaScript (ES6+), HTML5 &amp; CSS3, Dialogflow Webhooks</p></div>
-          <div class="fallback-item glass"><h3>Prompt Engineering &amp; AI Tools</h3><p>Prompt Engineering, Dialogflow, Conversational Chatbots, NumPy, Pandas, scikit-learn</p></div>
-          <div class="fallback-item glass"><h3>Databases &amp; Cloud</h3><p>MongoDB, Cloud Firestore, Firebase, MySQL</p></div>
-          <div class="fallback-item glass"><h3>Tools &amp; Platforms</h3><p>Git, GitHub, Google Colab, Netlify, GitHub Pages</p></div>
+          <div class="fallback-item"><h3>Core stack</h3><p>Java, Android Studio, MVVM, Firebase, React.js, Node.js, Express.js, MongoDB, Python, SQL</p></div>
+          <div class="fallback-item"><h3>Core languages</h3><p>Java, Python, JavaScript (ES6+), C, SQL</p></div>
+          <div class="fallback-item"><h3>Android Development</h3><p>Java, Android Studio, MVVM Architecture, Material Design 3, Firebase Auth, Google Play Console</p></div>
+          <div class="fallback-item"><h3>Full-Stack &amp; Web</h3><p>React.js, Node.js, Express.js, RESTful APIs, JavaScript (ES6+), HTML5 &amp; CSS3, Dialogflow Webhooks</p></div>
+          <div class="fallback-item"><h3>Prompt Engineering &amp; AI Tools</h3><p>Prompt Engineering, Dialogflow, Conversational Chatbots, NumPy, Pandas, scikit-learn</p></div>
+          <div class="fallback-item"><h3>Databases &amp; Cloud</h3><p>MongoDB, Cloud Firestore, Firebase, MySQL</p></div>
+          <div class="fallback-item"><h3>Tools &amp; Platforms</h3><p>Git, GitHub, Google Colab, Netlify, GitHub Pages</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 03 / LICENSES & CERTIFICATIONS SECTION (static cards; visible without JS) -->
+    <!-- 03 / LICENSES & CERTIFICATIONS SECTION (static ruled list; visible without JS) -->
     <section class="section" id="certifications" aria-labelledby="certifications-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">03 / Certifications</span>
-          <h2 class="section-title" id="certifications-title">Licenses &amp; certifications</h2>
-          <p class="section-lead">Courses and credentials I have completed.</p>
+          <span class="section-index label">03 / Certifications</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="certifications-title">Licenses &amp; certifications</h2>
+            <p class="section-lead">Courses and credentials I have completed.</p>
+          </div>
         </div>
 
-        <ul class="certs-grid reveal" role="list">
-          <li class="cert-card glass lift accent-top is-featured">
+        <ul class="certs-list reveal" role="list">
+          <li class="cert-row is-featured">
             <p class="cert-issuer">NIELIT (National Institute of Electronics &amp; Information Technology)</p>
             <h3 class="cert-title">Internship in Mobile App Development using Android</h3>
             <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
-            <a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Internship in Mobile App Development using Android (opens in a new tab)</span></a>
+            <a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Internship in Mobile App Development using Android (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">Infosys Springboard</p>
             <h3 class="cert-title">JavaScript By Example</h3>
             <p class="cert-date">Issued <time datetime="2026-07">Jul 2026</time></p>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">IBM MTA: Introduction to Programming Using Python</h3>
             <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-            <a href="https://courses.srmcem.skillsnetwork.site/certificates/2aedd2113adc46e799c9b61d1a0e3739" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM MTA: Introduction to Programming Using Python (opens in a new tab)</span></a>
+            <a href="https://courses.srmcem.skillsnetwork.site/certificates/2aedd2113adc46e799c9b61d1a0e3739" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM MTA: Introduction to Programming Using Python (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">Artificial Intelligence Analyst</h3>
             <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-            <a href="https://courses.srmcem.skillsnetwork.site/certificates/df5f239c79ff4dafaedaff2864bdc2a2" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Artificial Intelligence Analyst (opens in a new tab)</span></a>
+            <a href="https://courses.srmcem.skillsnetwork.site/certificates/df5f239c79ff4dafaedaff2864bdc2a2" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Artificial Intelligence Analyst (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">Data Science &amp; Artificial Intelligence (DS &amp; AI)</h3>
             <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-            <a href="https://srmcem.skillsnetwork.site/certificates/cdfee5f0-376f-4f55-86c9-d197b1df384e" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Science &amp; Artificial Intelligence (DS &amp; AI) (opens in a new tab)</span></a>
+            <a href="https://srmcem.skillsnetwork.site/certificates/cdfee5f0-376f-4f55-86c9-d197b1df384e" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Science &amp; Artificial Intelligence (DS &amp; AI) (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">Data Analysis Using Python</h3>
             <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-            <a href="https://courses.srmcem.skillsnetwork.site/certificates/33f076e05a6c43299491c8d03eff6f09" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Analysis Using Python (opens in a new tab)</span></a>
+            <a href="https://courses.srmcem.skillsnetwork.site/certificates/33f076e05a6c43299491c8d03eff6f09" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Analysis Using Python (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">Data Visualization</h3>
             <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-            <a href="https://courses.srmcem.skillsnetwork.site/certificates/84380cd117e54c0f8bba1b9f4af7df77" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Visualization (opens in a new tab)</span></a>
+            <a href="https://courses.srmcem.skillsnetwork.site/certificates/84380cd117e54c0f8bba1b9f4af7df77" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Visualization (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">freeCodeCamp</p>
             <h3 class="cert-title">Scientific Computing with Python</h3>
             <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
-            <a href="https://www.freecodecamp.org/certification/fcc79d22125-bf5a-4aa9-9f04-4f4987e04fdd/scientific-computing-with-python-v7" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Scientific Computing with Python (opens in a new tab)</span></a>
+            <a href="https://www.freecodecamp.org/certification/fcc79d22125-bf5a-4aa9-9f04-4f4987e04fdd/scientific-computing-with-python-v7" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Scientific Computing with Python (opens in a new tab)</span></a>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">L&amp;T EduTech</p>
             <h3 class="cert-title">Networking and Security Professional</h3>
             <p class="cert-date">Issued <time datetime="2025-04">Apr 2025</time></p>
           </li>
 
-          <li class="cert-card glass lift">
+          <li class="cert-row">
             <p class="cert-issuer">IBM</p>
             <h3 class="cert-title">IBM Cognos Analytics V11.1.x Reporting Essentials</h3>
             <p class="cert-date">Issued <time datetime="2024-05">May 2024</time></p>
-            <a href="https://www.credly.com/badges/ae6f9d7e-b5fc-449c-8d1d-b66e3730370e/print" class="btn btn-secondary btn-sm cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM Cognos Analytics V11.1.x Reporting Essentials (opens in a new tab)</span></a>
+            <a href="https://www.credly.com/badges/ae6f9d7e-b5fc-449c-8d1d-b66e3730370e/print" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM Cognos Analytics V11.1.x Reporting Essentials (opens in a new tab)</span></a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 04 / FEATURED PROJECTS SECTION (cards rendered from the PROJECTS array in the script) -->
+    <!-- 04 / FEATURED PROJECTS SECTION (rows rendered from the PROJECTS array in the script) -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">04 / Technical Case Studies</span>
-          <h2 class="section-title" id="projects-title">Selected engineering projects</h2>
-          <p class="section-lead">Production Android apps and full-stack web platforms built from the ground up.</p>
+          <span class="section-index label">04 / Technical Case Studies</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="projects-title">Selected engineering projects</h2>
+            <p class="section-lead">Production Android apps and full-stack web platforms built from the ground up.</p>
+          </div>
         </div>
 
         <div class="projects-toolbar">
           <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
               <span>All</span>
               <span class="filter-count">4</span>
             </button>
-            <button type="button" class="filter-chip" data-filter="android" aria-pressed="false">
+            <button type="button" class="filter-tab" data-filter="android" aria-pressed="false">
               <span>Android</span>
               <span class="filter-count">3</span>
             </button>
-            <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">
+            <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">
               <span>Web</span>
               <span class="filter-count">2</span>
             </button>
@@ -668,10 +589,10 @@
           </div>
         </div>
 
-        <!-- Skill highlight (set by clicking a Core stack / Core languages chip) -->
+        <!-- Skill highlight (set by clicking a Core stack / Core languages skill) -->
         <div class="skill-match-bar" id="skill-match-bar" hidden>
           <p class="skill-match-text" id="skill-match-text"></p>
-          <button type="button" class="btn btn-secondary btn-sm" id="skill-match-clear">Clear</button>
+          <button type="button" class="text-link" id="skill-match-clear">Clear</button>
         </div>
         <p class="visually-hidden" id="skill-match-live" aria-live="polite"></p>
 
@@ -679,83 +600,97 @@
 
         <!-- Fallback shown only if JavaScript is unavailable (keep in sync with PROJECTS) -->
         <div class="projects-fallback" id="projects-fallback">
-          <article class="fallback-item glass">
+          <article class="fallback-item">
             <h3>Grocify</h3>
             <p>Full-Stack Web &amp; Native Android Rebuild &middot; Published on Google Play &middot; IEEE paper in progress</p>
             <div class="fallback-links">
-              <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" target="_blank" rel="noopener noreferrer">Get it on Google Play &rarr;</a>
-              <a href="https://github.com/HSAKA25/Grocify" target="_blank" rel="noopener noreferrer">View Grocify Source &rarr;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" class="text-link" target="_blank" rel="noopener noreferrer">Get it on Google Play &rarr;</a>
+              <a href="https://github.com/HSAKA25/Grocify" class="text-link" target="_blank" rel="noopener noreferrer">View Grocify Source &rarr;</a>
             </div>
           </article>
-          <article class="fallback-item glass">
+          <article class="fallback-item">
             <h3>QuizzAI</h3>
             <p>Native Android Application &middot; Android App</p>
-            <div class="fallback-links"><a href="https://github.com/HSAKA25/QuizzAI" target="_blank" rel="noopener noreferrer">View QuizzAI Source &rarr;</a></div>
+            <div class="fallback-links"><a href="https://github.com/HSAKA25/QuizzAI" class="text-link" target="_blank" rel="noopener noreferrer">View QuizzAI Source &rarr;</a></div>
           </article>
-          <article class="fallback-item glass">
+          <article class="fallback-item">
             <h3>TaskFlow</h3>
             <p>Android Application &middot; Mobile Productivity</p>
-            <div class="fallback-links"><a href="https://github.com/HSAKA25/TaskFlow" target="_blank" rel="noopener noreferrer">View TaskFlow Source &rarr;</a></div>
+            <div class="fallback-links"><a href="https://github.com/HSAKA25/TaskFlow" class="text-link" target="_blank" rel="noopener noreferrer">View TaskFlow Source &rarr;</a></div>
           </article>
-          <article class="fallback-item glass">
+          <article class="fallback-item">
             <h3>Smart College Lost &amp; Found</h3>
             <p>Full-Stack Web Development &middot; Campus Utility</p>
-            <div class="fallback-links"><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" target="_blank" rel="noopener noreferrer">View Lost &amp; Found Source &rarr;</a></div>
+            <div class="fallback-links"><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" class="text-link" target="_blank" rel="noopener noreferrer">View Lost &amp; Found Source &rarr;</a></div>
           </article>
         </div>
 
-        <!-- Low-emphasis "Other work" (not part of the main grid or filters) -->
+        <!-- Low-emphasis "Other work" (not part of the main list or filters) -->
         <div class="other-work">
-          <h3 class="other-work-title">Other work</h3>
+          <h3 class="other-work-title label">Other work</h3>
           <ul role="list">
             <li class="other-work-item">
               <p class="other-work-text"><span class="other-work-name">AdaptiGrid</span> &mdash; hackathon prototype &middot; Python</p>
-              <a href="https://github.com/HSAKA25/AdaptiGrid" id="repo-adaptigrid-link" class="other-work-link" target="_blank" rel="noopener noreferrer">Repository<span class="visually-hidden"> for AdaptiGrid (opens in a new tab)</span> <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://github.com/HSAKA25/AdaptiGrid" id="repo-adaptigrid-link" class="text-link other-work-link" target="_blank" rel="noopener noreferrer">Repository<span class="visually-hidden"> for AdaptiGrid (opens in a new tab)</span> <span aria-hidden="true">&nearr;</span></a>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 05 / E-BOOKS SECTION (static cards; visible without JS) -->
+    <!-- 05 / E-BOOKS SECTION (static covers; visible without JS) -->
     <section class="section" id="ebooks" aria-labelledby="ebooks-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">05 / E-Books</span>
-          <h2 class="section-title" id="ebooks-title">E-Books</h2>
-          <!-- PLEASE CONFIRM: the word "courses" in the lead below. -->
-          <p class="section-lead">Interactive digital books I built for my courses.</p>
+          <span class="section-index label">05 / E-Books</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="ebooks-title">E-Books</h2>
+            <!-- PLEASE CONFIRM: the word "courses" in the lead below. -->
+            <p class="section-lead">Interactive digital books I built for my courses.</p>
+          </div>
         </div>
 
         <ul class="ebooks-grid reveal" role="list">
-          <li class="ebook-card glass lift acc-emerald">
-            <div class="ebook-cover" aria-hidden="true"><span class="ebook-initials">COA</span></div>
+          <li class="ebook ebook-a">
+            <div class="ebook-cover">
+              <span class="ebook-initials" aria-hidden="true">COA</span>
+              <div class="ebook-cover-text">
+                <span class="ebook-badge label">Interactive e-book</span>
+                <h3 class="ebook-title">Computer Organization &amp; Architecture</h3>
+              </div>
+            </div>
             <div class="ebook-body">
-              <span class="ebook-badge">Interactive e-book</span>
-              <h3 class="ebook-title">Computer Organization &amp; Architecture</h3>
               <p class="ebook-desc">Interactive digital book with flashcards, a practice quiz, search, bookmarks and a study dashboard that saves progress in the browser.</p>
-              <a href="https://akash-cod-project.netlify.app/" id="ebook-coa-link" class="btn btn-primary btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Computer Organization &amp; Architecture (opens in a new tab)</span></a>
+              <a href="https://akash-cod-project.netlify.app/" id="ebook-coa-link" class="text-link ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Computer Organization &amp; Architecture (opens in a new tab)</span></a>
             </div>
           </li>
 
-          <li class="ebook-card glass lift acc-cyan">
-            <div class="ebook-cover" aria-hidden="true"><span class="ebook-initials">SET</span></div>
+          <li class="ebook ebook-b">
+            <div class="ebook-cover">
+              <span class="ebook-initials" aria-hidden="true">SET</span>
+              <div class="ebook-cover-text">
+                <span class="ebook-badge label">Interactive e-book</span>
+                <h3 class="ebook-title">Introductory Notes on Sets</h3>
+              </div>
+            </div>
             <div class="ebook-body">
-              <span class="ebook-badge">Interactive e-book</span>
-              <h3 class="ebook-title">Introductory Notes on Sets</h3>
               <p class="ebook-desc">Interactive digital book with flashcards.</p>
-              <a href="https://stately-malasada-53a019.netlify.app/" id="ebook-sets-link" class="btn btn-primary btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Introductory Notes on Sets (opens in a new tab)</span></a>
+              <a href="https://stately-malasada-53a019.netlify.app/" id="ebook-sets-link" class="text-link ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Introductory Notes on Sets (opens in a new tab)</span></a>
             </div>
           </li>
 
           <!-- PLEASE CONFIRM: description for the DevOps e-book. Its badge says "Digital e-book" because the brief describes it as a digital (not interactive) e-book. -->
-          <li class="ebook-card glass lift acc-amber">
-            <div class="ebook-cover" aria-hidden="true"><span class="ebook-initials">DEV</span></div>
+          <li class="ebook ebook-c">
+            <div class="ebook-cover">
+              <span class="ebook-initials" aria-hidden="true">DEV</span>
+              <div class="ebook-cover-text">
+                <span class="ebook-badge label">Digital e-book</span>
+                <h3 class="ebook-title">DevOps Model (Software Engineering)</h3>
+              </div>
+            </div>
             <div class="ebook-body">
-              <span class="ebook-badge">Digital e-book</span>
-              <h3 class="ebook-title">DevOps Model (Software Engineering)</h3>
               <p class="ebook-desc">Digital e-book on the DevOps model for Software Engineering, hosted on GitHub Pages.</p>
-              <a href="https://hsaka25.github.io/DevOps-E-Book/" id="ebook-devops-link" class="btn btn-primary btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: DevOps Model (opens in a new tab)</span></a>
+              <a href="https://hsaka25.github.io/DevOps-E-Book/" id="ebook-devops-link" class="text-link ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: DevOps Model (opens in a new tab)</span></a>
             </div>
           </li>
         </ul>
@@ -766,62 +701,43 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index">06 / Get in Touch</span>
-          <h2 class="section-title" id="contact-title">Have an opportunity or project? Let's connect.</h2>
-          <p class="section-lead">Whether you are recruiting for software engineering internships, full-stack roles, or collaborating on Android and web projects, feel free to reach out directly.</p>
+          <span class="section-index label">06 / Get in Touch</span>
+          <div class="section-head-text">
+            <h2 class="section-title" id="contact-title">Have an opportunity or project? Let's connect.</h2>
+            <p class="section-lead">Whether you are recruiting for software engineering internships, full-stack roles, or collaborating on Android and web projects, feel free to reach out directly.</p>
+          </div>
         </div>
 
         <div class="contact-layout">
-          <div class="channels-stack glass reveal">
-            <div class="channel-row">
-              <span class="channel-label">Direct Email</span>
-              <span class="channel-value" id="email-display">as524610@gmail.com</span>
-              <div class="channel-links">
-                <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" id="email-action" class="channel-link">
-                  <span>Send Email</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-                <button type="button" id="copy-email-btn" class="channel-copy-btn">
-                  <span id="copy-text">Copy Email</span>
-                </button>
-              </div>
+          <div class="channels reveal">
+            <div class="channel-email">
+              <span class="channel-label label">Direct Email</span>
+              <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" id="email-action" class="big-email"><span class="visually-hidden">Send email to </span><span id="email-display">as524610@gmail.com</span></a>
+              <button type="button" id="copy-email-btn" class="text-link channel-copy-btn">
+                <span id="copy-text">Copy Email</span>
+              </button>
             </div>
 
             <div class="channel-row">
-              <span class="channel-label">GitHub</span>
+              <span class="channel-label label">GitHub</span>
               <span class="channel-value">github.com/HSAKA25</span>
-              <div class="channel-links">
-                <a href="https://github.com/HSAKA25" id="github-channel-link" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <span>View Repositories &amp; Profile</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
+              <a href="https://github.com/HSAKA25" id="github-channel-link" target="_blank" rel="noopener noreferrer" class="text-link">View Repositories &amp; Profile<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
             </div>
 
             <div class="channel-row linkedin-element" id="linkedin-channel-card">
-              <span class="channel-label">LinkedIn</span>
+              <span class="channel-label label">LinkedIn</span>
               <span class="channel-value" id="linkedin-display">linkedin.com/in/akash-singh-b32bb42b8</span>
-              <div class="channel-links">
-                <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="linkedin-link" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <span>Connect on LinkedIn</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
+              <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="linkedin-link" target="_blank" rel="noopener noreferrer" class="text-link">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
             </div>
 
             <div class="channel-row">
-              <span class="channel-label">Live Portfolio</span>
+              <span class="channel-label label">Live Portfolio</span>
               <span class="channel-value">hsaka25.github.io</span>
-              <div class="channel-links">
-                <a href="https://hsaka25.github.io/" target="_blank" rel="noopener noreferrer" class="channel-link">
-                  <span>Open Deployed Site</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
+              <a href="https://hsaka25.github.io/" target="_blank" rel="noopener noreferrer" class="text-link">Open Deployed Site<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
 
-          <div class="form-panel glass reveal" style="--d:80ms">
+          <div class="form-panel reveal" style="--d:80ms">
             <h3 class="form-panel-title">Send a Direct Message</h3>
             <p class="form-panel-sub">All fields are required. Your message goes directly to my inbox.</p>
 
@@ -869,9 +785,6 @@
 
               <button type="submit" class="btn btn-primary" id="form-submit-btn">
                 <span class="btn-label">Send Message</span>
-                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
               </button>
 
               <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
@@ -893,35 +806,15 @@
       </div>
 
       <div class="footer-actions">
-        <button type="button" class="btn btn-ghost btn-sm share-portfolio-btn" id="footer-share-btn">
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>Share</span>
-        </button>
-
-        <a href="https://github.com/HSAKA25" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-
-        <a href="#hero" class="btn btn-secondary btn-sm" id="back-to-top-btn">
-          <span>Back to Top</span>
-          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
-        </a>
+        <button type="button" class="text-link share-portfolio-btn" id="footer-share-btn">Share</button>
+        <a href="https://github.com/HSAKA25" target="_blank" rel="noopener noreferrer" class="text-link">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="#hero" class="text-link" id="back-to-top-btn">Back to Top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </div>
   </footer>
 
   <!-- Toast Notification -->
   <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
-    <svg class="toast-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
     <span id="toast-message">Notification</span>
   </div>
 
