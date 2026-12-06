@@ -22,6 +22,9 @@
     const REPO_TASKFLOW = "https://github.com/HSAKA25/TaskFlow";
     const REPO_LOST_FOUND = "https://github.com/HSAKA25/Lost-and-Found-Portal";
 
+    // Live app URLs
+    const LOSTFOUND_LIVE_URL = "https://hsaka25.github.io/smart-college-lost-and-found-portal/";
+
     // E-book URLs
     const EBOOK_COA = "https://akash-cod-project.netlify.app/";
     const EBOOK_SETS = "https://stately-malasada-53a019.netlify.app/";
@@ -114,7 +117,8 @@
         built: 'Built a centralized web portal providing structured item reporting, category filtering, campus location tagging (laboratories, auditoriums, library), and a status lifecycle for claimed belongings.',
         stack: ['HTML5', 'CSS3', 'JavaScript', 'REST APIs', 'Full-Stack'],
         links: [
-          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source', primary: true }
+          { id: 'live-lostfound-link', href: LOSTFOUND_LIVE_URL, label: 'Open live app', primary: true },
+          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source' }
         ]
       }
     ];
@@ -384,6 +388,8 @@
           'journey-play-link': PLAY_STORE_GROCIFY_URL,
           'journey-grocify-link': REPO_GROCIFY,
           'journey-lostfound-link': REPO_LOST_FOUND,
+          'journey-lostfound-live-link': LOSTFOUND_LIVE_URL,
+          'fallback-lostfound-live-link': LOSTFOUND_LIVE_URL,
           'ebook-coa-link': EBOOK_COA,
           'ebook-sets-link': EBOOK_SETS,
           'ebook-devops-link': EBOOK_DEVOPS,
@@ -2205,7 +2211,7 @@
           const p = projectByKey[appEl.getAttribute('data-app')];
           if (p && p.links) {
             p.links.forEach((l) => {
-              items.push({ label: l.href === PLAY_STORE ? 'Get it on Google Play' : 'View source', href: l.href });
+              items.push({ label: l.href === PLAY_STORE ? 'Get it on Google Play' : (l.href === LOSTFOUND_LIVE_URL ? 'Open live app' : 'View source'), href: l.href });
             });
           }
           if (route === 'resume') items.push({ label: 'Download resume', act: 'resume' });
