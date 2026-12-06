@@ -33,7 +33,7 @@
   <meta name="twitter:image:alt" content="Akash Singh - Android &amp; Full-Stack (MERN) Developer Portfolio">
 
   <!-- Favicon (Inline SVG Data URI with "AS" Monogram) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231F4FFF'/><text x='50' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='42' fill='%23FFFFFF' text-anchor='middle'>AS</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='30' fill='%231F4FFF'/><text x='50' y='65' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='42' fill='%23FFFFFF' text-anchor='middle'>AS</text></svg>">
 
   <!-- JSON-LD Person Schema (No placeholder LinkedIn in sameAs) -->
   <script type="application/ld+json" id="person-schema">
@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Early Synchronous Theme Detection + "js" flag (phone UI only exists under html.js; prevents flash on load) -->
+  <!-- Early Synchronous Setup: "js" flag (phone UI only exists under html.js), theme, first-visit lock screen, intro flag -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -101,6 +101,11 @@
         meta.setAttribute('content', theme === 'light' ? '#F4F6FA' : '#0A0F1C');
       }
 
+      // Lock screen: first visit of a session only; a direct hash route (e.g. #/projects) bypasses it.
+      var unlocked = false;
+      try { unlocked = sessionStorage.getItem('akash_portfolio_unlocked') === '1'; } catch (e) {}
+      if (!unlocked && !window.location.hash) root.classList.add('locked');
+
       // One-time icon pop-in on first load (removed again by script.js); never under reduced motion.
       if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
         root.classList.add('intro');
@@ -108,7 +113,7 @@
 
       // Failsafe: if the main script never finished, drop the phone UI so every section stays readable as a normal page.
       window.addEventListener('load', function () {
-        if (!root.hasAttribute('data-ready')) root.classList.remove('js', 'intro');
+        if (!root.hasAttribute('data-ready')) root.classList.remove('js', 'intro', 'locked');
       });
     })();
   </script>
@@ -117,26 +122,40 @@
 </head>
 <body>
 
-  <!-- Inline icon sprite (decorative, drawn here; no brand marks) -->
+  <!-- Inline icon set (24px grid, 2px stroke, round caps and joins; decorative, no brand marks) -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-skills" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
-      <symbol id="i-projects" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
-      <symbol id="i-journey" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 000-6h-4a3 3 0 010-6h6"/></symbol>
-      <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.2L8 21l4-2 4 2-1-7.8"/></symbol>
-      <symbol id="i-books" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3V4z"/><path d="M5 17a3 3 0 013-3h10"/></symbol>
-      <symbol id="i-resume" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
-      <symbol id="i-contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-skills" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-projects" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-journey" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h7"/></symbol>
+      <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.6L7.5 21l4.5-2.4 4.5 2.4-1.2-7.4"/></symbol>
+      <symbol id="i-books" viewBox="0 0 24 24"><path d="M5 4.5h11a2.5 2.5 0 012.5 2.5v13H7.5A2.5 2.5 0 015 17.5z"/><path d="M5 17.5A2.5 2.5 0 017.5 15h11"/></symbol>
+      <symbol id="i-resume" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V21h-12z"/><path d="M14 3v4.5h4.5M9.5 13h5M9.5 17h5"/></symbol>
+      <symbol id="i-contact" viewBox="0 0 24 24"><path d="M5 6a3 3 0 013-3h8a3 3 0 013 3v7a3 3 0 01-3 3h-5l-4.5 4v-4H8a3 3 0 01-3-3z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
       <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-      <symbol id="i-nav-back" viewBox="0 0 24 24"><path d="M16 5L7 12l9 7z"/></symbol>
-      <symbol id="i-nav-home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></symbol>
-      <symbol id="i-nav-quick" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3"/></symbol>
-      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
-      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 017.5 4H16"/></symbol>
       <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-3.9M8.2 13.2l7.6 3.9"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></symbol>
+      <symbol id="i-recents" viewBox="0 0 24 24"><rect x="4.5" y="7" width="15" height="12" rx="3"/><path d="M7.5 3.5h9"/></symbol>
+      <symbol id="i-apps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 20l8-8M13 5a4 4 0 004.5 5.3l2 2L17 15l-2-2A4 4 0 0113 5z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/></symbol>
     </defs>
   </svg>
 
@@ -162,6 +181,16 @@
 
           <p class="profile-role">Android &amp; Full-Stack (MERN) Developer &middot; MCA Student at CHRIST (Deemed to be University), Delhi NCR</p>
           <p class="profile-bio">I build production Android applications with Java and MVVM, and full-stack web platforms with the MERN stack. From publishing Grocify on Google Play to building QuizzAI with Firebase and MVVM, I focus on modular, reliable engineering — with prompt engineering as an added skill I'm actively sharpening.</p>
+
+            <!-- Recruiter quick-links bar: always visible, plain buttons that drive the phone -->
+            <nav class="qlinks" id="qlinks" aria-label="Quick links">
+              <a href="#skills" class="btn btn-primary" data-route="skills">Skills</a>
+              <a href="#projects" class="btn btn-primary" data-route="projects">Projects</a>
+              <a href="#resume" class="btn btn-primary" data-route="resume">Resume</a>
+              <a href="#contact" class="btn btn-primary" data-route="contact">Contact</a>
+              <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="side-linkedin-link" class="btn btn-ghost linkedin-element" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a href="https://github.com/HSAKA25" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </nav>
 
           <!-- "At a glance" fact sheet -->
           <section class="fact-sheet" aria-labelledby="glance-title">
@@ -261,16 +290,6 @@
             <a href="assets/resume.pdf" class="text-link resume-btn" id="hero-resume-btn">Download resume</a>
           </p>
         </div>
-
-        <!-- Recruiter quick-links bar: always visible, plain buttons that drive the phone -->
-        <nav class="qlinks" id="qlinks" aria-label="Quick links">
-          <a href="#skills" class="btn btn-primary" data-route="skills">Skills</a>
-          <a href="#projects" class="btn btn-primary" data-route="projects">Projects</a>
-          <a href="#resume" class="btn btn-primary" data-route="resume">Resume</a>
-          <a href="#contact" class="btn btn-primary" data-route="contact">Contact</a>
-          <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="side-linkedin-link" class="btn btn-ghost linkedin-element" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <a href="https://github.com/HSAKA25" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-        </nav>
       </div>
 
       <footer class="site-footer" id="site-footer">
@@ -283,625 +302,770 @@
          below is an ordinary section of one readable page.
          ====================================================================== -->
     <div class="phone-col">
-      <div class="phone" id="phone">
-        <span class="phone-camera" aria-hidden="true"></span>
-        <div class="phone-screen" id="phone-screen">
+      <div class="phone-stack">
+        <div class="phone" id="phone">
+          <span class="hw-btn hw-vol" aria-hidden="true"></span>
+          <span class="hw-btn hw-power" aria-hidden="true"></span>
+          <div class="phone-bezel">
+            <div class="phone-screen" id="phone-screen">
+              <span class="phone-camera" aria-hidden="true"><i></i></span>
 
-          <!-- Status bar -->
-          <div class="statusbar" id="statusbar">
-            <span class="sb-time" id="sb-time" aria-hidden="true">00:00</span>
-            <span class="sb-right">
-              <span class="sb-icons" aria-hidden="true">
-                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg>
-                <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.2 4.3a9.6 9.6 0 0113.6 0M3.7 6.9a6 6 0 018.6 0M6.2 9.4a2.4 2.4 0 013.6 0"/></svg>
-                <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.75" y="0.75" width="19.5" height="10.5" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="2.8" y="2.8" width="13" height="6.4" rx="1.4" fill="currentColor"/><rect x="21.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor"/></svg>
-              </span>
-              <button type="button" class="sb-btn" id="shade-toggle" aria-expanded="false" aria-controls="shade" aria-label="Quick settings">
-                <svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>
-              </button>
-            </span>
-          </div>
-
-          <!-- Quick-settings shade -->
-          <div class="shade-scrim" id="shade-scrim" hidden></div>
-          <div class="shade" id="shade" role="dialog" aria-modal="true" aria-label="Quick settings" hidden inert>
-            <div class="shade-panel">
-              <div class="shade-head">
-                <p class="shade-title">Quick settings</p>
-                <button type="button" class="shade-close" id="shade-close">Done</button>
+              <!-- Status bar -->
+              <div class="statusbar" id="statusbar">
+                <span class="sb-left">
+                  <span class="sb-time" data-clock aria-hidden="true">00:00</span>
+                </span>
+                <span class="sb-cutout" aria-hidden="true"></span>
+                <span class="sb-right">
+                  <span class="sb-icons" aria-hidden="true">
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="currentColor"><rect x="0" y="9" width="3.2" height="5" rx="1.1"/><rect x="4.9" y="6.3" width="3.2" height="7.7" rx="1.1"/><rect x="9.8" y="3.4" width="3.2" height="10.6" rx="1.1"/><rect x="14.7" y="0" width="3.2" height="14" rx="1.1"/></svg>
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.3 4.6a10.8 10.8 0 0115.4 0M3.9 7.6a7 7 0 0110.2 0M6.6 10.5a3.1 3.1 0 014.8 0"/></svg>
+                    <svg width="26" height="14" viewBox="0 0 26 14" fill="none"><rect x="0.9" y="1.4" width="21.2" height="11.2" rx="3.4" stroke="currentColor" stroke-width="1.6"/><rect class="bat-fill" data-battery-fill x="2.9" y="3.4" width="16" height="7.2" rx="1.8" fill="currentColor"/><rect x="23.4" y="4.8" width="2" height="4.4" rx="1" fill="currentColor"/></svg>
+                  </span>
+                  <button type="button" class="sb-btn" id="shade-toggle" aria-expanded="false" aria-controls="shade" aria-label="Quick settings">
+                    <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>
+                  </button>
+                </span>
               </div>
 
-              <div class="qs-tiles">
-                <button type="button" class="qs-tile" id="theme-toggle" role="switch" aria-checked="false">
-                  <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>
-                  <span class="qs-name">Dark mode</span>
-                  <span class="qs-state" id="theme-state">Off</span>
-                </button>
-                <button type="button" class="qs-tile copy-email-btn" id="qs-copy-email">
-                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
-                  <span class="qs-name">Copy email</span>
-                  <span class="qs-state" data-copy-state>Tap to copy</span>
-                </button>
-                <button type="button" class="qs-tile share-portfolio-btn" id="qs-share">
-                  <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>
-                  <span class="qs-name">Share</span>
-                  <span class="qs-state">Portfolio link</span>
-                </button>
-                <a href="assets/resume.pdf" class="qs-tile resume-btn" id="qs-resume">
-                  <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-                  <span class="qs-name">Download resume</span>
-                  <span class="qs-state">PDF</span>
-                </a>
+              <div class="middle" id="middle">
+
+                <!-- ================================================================
+                     SCREENS (one <section> per app; only the active one shows)
+                     ================================================================ -->
+                <main class="screens" id="screens" tabindex="-1">
+
+                  <!-- HOME: favourites only; every other app lives in the All apps drawer -->
+                  <section class="screen screen-home" id="home" data-title="Home" aria-labelledby="home-title">
+                    <div class="wallpaper" aria-hidden="true"><span class="wp-layer"></span></div>
+                    <h2 class="visually-hidden" id="home-title" tabindex="-1">Home</h2>
+
+                    <div class="screen-body home-body" id="home-body">
+                      <form class="search-pill" id="search-form" role="search">
+                        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input type="search" id="home-search" name="q" aria-label="Search apps, skills, projects and certificates" placeholder="Search apps, skills, projects" autocomplete="off" enterkeyhint="search" spellcheck="false">
+                        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+                      </form>
+                      <p class="visually-hidden" id="search-status" role="status" aria-live="polite"></p>
+                      <div class="search-results" id="search-results" hidden>
+                        <ul id="search-list" role="list"></ul>
+                      </div>
+
+                      <div class="home-widgets" id="home-widgets">
+                        <div class="widget widget-clock">
+                          <p class="clock-time" id="home-time" data-clock>00:00</p>
+                          <div class="clock-meta">
+                            <p class="clock-date" id="home-date" data-date>&nbsp;</p>
+                            <p class="clock-name">Akash Singh</p>
+                            <p class="clock-role">Android developer</p>
+                          </div>
+                        </div>
+
+                        <div class="widget widget-glance">
+                          <h3 class="widget-title">Highlights</h3>
+                          <ul class="glance-list" role="list">
+                            <li><span>Published</span><a href="#projects/grocify" data-route="projects/grocify">Grocify on Google Play</a></li>
+                            <li><span>Recognition</span><a href="#journey" data-route="journey">SIH 2025 Grand Finalist</a></li>
+                            <li><span>Research</span><a href="#projects/grocify" data-route="projects/grocify">IEEE paper (in&nbsp;progress)</a></li>
+                          </ul>
+                        </div>
+
+                        <section class="apps" aria-labelledby="apps-projects-title">
+                          <div class="apps-head">
+                            <h3 class="apps-title" id="apps-projects-title">Project apps</h3>
+                            <a href="#projects" class="apps-all" data-route="projects">All projects<span class="visually-hidden"> (open the Projects app)</span></a>
+                          </div>
+                          <ul class="app-grid is-five" role="list">
+                            <li><a href="#projects/grocify" class="app" data-route="projects/grocify" data-app="grocify" style="--i:0"><span class="app-ico"><span class="app-icon ic-blue" aria-hidden="true"><span class="app-mono">Gr</span></span><span class="app-badge" hidden></span></span><span class="app-label">Grocify</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                            <li><a href="#projects/quizzai" class="app" data-route="projects/quizzai" data-app="quizzai" style="--i:1"><span class="app-ico"><span class="app-icon ic-navy" aria-hidden="true"><span class="app-mono">Qz</span></span><span class="app-badge" hidden></span></span><span class="app-label">QuizzAI</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                            <li><a href="#projects/taskflow" class="app" data-route="projects/taskflow" data-app="taskflow" style="--i:2"><span class="app-ico"><span class="app-icon ic-slate" aria-hidden="true"><span class="app-mono">TF</span></span><span class="app-badge" hidden></span></span><span class="app-label">TaskFlow</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                            <li><a href="#projects/lost-found" class="app" data-route="projects/lost-found" data-app="lost-found" style="--i:3"><span class="app-ico"><span class="app-icon ic-steel" aria-hidden="true"><span class="app-mono">LF</span></span><span class="app-badge" hidden></span></span><span class="app-label"><span class="visually-hidden">Smart College </span>Lost &amp; Found</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                            <li><a href="#projects/adaptigrid" class="app" data-route="projects/adaptigrid" data-app="adaptigrid" style="--i:4"><span class="app-ico"><span class="app-icon ic-ink" aria-hidden="true"><span class="app-mono">AG</span></span><span class="app-badge" hidden></span></span><span class="app-label">AdaptiGrid</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                          </ul>
+                        </section>
+
+                        <div class="profile-slot" id="profile-slot"></div>
+
+                        <p class="home-credit">&copy; <span class="current-year">2026</span> Akash Singh</p>
+                      </div>
+                    </div>
+
+                    <div class="handle-row">
+                      <button type="button" class="allapps-handle" id="open-drawer" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
+                        <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg><span>All apps</span>
+                      </button>
+                    </div>
+
+                    <nav class="dock" id="dock" aria-label="Dock">
+                      <a href="#skills" class="app" data-route="skills" style="--i:5"><span class="app-ico"><span class="app-icon tone-blue" aria-hidden="true"><svg class="ico"><use href="#i-skills"/></svg></span></span><span class="app-label">Skills</span></a>
+                      <a href="#projects" class="app" data-route="projects" data-app="projects" style="--i:6"><span class="app-ico"><span class="app-icon tone-slate" aria-hidden="true"><svg class="ico"><use href="#i-projects"/></svg></span><span class="app-badge" hidden></span></span><span class="app-label">Projects</span><span class="visually-hidden app-badge-sr"></span></a>
+                      <a href="#resume" class="app" data-route="resume" style="--i:7"><span class="app-ico"><span class="app-icon tone-ink" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg></span></span><span class="app-label">Resume</span></a>
+                      <a href="#contact" class="app" data-route="contact" style="--i:8"><span class="app-ico"><span class="app-icon tone-blue" aria-hidden="true"><svg class="ico"><use href="#i-contact"/></svg></span></span><span class="app-label">Contact</span></a>
+                    </nav>
+                  </section>
+
+                  <!-- JOURNEY (static semantic HTML; no JS needed for content) -->
+                  <!--
+                    JOURNEY — chapter template. Edit the <li class="tl-item"> blocks below in this order.
+                    Fields: stage, period (optional), title, story (1-2 sentences, first person), links (optional proof links).
+                    Adding a date later (e.g. from LinkedIn): put <span class="tl-period">YYYY – YYYY</span> right after the
+                    .tl-stage span in that chapter's .tl-meta. With no period, only the stage label is shown.
+                  -->
+                  <section class="screen" id="journey" data-title="Journey" aria-labelledby="journey-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Journey</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="journey-title" tabindex="-1">Journey</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <div class="tl-head">
+                        <img class="tl-avatar" src="assets/avatar.jpg" alt="" width="48" height="48" loading="lazy" decoding="async">
+                        <div>
+                          <p class="screen-kicker">From first Android apps to a release on Google Play</p>
+                          <p class="screen-lead">How I got here, chapter by chapter.</p>
+                        </div>
+                      </div>
+
+                      <ol class="timeline" role="list">
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Foundation</span><span class="tl-period">2023&#8288;&ndash;&#8288;2026</span></p>
+                          <h3 class="tl-title">BCA in Data Science &amp; AI</h3>
+                          <p class="tl-story">I completed my BCA in Data Science &amp; AI at Shri Ramswaroop Memorial University (SRMU), Lucknow, 2023&#8288;&ndash;&#8288;2026. It gave me my base in data structures, statistics, Python and applied machine learning.</p>
+                        </li>
+
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Learning to build</span><span class="tl-period">2025</span></p>
+                          <h3 class="tl-title">Mobile app development internship</h3>
+                          <p class="tl-story">I completed an Internship in Mobile App Development using Android at NIELIT in June 2025.</p>
+                          <ul class="tl-links" role="list">
+                            <li><a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" id="journey-nielit-link" class="text-link" target="_blank" rel="noopener noreferrer">NIELIT credential<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                          </ul>
+                        </li>
+
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">First apps</span></p>
+                          <h3 class="tl-title">QuizzAI and TaskFlow</h3>
+                          <p class="tl-story">I built QuizzAI, a native Android quiz app covering 10 programming languages with Firebase and a Dialogflow chatbot, and TaskFlow, a notes and checklists app inspired by Google Keep.</p>
+                          <ul class="tl-links" role="list">
+                            <li><a href="https://github.com/HSAKA25/QuizzAI" id="journey-quizzai-link" class="text-link" target="_blank" rel="noopener noreferrer">QuizzAI on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                            <li><a href="https://github.com/HSAKA25/TaskFlow" id="journey-taskflow-link" class="text-link" target="_blank" rel="noopener noreferrer">TaskFlow on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                          </ul>
+                        </li>
+
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Shipping</span></p>
+                          <h3 class="tl-title">Grocify goes live on Google Play</h3>
+                          <p class="tl-story">I built Grocify first as a MERN web app, then rebuilt it as a native Android app in Java and published it on Google Play. Alongside it, I built Smart College Lost &amp; Found, a web portal for reporting and claiming lost items on campus.</p>
+                          <ul class="tl-links" role="list">
+                            <li><a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="journey-play-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on Google Play<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                            <li><a href="https://github.com/HSAKA25/Grocify" id="journey-grocify-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                            <li><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" id="journey-lostfound-link" class="text-link" target="_blank" rel="noopener noreferrer">Lost &amp; Found on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                          </ul>
+                        </li>
+
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Recognition</span><span class="tl-period">2025</span></p>
+                          <h3 class="tl-title">Smart India Hackathon Grand Finalist</h3>
+                          <p class="tl-story">With Team UnderCover Coders, I was a Grand Finalist at Smart India Hackathon 2025, building as a team under tight time limits.</p>
+                        </li>
+
+                        <li class="tl-item is-now">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Now</span></p>
+                          <h3 class="tl-title">MCA, research and prompt engineering</h3>
+                          <p class="tl-story">I'm currently pursuing my MCA at CHRIST (Deemed to be University), Delhi NCR campus. I'm also writing an IEEE-format research paper on Grocify (in&nbsp;progress) and adding prompt engineering to my skills.</p>
+                        </li>
+
+                        <li class="tl-item">
+                          <span class="tl-dot" aria-hidden="true"></span>
+                          <p class="tl-meta"><span class="tl-stage">Next</span></p>
+                          <h3 class="tl-title">Internships and SDE roles</h3>
+                          <p class="tl-story">I'm open to internships and SDE roles in Android and full-stack development.</p>
+                          <div class="tl-actions">
+                            <a href="#contact" class="btn btn-primary btn-sm" data-route="contact">Contact me</a>
+                            <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="journey-linkedin-link" class="text-link linkedin-element" target="_blank" rel="noopener noreferrer">Full timeline on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+                      </ol>
+
+                      <div class="pref-card explore">
+                        <h3 class="pref-head">Currently exploring</h3>
+                        <ul class="explore-list" role="list">
+                          <li class="explore-item">Data structures and algorithms in Java &amp; Python</li>
+                          <li class="explore-item">Modular full-stack web and mobile apps</li>
+                          <li class="explore-item">Clean architecture &amp; software design</li>
+                          <li class="explore-item">Prompt engineering</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- SKILLS (core stack, languages and domain groups render from SKILLS in the script) -->
+                  <section class="screen" id="skills" data-title="Skills" aria-labelledby="skills-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Skills</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="skills-title" tabindex="-1">Skills</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <p class="screen-kicker">Tools &amp; technologies I build with</p>
+                      <p class="screen-lead">Organized by domain across Android, full-stack web, databases, and prompt engineering.</p>
+                      <p class="skills-summary">Android and full-stack developer: Java, MERN, Firebase, with prompt engineering as an added skill.</p>
+
+                      <div class="core-panel" id="core-panel"></div>
+
+                      <div class="skills-grid" id="skills-grid"></div>
+
+                      <!-- Fallback shown only if JavaScript is unavailable (keep in sync with SKILLS in the script) -->
+                      <div class="skills-fallback" id="skills-fallback">
+                        <div class="fallback-item"><h3>Core stack</h3><p>Java, Android Studio, MVVM, Firebase, React.js, Node.js, Express.js, MongoDB, Python, SQL</p></div>
+                        <div class="fallback-item"><h3>Core languages</h3><p>Java, Python, JavaScript (ES6+), C, SQL</p></div>
+                        <div class="fallback-item"><h3>Android Development</h3><p>Java, Android Studio, MVVM Architecture, Material Design 3, Firebase Auth, Google Play Console</p></div>
+                        <div class="fallback-item"><h3>Full-Stack &amp; Web</h3><p>React.js, Node.js, Express.js, RESTful APIs, JavaScript (ES6+), HTML5 &amp; CSS3, Dialogflow Webhooks</p></div>
+                        <div class="fallback-item"><h3>Prompt Engineering &amp; AI Tools</h3><p>Prompt Engineering, Dialogflow, Conversational Chatbots, NumPy, Pandas, scikit-learn</p></div>
+                        <div class="fallback-item"><h3>Databases &amp; Cloud</h3><p>MongoDB, Cloud Firestore, Firebase, MySQL</p></div>
+                        <div class="fallback-item"><h3>Tools &amp; Platforms</h3><p>Git, GitHub, Google Colab, Netlify, GitHub Pages</p></div>
+                      </div>
+                    </div>
+
+                    <!-- Skill highlight status: bottom action bar (set by selecting a Core stack / Core languages skill) -->
+                    <div class="action-bar" id="skills-match-bar" hidden>
+                      <p class="skill-match-text" data-match-text></p>
+                      <div class="skill-match-actions">
+                        <a href="#projects" class="btn btn-primary btn-sm" data-route="projects">View projects</a>
+                        <button type="button" class="btn btn-ghost btn-sm" data-match-clear>Clear</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- CERTIFICATES (static list; visible without JS) -->
+                  <section class="screen" id="certificates" data-title="Certificates" aria-labelledby="certificates-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Certificates</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="certificates-title" tabindex="-1">Certificates</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <p class="screen-kicker">Licenses &amp; certifications</p>
+                      <p class="screen-lead">Courses and credentials I have completed.</p>
+
+                      <ul class="cert-list pref-card" role="list">
+                        <li class="cert-row is-featured">
+                          <span class="cert-logo" aria-hidden="true">NI</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">NIELIT (National Institute of Electronics &amp; Information Technology)</p>
+                            <h3 class="cert-title">Internship in Mobile App Development using Android</h3>
+                            <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
+                            <a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Internship in Mobile App Development using Android (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IS</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">Infosys Springboard</p>
+                            <h3 class="cert-title">JavaScript By Example</h3>
+                            <p class="cert-date">Issued <time datetime="2026-07">Jul 2026</time></p>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">IBM MTA: Introduction to Programming Using Python</h3>
+                            <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
+                            <a href="https://courses.srmcem.skillsnetwork.site/certificates/2aedd2113adc46e799c9b61d1a0e3739" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM MTA: Introduction to Programming Using Python (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">Artificial Intelligence Analyst</h3>
+                            <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
+                            <a href="https://courses.srmcem.skillsnetwork.site/certificates/df5f239c79ff4dafaedaff2864bdc2a2" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Artificial Intelligence Analyst (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">Data Science &amp; Artificial Intelligence (DS &amp; AI)</h3>
+                            <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
+                            <a href="https://srmcem.skillsnetwork.site/certificates/cdfee5f0-376f-4f55-86c9-d197b1df384e" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Science &amp; Artificial Intelligence (DS &amp; AI) (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">Data Analysis Using Python</h3>
+                            <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
+                            <a href="https://courses.srmcem.skillsnetwork.site/certificates/33f076e05a6c43299491c8d03eff6f09" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Analysis Using Python (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">Data Visualization</h3>
+                            <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
+                            <a href="https://courses.srmcem.skillsnetwork.site/certificates/84380cd117e54c0f8bba1b9f4af7df77" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Visualization (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">FC</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">freeCodeCamp</p>
+                            <h3 class="cert-title">Scientific Computing with Python</h3>
+                            <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
+                            <a href="https://www.freecodecamp.org/certification/fcc79d22125-bf5a-4aa9-9f04-4f4987e04fdd/scientific-computing-with-python-v7" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Scientific Computing with Python (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">LT</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">L&amp;T EduTech</p>
+                            <h3 class="cert-title">Networking and Security Professional</h3>
+                            <p class="cert-date">Issued <time datetime="2025-04">Apr 2025</time></p>
+                          </div>
+                        </li>
+
+                        <li class="cert-row">
+                          <span class="cert-logo" aria-hidden="true">IB</span>
+                          <div class="cert-text">
+                            <p class="cert-issuer">IBM</p>
+                            <h3 class="cert-title">IBM Cognos Analytics V11.1.x Reporting Essentials</h3>
+                            <p class="cert-date">Issued <time datetime="2024-05">May 2024</time></p>
+                            <a href="https://www.credly.com/badges/ae6f9d7e-b5fc-449c-8d1d-b66e3730370e/print" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM Cognos Analytics V11.1.x Reporting Essentials (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </section>
+
+                  <!-- PROJECTS (rows rendered from the PROJECTS array in the script; each row opens a Play Store-style detail screen) -->
+                  <section class="screen" id="projects" data-title="Projects" aria-labelledby="projects-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Projects</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="projects-title" tabindex="-1">Projects</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <p class="screen-kicker">Selected engineering projects</p>
+                      <p class="screen-lead">Production Android apps and full-stack web platforms built from the ground up.</p>
+
+                      <div class="projects-toolbar">
+                        <div class="filter-group" role="group" aria-label="Filter projects by category">
+                          <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
+                            <span>All</span>
+                            <span class="filter-count">4</span>
+                          </button>
+                          <button type="button" class="filter-tab" data-filter="android" aria-pressed="false">
+                            <span>Android</span>
+                            <span class="filter-count">3</span>
+                          </button>
+                          <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">
+                            <span>Web</span>
+                            <span class="filter-count">2</span>
+                          </button>
+                        </div>
+                        <div class="projects-count-status" id="projects-count-status" aria-live="polite">
+                          Showing all 4 projects
+                        </div>
+                      </div>
+
+                      <p class="visually-hidden" id="skill-match-live" aria-live="polite"></p>
+
+                      <div class="projects-list" id="projects-list" data-view="all"></div>
+
+                      <!-- Fallback shown only if JavaScript is unavailable (keep in sync with PROJECTS) -->
+                      <div class="projects-fallback" id="projects-fallback">
+                        <article class="fallback-item">
+                          <h3>Grocify</h3>
+                          <p>Full-Stack Web &amp; Native Android Rebuild &middot; Published on Google Play &middot; IEEE paper in progress</p>
+                          <div class="fallback-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" class="text-link" target="_blank" rel="noopener noreferrer">Get it on Google Play &rarr;</a>
+                            <a href="https://github.com/HSAKA25/Grocify" class="text-link" target="_blank" rel="noopener noreferrer">View Grocify Source &rarr;</a>
+                          </div>
+                        </article>
+                        <article class="fallback-item">
+                          <h3>QuizzAI</h3>
+                          <p>Native Android Application &middot; Android App</p>
+                          <div class="fallback-links"><a href="https://github.com/HSAKA25/QuizzAI" class="text-link" target="_blank" rel="noopener noreferrer">View QuizzAI Source &rarr;</a></div>
+                        </article>
+                        <article class="fallback-item">
+                          <h3>TaskFlow</h3>
+                          <p>Android Application &middot; Mobile Productivity</p>
+                          <div class="fallback-links"><a href="https://github.com/HSAKA25/TaskFlow" class="text-link" target="_blank" rel="noopener noreferrer">View TaskFlow Source &rarr;</a></div>
+                        </article>
+                        <article class="fallback-item">
+                          <h3>Smart College Lost &amp; Found</h3>
+                          <p>Full-Stack Web Development &middot; Campus Utility</p>
+                          <div class="fallback-links"><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" class="text-link" target="_blank" rel="noopener noreferrer">View Lost &amp; Found Source &rarr;</a></div>
+                        </article>
+                      </div>
+
+                      <!-- Low-emphasis "Other work" (not part of the main list or filters) -->
+                      <div class="other-work pref-card">
+                        <h3 class="pref-head">Other work</h3>
+                        <ul role="list">
+                          <li class="other-work-item">
+                            <p class="other-work-text"><a href="#projects/adaptigrid" class="other-work-name" data-route="projects/adaptigrid">AdaptiGrid</a> &mdash; hackathon prototype &middot; Python</p>
+                            <a href="https://github.com/HSAKA25/AdaptiGrid" id="repo-adaptigrid-link" class="text-link other-work-link" target="_blank" rel="noopener noreferrer">Repository<span class="visually-hidden"> for AdaptiGrid (opens in a new tab)</span> <span aria-hidden="true">&nearr;</span></a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Skill highlight status (same state as the Skills screen) -->
+                    <div class="action-bar" id="skill-match-bar" hidden>
+                      <p class="skill-match-text" id="skill-match-text" data-match-text></p>
+                      <button type="button" class="btn btn-ghost btn-sm" id="skill-match-clear" data-match-clear>Clear</button>
+                    </div>
+                  </section>
+
+                  <!-- BOOKS (static covers; visible without JS) -->
+                  <section class="screen" id="books" data-title="Books" aria-labelledby="books-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Books</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="books-title" tabindex="-1">Books</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <p class="screen-kicker">E-Books</p>
+                      <!-- PLEASE CONFIRM: the word "courses" in the lead below. -->
+                      <p class="screen-lead">Interactive digital books I built for my courses.</p>
+
+                      <ul class="ebooks-grid" role="list">
+                        <li class="ebook">
+                          <div class="ebook-cover ic-blue">
+                            <span class="ebook-initials" aria-hidden="true">COA</span>
+                          </div>
+                          <div class="ebook-body">
+                            <span class="tag">Interactive e-book</span>
+                            <h3 class="ebook-title">Computer Organization &amp; Architecture</h3>
+                            <p class="ebook-desc">Interactive digital book with flashcards, a practice quiz, search, bookmarks and a study dashboard that saves progress in the browser.</p>
+                            <a href="https://akash-cod-project.netlify.app/" id="ebook-coa-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Computer Organization &amp; Architecture (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <li class="ebook">
+                          <div class="ebook-cover ic-slate">
+                            <span class="ebook-initials" aria-hidden="true">SET</span>
+                          </div>
+                          <div class="ebook-body">
+                            <span class="tag">Interactive e-book</span>
+                            <h3 class="ebook-title">Introductory Notes on Sets</h3>
+                            <p class="ebook-desc">Interactive digital book with flashcards.</p>
+                            <a href="https://stately-malasada-53a019.netlify.app/" id="ebook-sets-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Introductory Notes on Sets (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+
+                        <!-- PLEASE CONFIRM: description for the DevOps e-book. Its badge says "Digital e-book" because the brief describes it as a digital (not interactive) e-book. -->
+                        <li class="ebook">
+                          <div class="ebook-cover ic-ink">
+                            <span class="ebook-initials" aria-hidden="true">DEV</span>
+                          </div>
+                          <div class="ebook-body">
+                            <span class="tag">Digital e-book</span>
+                            <h3 class="ebook-title">DevOps Model (Software Engineering)</h3>
+                            <p class="ebook-desc">Digital e-book on the DevOps model for Software Engineering, hosted on GitHub Pages.</p>
+                            <a href="https://hsaka25.github.io/DevOps-E-Book/" id="ebook-devops-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: DevOps Model (opens in a new tab)</span></a>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </section>
+
+                  <!-- RESUME ("Files" style) -->
+                  <section class="screen" id="resume" data-title="Resume" aria-labelledby="resume-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Resume</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="resume-title" tabindex="-1">Resume</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <div class="file-card">
+                        <span class="file-icon" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg><span class="file-ext">PDF</span></span>
+                        <div class="file-text">
+                          <p class="file-name">Akash_Singh_Resume.pdf</p>
+                          <p class="file-sub">PDF document &middot; Android &amp; Full-Stack (MERN) Developer</p>
+                        </div>
+                      </div>
+                      <p class="screen-lead">Open to internships and SDE roles in Android and full-stack development.</p>
+
+                      <div class="resume-actions">
+                        <a href="assets/resume.pdf" class="btn btn-primary btn-wide resume-btn" id="resume-download-btn"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
+                        <button type="button" class="btn btn-soft btn-wide share-portfolio-btn" id="resume-share-btn"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Share portfolio</button>
+                        <button type="button" class="btn btn-soft btn-wide copy-email-btn" id="resume-copy-btn"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy email</span></button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- CONTACT ("Messages" style compose screen) -->
+                  <section class="screen" id="contact" data-title="Contact" aria-labelledby="contact-title">
+                    <header class="appbar">
+                      <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+                      <span class="appbar-title" aria-hidden="true">Contact</span>
+                    </header>
+                    <div class="screen-body">
+                      <h2 class="large-title" id="contact-title" tabindex="-1">Contact</h2>
+                      <span class="title-sentinel" aria-hidden="true"></span>
+                      <p class="screen-kicker">Have an opportunity or project? Let's connect.</p>
+                      <p class="screen-lead">Whether you are recruiting for software engineering internships, full-stack roles, or collaborating on Android and web projects, feel free to reach out directly.</p>
+
+                      <div class="channels pref-card">
+                        <div class="channel-row channel-email">
+                          <span class="channel-ico" aria-hidden="true"><svg class="ico"><use href="#i-contact"/></svg></span>
+                          <div class="channel-text">
+                            <span class="label">Direct Email</span>
+                            <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" id="email-action" class="big-email"><span class="visually-hidden">Send email to </span><span id="email-display">as524610@gmail.com</span></a>
+                          </div>
+                          <button type="button" id="copy-email-btn" class="btn btn-soft btn-sm copy-email-btn">
+                            <span id="copy-text" data-copy-label>Copy Email</span>
+                          </button>
+                        </div>
+
+                        <div class="channel-row">
+                          <span class="channel-ico" aria-hidden="true"><svg class="ico"><use href="#i-branch"/></svg></span>
+                          <div class="channel-text">
+                            <span class="label">GitHub</span>
+                            <span class="channel-value">github.com/HSAKA25</span>
+                            <a href="https://github.com/HSAKA25" id="github-channel-link" target="_blank" rel="noopener noreferrer" class="text-link">View Repositories &amp; Profile<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
+                          </div>
+                        </div>
+
+                        <div class="channel-row linkedin-element" id="linkedin-channel-card">
+                          <span class="channel-ico" aria-hidden="true"><svg class="ico"><use href="#i-person"/></svg></span>
+                          <div class="channel-text">
+                            <span class="label">LinkedIn</span>
+                            <span class="channel-value" id="linkedin-display">linkedin.com/in/akash-singh-b32bb42b8</span>
+                            <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="linkedin-link" target="_blank" rel="noopener noreferrer" class="text-link">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
+                          </div>
+                        </div>
+
+                        <div class="channel-row">
+                          <span class="channel-ico" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span>
+                          <div class="channel-text">
+                            <span class="label">Live Portfolio</span>
+                            <span class="channel-value">hsaka25.github.io</span>
+                            <a href="https://hsaka25.github.io/" target="_blank" rel="noopener noreferrer" class="text-link">Open Deployed Site<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-panel">
+                        <h3 class="pref-head">Send a Direct Message</h3>
+                        <p class="form-panel-sub">All fields are required. Your message goes directly to my inbox.</p>
+
+                        <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+                          <!-- Honeypot anti-spam field -->
+                          <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                          <div class="form-field">
+                            <label for="form-name" class="form-label">Your Name</label>
+                            <input type="text" id="form-name" name="name" class="form-input" required placeholder="Alex Turner" autocomplete="name" aria-describedby="error-form-name">
+                            <span class="field-error" id="error-form-name" role="status">
+                              <span aria-hidden="true">!</span>
+                              <span>Please enter your name.</span>
+                            </span>
+                          </div>
+
+                          <div class="form-field">
+                            <label for="form-email" class="form-label">Your Email</label>
+                            <input type="email" id="form-email" name="_replyto" class="form-input" required placeholder="alex@example.com" autocomplete="email" inputmode="email" aria-describedby="error-form-email">
+                            <span class="field-error" id="error-form-email" role="status">
+                              <span aria-hidden="true">!</span>
+                              <span>Please enter a valid email address.</span>
+                            </span>
+                          </div>
+
+                          <div class="form-field">
+                            <label for="form-subject" class="form-label">Subject</label>
+                            <input type="text" id="form-subject" name="subject" class="form-input" required placeholder="Internship Opportunity / Project Collaboration" aria-describedby="error-form-subject">
+                            <span class="field-error" id="error-form-subject" role="status">
+                              <span aria-hidden="true">!</span>
+                              <span>Please provide a subject line.</span>
+                            </span>
+                          </div>
+
+                          <div class="form-field">
+                            <label for="form-message" class="form-label">Message</label>
+                            <textarea id="form-message" name="message" class="form-textarea" required placeholder="Hi Akash, I'd like to discuss..." aria-describedby="error-form-message"></textarea>
+                            <span class="field-error" id="error-form-message" role="status">
+                              <span aria-hidden="true">!</span>
+                              <span>Please enter your message (at least 10 characters).</span>
+                            </span>
+                          </div>
+
+                          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+                          <button type="submit" class="btn btn-primary fab" id="form-submit-btn">
+                            <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg><span class="btn-label">Send Message</span>
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Project detail screens (Play Store-style pages) are generated from PROJECTS by script.js and inserted here. -->
+                  <!-- App shortcut popup (long-press, right-click or Shift+F10 on an app icon) -->
+                  <div class="shortcut-menu" id="shortcut-menu" role="menu" aria-label="App shortcuts" hidden></div>
+                </main>
+
+                <!-- All apps drawer (swipe up on Home, or the All apps button) -->
+                <div class="drawer" id="drawer" role="dialog" aria-label="All apps" hidden inert>
+                  <div class="drawer-sheet">
+                    <span class="grabber" aria-hidden="true"></span>
+                    <div class="drawer-head">
+                      <h2 class="drawer-title">All apps</h2>
+                      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close all apps"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+                    </div>
+                    <div class="drawer-scroll">
+                      <section aria-labelledby="drawer-projects-title">
+                        <h3 class="drawer-sub" id="drawer-projects-title">Project apps</h3>
+                        <ul class="app-grid" role="list">
+                          <li><a href="#projects/grocify" class="app" data-route="projects/grocify" data-app="grocify"><span class="app-ico"><span class="app-icon ic-blue" aria-hidden="true"><span class="app-mono">Gr</span></span><span class="app-badge" hidden></span></span><span class="app-label">Grocify</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                          <li><a href="#projects/quizzai" class="app" data-route="projects/quizzai" data-app="quizzai"><span class="app-ico"><span class="app-icon ic-navy" aria-hidden="true"><span class="app-mono">Qz</span></span><span class="app-badge" hidden></span></span><span class="app-label">QuizzAI</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                          <li><a href="#projects/taskflow" class="app" data-route="projects/taskflow" data-app="taskflow"><span class="app-ico"><span class="app-icon ic-slate" aria-hidden="true"><span class="app-mono">TF</span></span><span class="app-badge" hidden></span></span><span class="app-label">TaskFlow</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                          <li><a href="#projects/lost-found" class="app" data-route="projects/lost-found" data-app="lost-found"><span class="app-ico"><span class="app-icon ic-steel" aria-hidden="true"><span class="app-mono">LF</span></span><span class="app-badge" hidden></span></span><span class="app-label"><span class="visually-hidden">Smart College </span>Lost &amp; Found</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                          <li><a href="#projects/adaptigrid" class="app" data-route="projects/adaptigrid" data-app="adaptigrid"><span class="app-ico"><span class="app-icon ic-ink" aria-hidden="true"><span class="app-mono">AG</span></span><span class="app-badge" hidden></span></span><span class="app-label">AdaptiGrid</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                        </ul>
+                      </section>
+                      <section aria-labelledby="drawer-system-title">
+                        <h3 class="drawer-sub" id="drawer-system-title">System apps</h3>
+                        <ul class="app-grid" role="list">
+                          <li><a href="#skills" class="app" data-route="skills"><span class="app-ico"><span class="app-icon tone-blue" aria-hidden="true"><svg class="ico"><use href="#i-skills"/></svg></span></span><span class="app-label">Skills</span></a></li>
+                          <li><a href="#journey" class="app" data-route="journey"><span class="app-ico"><span class="app-icon tone-slate" aria-hidden="true"><svg class="ico"><use href="#i-journey"/></svg></span></span><span class="app-label">Journey</span></a></li>
+                          <li><a href="#certificates" class="app" data-route="certificates"><span class="app-ico"><span class="app-icon tone-ink" aria-hidden="true"><svg class="ico"><use href="#i-cert"/></svg></span></span><span class="app-label">Certificates</span></a></li>
+                          <li><a href="#books" class="app" data-route="books"><span class="app-ico"><span class="app-icon tone-blue" aria-hidden="true"><svg class="ico"><use href="#i-books"/></svg></span></span><span class="app-label">Books</span></a></li>
+                          <li><a href="#resume" class="app" data-route="resume"><span class="app-ico"><span class="app-icon tone-slate" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg></span></span><span class="app-label">Resume</span></a></li>
+                          <li><a href="#contact" class="app" data-route="contact"><span class="app-ico"><span class="app-icon tone-ink" aria-hidden="true"><svg class="ico"><use href="#i-contact"/></svg></span></span><span class="app-label">Contact</span></a></li>
+                          <li><a href="#projects" class="app" data-route="projects" data-app="projects"><span class="app-ico"><span class="app-icon tone-blue" aria-hidden="true"><svg class="ico"><use href="#i-projects"/></svg></span><span class="app-badge" hidden></span></span><span class="app-label">Projects</span><span class="visually-hidden app-badge-sr"></span></a></li>
+                        </ul>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recents -->
+                <div class="recents" id="recents" role="dialog" aria-label="Recents" hidden inert>
+                  <div class="recents-head">
+                    <h2 class="recents-title">Recents</h2>
+                    <button type="button" class="btn btn-soft btn-sm" id="recents-clear">Clear all</button>
+                  </div>
+                  <ul class="recents-list" id="recents-list" role="list"></ul>
+                  <p class="recents-empty" id="recents-empty" hidden>No recent apps</p>
+                </div>
+
+                <!-- Quick-settings shade (two stages) -->
+                <div class="shade-scrim" id="shade-scrim" hidden></div>
+                <div class="shade" id="shade" role="dialog" aria-label="Quick settings" data-stage="1" hidden inert>
+                  <div class="shade-panel">
+                    <div class="shade-head">
+                      <div class="shade-info">
+                        <p class="shade-date" data-date>&nbsp;</p>
+                        <p class="shade-battery"><span class="shade-bat-ico" aria-hidden="true"><svg width="22" height="12" viewBox="0 0 26 14" fill="none"><rect x="0.9" y="1.4" width="21.2" height="11.2" rx="3.4" stroke="currentColor" stroke-width="1.6"/><rect data-battery-fill x="2.9" y="3.4" width="16" height="7.2" rx="1.8" fill="currentColor"/><rect x="23.4" y="4.8" width="2" height="4.4" rx="1" fill="currentColor"/></svg></span><span>Battery <span data-battery-text>80%</span></span></p>
+                      </div>
+                      <button type="button" class="chip-btn" id="shade-recents"><svg class="ico" aria-hidden="true"><use href="#i-recents"/></svg>Recents</button>
+                      <button type="button" class="icon-btn" id="shade-expand" aria-expanded="false" aria-controls="shade-more" aria-label="Show more quick settings"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+                    </div>
+
+                    <div class="qs-round" role="group" aria-label="Quick tiles">
+                      <button type="button" class="qs-dot" id="qs-dark-round" role="switch" aria-checked="false" data-theme-switch>
+                        <span class="qs-dot-ico"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="qs-dot-label">Dark mode</span>
+                      </button>
+                      <button type="button" class="qs-dot copy-email-btn" id="qs-copy-round">
+                        <span class="qs-dot-ico"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></span><span class="qs-dot-label" data-copy-label>Copy email</span>
+                      </button>
+                      <button type="button" class="qs-dot share-portfolio-btn" id="qs-share-round">
+                        <span class="qs-dot-ico"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></span><span class="qs-dot-label">Share</span>
+                      </button>
+                      <a href="assets/resume.pdf" class="qs-dot resume-btn" id="qs-resume-round">
+                        <span class="qs-dot-ico"><svg class="ico" aria-hidden="true"><use href="#i-resume"/></svg></span><span class="qs-dot-label">Resume</span>
+                      </a>
+                    </div>
+
+                    <div class="qs-grid" id="shade-more" role="group" aria-label="All quick settings">
+                      <button type="button" class="qs-tile" id="theme-toggle" role="switch" aria-checked="false" data-theme-switch>
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="qs-name">Dark mode</span><span class="qs-state" id="theme-state">Off</span>
+                      </button>
+                      <button type="button" class="qs-tile copy-email-btn" id="qs-copy-email">
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></span><span class="qs-name">Copy email</span><span class="qs-state" data-copy-state>Tap to copy</span>
+                      </button>
+                      <button type="button" class="qs-tile share-portfolio-btn" id="qs-share">
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></span><span class="qs-name">Share</span><span class="qs-state">Portfolio link</span>
+                      </button>
+                      <a href="assets/resume.pdf" class="qs-tile resume-btn" id="qs-resume">
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></span><span class="qs-name">Resume</span><span class="qs-state">Download PDF</span>
+                      </a>
+                      <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" class="qs-tile linkedin-element" id="qs-linkedin-link" target="_blank" rel="noopener noreferrer">
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-person"/></svg></span><span class="qs-name">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></span><span class="qs-state">Open profile</span>
+                      </a>
+                      <a href="https://github.com/HSAKA25" class="qs-tile" id="qs-github-link" target="_blank" rel="noopener noreferrer">
+                        <span class="qs-tile-ico"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span><span class="qs-name">GitHub<span class="visually-hidden"> (opens in a new tab)</span></span><span class="qs-state">Open profile</span>
+                      </a>
+                    </div>
+
+                    <div class="shade-notis">
+                      <ul id="shade-notis" role="list" aria-label="Notifications"></ul>
+                      <p class="noti-empty" id="shade-noti-empty" hidden>No new notifications</p>
+                    </div>
+                    <span class="grabber shade-grabber" aria-hidden="true"></span>
+                  </div>
+                </div>
               </div>
 
-              <p class="shade-label" id="qs-go-label">Go to</p>
-              <ul class="qs-go" role="list" aria-labelledby="qs-go-label">
-                <li><a href="#skills" class="btn btn-soft" data-route="skills">Skills</a></li>
-                <li><a href="#projects" class="btn btn-soft" data-route="projects">Projects</a></li>
-                <li><a href="#resume" class="btn btn-soft" data-route="resume">Resume</a></li>
-                <li><a href="#contact" class="btn btn-soft" data-route="contact">Contact</a></li>
-              </ul>
+              <!-- Gesture navigation pill: tap = Home, swipe up = Home, swipe up and hold = Recents -->
+              <div class="gesturebar" id="gesturebar">
+                <button type="button" class="nav-pill" id="nav-pill" aria-label="Home"><span class="pill-bar"></span></button>
+              </div>
 
-              <p class="shade-label" id="qs-links-label">Profiles</p>
-              <ul class="qs-links" role="list" aria-labelledby="qs-links-label">
-                <li class="linkedin-element"><a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="qs-linkedin-link" class="text-link" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                <li><a href="https://github.com/HSAKA25" class="text-link" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-              </ul>
+              <!-- Lock screen (first visit of a session only; script.js fills it) -->
+              <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Lock screen">
+                <div class="wallpaper" aria-hidden="true"><span class="wp-layer"></span></div>
+                <div class="lock-inner">
+                  <p class="lock-ico" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></p>
+                  <p class="lock-time" id="lock-time" data-clock>00:00</p>
+                  <p class="lock-date" data-date>&nbsp;</p>
+                  <ul class="lock-notis" id="lock-notis" role="list" aria-label="Notifications"></ul>
+                  <p class="lock-hint">Swipe up or press Enter to unlock</p>
+                  <button type="button" class="btn btn-primary lock-skip" id="lock-skip">Skip</button>
+                </div>
+              </div>
+
+
+              <!-- Snackbar -->
+              <div class="snackbar" id="snackbar">
+                <span class="snackbar-msg" id="snackbar-message" role="status" aria-live="polite"></span>
+                <button type="button" class="snackbar-x" id="snackbar-dismiss">Dismiss</button>
+              </div>
+
+              <span class="phone-glass" aria-hidden="true"></span>
             </div>
           </div>
-
-          <!-- ================================================================
-               SCREENS (one <section> per app; only the active one shows)
-               ================================================================ -->
-          <main class="screens" id="screens" tabindex="-1">
-
-            <!-- HOME -->
-            <section class="screen screen-home" id="home" data-title="Home" aria-labelledby="home-title">
-              <div class="wallpaper" aria-hidden="true"><span class="wp wp-a"></span><span class="wp wp-b"></span><span class="wp wp-c"></span><span class="wp wp-d"></span></div>
-              <h2 class="visually-hidden" id="home-title" tabindex="-1">Home</h2>
-
-              <div class="screen-body home-body">
-                <div class="widget widget-clock">
-                  <p class="clock-time" id="home-time">00:00</p>
-                  <div class="clock-meta">
-                    <p class="clock-date" id="home-date">&nbsp;</p>
-                    <p class="clock-name">Akash Singh</p>
-                    <p class="clock-role">Android developer</p>
-                  </div>
-                </div>
-
-                <div class="profile-slot" id="profile-slot"></div>
-
-                <div class="widget widget-glance">
-                  <h3 class="widget-title">At a glance</h3>
-                  <ul class="glance-list" role="list">
-                    <li><span>Published</span><a href="#projects/grocify" data-route="projects/grocify">Grocify on Google Play</a></li>
-                    <li><span>Recognition</span><a href="#journey" data-route="journey">SIH 2025 Grand Finalist</a></li>
-                    <li><span>Research</span><a href="#projects/grocify" data-route="projects/grocify">IEEE paper (in&nbsp;progress)</a></li>
-                  </ul>
-                </div>
-
-                <section class="apps" aria-labelledby="apps-projects-title">
-                  <div class="apps-head">
-                    <h3 class="apps-title" id="apps-projects-title">Project apps</h3>
-                    <a href="#projects" class="apps-all" data-route="projects">All projects<span class="visually-hidden"> (open the Projects app)</span></a>
-                  </div>
-                  <ul class="app-grid is-five" role="list">
-                    <li><a href="#projects/grocify" class="app" data-route="projects/grocify" data-app="grocify" style="--i:0"><span class="app-icon ic-blue" aria-hidden="true"><span class="app-mono">Gr</span><span class="app-badge" hidden></span></span><span class="app-label">Grocify</span><span class="visually-hidden app-badge-sr"></span></a></li>
-                    <li><a href="#projects/quizzai" class="app" data-route="projects/quizzai" data-app="quizzai" style="--i:1"><span class="app-icon ic-navy" aria-hidden="true"><span class="app-mono">Qz</span><span class="app-badge" hidden></span></span><span class="app-label">QuizzAI</span><span class="visually-hidden app-badge-sr"></span></a></li>
-                    <li><a href="#projects/taskflow" class="app" data-route="projects/taskflow" data-app="taskflow" style="--i:2"><span class="app-icon ic-slate" aria-hidden="true"><span class="app-mono">TF</span><span class="app-badge" hidden></span></span><span class="app-label">TaskFlow</span><span class="visually-hidden app-badge-sr"></span></a></li>
-                    <li><a href="#projects/lost-found" class="app" data-route="projects/lost-found" data-app="lost-found" style="--i:3"><span class="app-icon ic-steel" aria-hidden="true"><span class="app-mono">LF</span><span class="app-badge" hidden></span></span><span class="app-label"><span class="visually-hidden">Smart College </span>Lost &amp; Found</span><span class="visually-hidden app-badge-sr"></span></a></li>
-                    <li><a href="#projects/adaptigrid" class="app" data-route="projects/adaptigrid" data-app="adaptigrid" style="--i:4"><span class="app-icon ic-ink" aria-hidden="true"><span class="app-mono">AG</span><span class="app-badge" hidden></span></span><span class="app-label">AdaptiGrid</span><span class="visually-hidden app-badge-sr"></span></a></li>
-                  </ul>
-                </section>
-
-                <section class="apps" aria-labelledby="apps-system-title">
-                  <div class="apps-head">
-                    <h3 class="apps-title" id="apps-system-title">System apps</h3>
-                  </div>
-                  <ul class="app-grid" role="list">
-                    <li><a href="#skills" class="app" data-route="skills" style="--i:5"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-skills"/></svg></span><span class="app-label">Skills</span></a></li>
-                    <li><a href="#journey" class="app" data-route="journey" style="--i:6"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-journey"/></svg></span><span class="app-label">Journey</span></a></li>
-                    <li><a href="#certificates" class="app" data-route="certificates" style="--i:7"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-cert"/></svg></span><span class="app-label">Certificates</span></a></li>
-                    <li><a href="#books" class="app" data-route="books" style="--i:8"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-books"/></svg></span><span class="app-label">Books</span></a></li>
-                    <li><a href="#resume" class="app" data-route="resume" style="--i:9"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg></span><span class="app-label">Resume</span></a></li>
-                    <li><a href="#contact" class="app" data-route="contact" style="--i:10"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-contact"/></svg></span><span class="app-label">Contact</span></a></li>
-                  </ul>
-                </section>
-
-                <p class="home-credit">&copy; <span class="current-year">2026</span> Akash Singh</p>
-              </div>
-
-              <nav class="dock" aria-label="Dock">
-                <a href="#skills" class="app" data-route="skills" style="--i:11"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-skills"/></svg></span><span class="app-label">Skills</span></a>
-                <a href="#projects" class="app" data-route="projects" data-app="projects" style="--i:12"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-projects"/></svg><span class="app-badge" hidden></span></span><span class="app-label">Projects</span><span class="visually-hidden app-badge-sr"></span></a>
-                <a href="#resume" class="app" data-route="resume" style="--i:13"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg></span><span class="app-label">Resume</span></a>
-                <a href="#contact" class="app" data-route="contact" style="--i:14"><span class="app-icon is-sys" aria-hidden="true"><svg class="ico"><use href="#i-contact"/></svg></span><span class="app-label">Contact</span></a>
-              </nav>
-            </section>
-
-            <!-- JOURNEY (static semantic HTML; no JS needed for content) -->
-            <!--
-              JOURNEY — chapter template. Edit the <li class="tl-item"> blocks below in this order.
-              Fields: stage, period (optional), title, story (1-2 sentences, first person), links (optional proof links).
-              Adding a date later (e.g. from LinkedIn): put <span class="tl-period">YYYY – YYYY</span> right after the
-              .tl-stage span in that chapter's .tl-meta. With no period, only the stage label is shown.
-            -->
-            <section class="screen" id="journey" data-title="Journey" aria-labelledby="journey-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="journey-title" tabindex="-1">Journey</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">From first Android apps to a release on Google Play</p>
-                <p class="screen-lead">How I got here, chapter by chapter.</p>
-
-                <ol class="timeline" role="list">
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Foundation</span><span class="tl-period">2023&#8288;&ndash;&#8288;2026</span></p>
-                    <h3 class="tl-title">BCA in Data Science &amp; AI</h3>
-                    <p class="tl-story">I completed my BCA in Data Science &amp; AI at Shri Ramswaroop Memorial University (SRMU), Lucknow, 2023&#8288;&ndash;&#8288;2026. It gave me my base in data structures, statistics, Python and applied machine learning.</p>
-                  </li>
-
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Learning to build</span><span class="tl-period">2025</span></p>
-                    <h3 class="tl-title">Mobile app development internship</h3>
-                    <p class="tl-story">I completed an Internship in Mobile App Development using Android at NIELIT in June 2025.</p>
-                    <ul class="tl-links" role="list">
-                      <li><a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" id="journey-nielit-link" class="text-link" target="_blank" rel="noopener noreferrer">NIELIT credential<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
-                  </li>
-
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">First apps</span></p>
-                    <h3 class="tl-title">QuizzAI and TaskFlow</h3>
-                    <p class="tl-story">I built QuizzAI, a native Android quiz app covering 10 programming languages with Firebase and a Dialogflow chatbot, and TaskFlow, a notes and checklists app inspired by Google Keep.</p>
-                    <ul class="tl-links" role="list">
-                      <li><a href="https://github.com/HSAKA25/QuizzAI" id="journey-quizzai-link" class="text-link" target="_blank" rel="noopener noreferrer">QuizzAI on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                      <li><a href="https://github.com/HSAKA25/TaskFlow" id="journey-taskflow-link" class="text-link" target="_blank" rel="noopener noreferrer">TaskFlow on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
-                  </li>
-
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Shipping</span></p>
-                    <h3 class="tl-title">Grocify goes live on Google Play</h3>
-                    <p class="tl-story">I built Grocify first as a MERN web app, then rebuilt it as a native Android app in Java and published it on Google Play. Alongside it, I built Smart College Lost &amp; Found, a web portal for reporting and claiming lost items on campus.</p>
-                    <ul class="tl-links" role="list">
-                      <li><a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" id="journey-play-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on Google Play<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                      <li><a href="https://github.com/HSAKA25/Grocify" id="journey-grocify-link" class="text-link" target="_blank" rel="noopener noreferrer">Grocify on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                      <li><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" id="journey-lostfound-link" class="text-link" target="_blank" rel="noopener noreferrer">Lost &amp; Found on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
-                  </li>
-
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Recognition</span><span class="tl-period">2025</span></p>
-                    <h3 class="tl-title">Smart India Hackathon Grand Finalist</h3>
-                    <p class="tl-story">With Team UnderCover Coders, I was a Grand Finalist at Smart India Hackathon 2025, building as a team under tight time limits.</p>
-                  </li>
-
-                  <li class="tl-item is-now">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Now</span></p>
-                    <h3 class="tl-title">MCA, research and prompt engineering</h3>
-                    <p class="tl-story">I'm currently pursuing my MCA at CHRIST (Deemed to be University), Delhi NCR campus. I'm also writing an IEEE-format research paper on Grocify (in&nbsp;progress) and adding prompt engineering to my skills.</p>
-                  </li>
-
-                  <li class="tl-item">
-                    <span class="tl-dot" aria-hidden="true"></span>
-                    <p class="tl-meta"><span class="tl-stage">Next</span></p>
-                    <h3 class="tl-title">Internships and SDE roles</h3>
-                    <p class="tl-story">I'm open to internships and SDE roles in Android and full-stack development.</p>
-                    <div class="tl-actions">
-                      <a href="#contact" class="btn btn-primary btn-sm" data-route="contact">Contact me</a>
-                      <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="journey-linkedin-link" class="text-link linkedin-element" target="_blank" rel="noopener noreferrer">Full timeline on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-                    </div>
-                  </li>
-                </ol>
-
-                <div class="card explore">
-                  <h3 class="card-title">Currently exploring</h3>
-                  <ul class="explore-list" role="list">
-                    <li class="explore-item">Data structures and algorithms in Java &amp; Python</li>
-                    <li class="explore-item">Modular full-stack web and mobile apps</li>
-                    <li class="explore-item">Clean architecture &amp; software design</li>
-                    <li class="explore-item">Prompt engineering</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <!-- SKILLS (core stack, languages and domain groups render from SKILLS in the script) -->
-            <section class="screen" id="skills" data-title="Skills" aria-labelledby="skills-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="skills-title" tabindex="-1">Skills</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">Tools &amp; technologies I build with</p>
-                <p class="screen-lead">Organized by domain across Android, full-stack web, databases, and prompt engineering.</p>
-                <p class="skills-summary">Android and full-stack developer: Java, MERN, Firebase, with prompt engineering as an added skill.</p>
-
-                <!-- Skill highlight status (set by selecting a Core stack / Core languages skill) -->
-                <div class="skill-match-bar" id="skills-match-bar" hidden>
-                  <p class="skill-match-text" data-match-text></p>
-                  <div class="skill-match-actions">
-                    <a href="#projects" class="btn btn-primary btn-sm" data-route="projects">View projects</a>
-                    <button type="button" class="btn btn-ghost btn-sm" data-match-clear>Clear</button>
-                  </div>
-                </div>
-
-                <div class="core-panel" id="core-panel"></div>
-
-                <div class="skills-grid" id="skills-grid"></div>
-
-                <!-- Fallback shown only if JavaScript is unavailable (keep in sync with SKILLS in the script) -->
-                <div class="skills-fallback" id="skills-fallback">
-                  <div class="fallback-item"><h3>Core stack</h3><p>Java, Android Studio, MVVM, Firebase, React.js, Node.js, Express.js, MongoDB, Python, SQL</p></div>
-                  <div class="fallback-item"><h3>Core languages</h3><p>Java, Python, JavaScript (ES6+), C, SQL</p></div>
-                  <div class="fallback-item"><h3>Android Development</h3><p>Java, Android Studio, MVVM Architecture, Material Design 3, Firebase Auth, Google Play Console</p></div>
-                  <div class="fallback-item"><h3>Full-Stack &amp; Web</h3><p>React.js, Node.js, Express.js, RESTful APIs, JavaScript (ES6+), HTML5 &amp; CSS3, Dialogflow Webhooks</p></div>
-                  <div class="fallback-item"><h3>Prompt Engineering &amp; AI Tools</h3><p>Prompt Engineering, Dialogflow, Conversational Chatbots, NumPy, Pandas, scikit-learn</p></div>
-                  <div class="fallback-item"><h3>Databases &amp; Cloud</h3><p>MongoDB, Cloud Firestore, Firebase, MySQL</p></div>
-                  <div class="fallback-item"><h3>Tools &amp; Platforms</h3><p>Git, GitHub, Google Colab, Netlify, GitHub Pages</p></div>
-                </div>
-              </div>
-            </section>
-
-            <!-- CERTIFICATES (static list; visible without JS) -->
-            <section class="screen" id="certificates" data-title="Certificates" aria-labelledby="certificates-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="certificates-title" tabindex="-1">Certificates</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">Licenses &amp; certifications</p>
-                <p class="screen-lead">Courses and credentials I have completed.</p>
-
-                <ul class="cert-list" role="list">
-                  <li class="cert-row is-featured">
-                    <p class="cert-issuer">NIELIT (National Institute of Electronics &amp; Information Technology)</p>
-                    <h3 class="cert-title">Internship in Mobile App Development using Android</h3>
-                    <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
-                    <a href="https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Internship in Mobile App Development using Android (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">Infosys Springboard</p>
-                    <h3 class="cert-title">JavaScript By Example</h3>
-                    <p class="cert-date">Issued <time datetime="2026-07">Jul 2026</time></p>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">IBM MTA: Introduction to Programming Using Python</h3>
-                    <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-                    <a href="https://courses.srmcem.skillsnetwork.site/certificates/2aedd2113adc46e799c9b61d1a0e3739" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM MTA: Introduction to Programming Using Python (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">Artificial Intelligence Analyst</h3>
-                    <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-                    <a href="https://courses.srmcem.skillsnetwork.site/certificates/df5f239c79ff4dafaedaff2864bdc2a2" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Artificial Intelligence Analyst (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">Data Science &amp; Artificial Intelligence (DS &amp; AI)</h3>
-                    <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-                    <a href="https://srmcem.skillsnetwork.site/certificates/cdfee5f0-376f-4f55-86c9-d197b1df384e" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Science &amp; Artificial Intelligence (DS &amp; AI) (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">Data Analysis Using Python</h3>
-                    <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-                    <a href="https://courses.srmcem.skillsnetwork.site/certificates/33f076e05a6c43299491c8d03eff6f09" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Analysis Using Python (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">Data Visualization</h3>
-                    <p class="cert-date">Issued <time datetime="2025-09">Sep 2025</time></p>
-                    <a href="https://courses.srmcem.skillsnetwork.site/certificates/84380cd117e54c0f8bba1b9f4af7df77" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Data Visualization (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">freeCodeCamp</p>
-                    <h3 class="cert-title">Scientific Computing with Python</h3>
-                    <p class="cert-date">Issued <time datetime="2025-06">Jun 2025</time></p>
-                    <a href="https://www.freecodecamp.org/certification/fcc79d22125-bf5a-4aa9-9f04-4f4987e04fdd/scientific-computing-with-python-v7" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: Scientific Computing with Python (opens in a new tab)</span></a>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">L&amp;T EduTech</p>
-                    <h3 class="cert-title">Networking and Security Professional</h3>
-                    <p class="cert-date">Issued <time datetime="2025-04">Apr 2025</time></p>
-                  </li>
-
-                  <li class="cert-row">
-                    <p class="cert-issuer">IBM</p>
-                    <h3 class="cert-title">IBM Cognos Analytics V11.1.x Reporting Essentials</h3>
-                    <p class="cert-date">Issued <time datetime="2024-05">May 2024</time></p>
-                    <a href="https://www.credly.com/badges/ae6f9d7e-b5fc-449c-8d1d-b66e3730370e/print" class="text-link cert-link" target="_blank" rel="noopener noreferrer">View credential<span class="visually-hidden">: IBM Cognos Analytics V11.1.x Reporting Essentials (opens in a new tab)</span></a>
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- PROJECTS (rows rendered from the PROJECTS array in the script; each row opens a store-style detail screen) -->
-            <section class="screen" id="projects" data-title="Projects" aria-labelledby="projects-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="projects-title" tabindex="-1">Projects</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">Selected engineering projects</p>
-                <p class="screen-lead">Production Android apps and full-stack web platforms built from the ground up.</p>
-
-                <div class="projects-toolbar">
-                  <div class="filter-group" role="group" aria-label="Filter projects by category">
-                    <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
-                      <span>All</span>
-                      <span class="filter-count">4</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="android" aria-pressed="false">
-                      <span>Android</span>
-                      <span class="filter-count">3</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">
-                      <span>Web</span>
-                      <span class="filter-count">2</span>
-                    </button>
-                  </div>
-                  <div class="projects-count-status" id="projects-count-status" aria-live="polite">
-                    Showing all 4 projects
-                  </div>
-                </div>
-
-                <!-- Skill highlight status (same state as the Skills screen) -->
-                <div class="skill-match-bar" id="skill-match-bar" hidden>
-                  <p class="skill-match-text" id="skill-match-text" data-match-text></p>
-                  <button type="button" class="btn btn-ghost btn-sm" id="skill-match-clear" data-match-clear>Clear</button>
-                </div>
-                <p class="visually-hidden" id="skill-match-live" aria-live="polite"></p>
-
-                <div class="projects-list" id="projects-list" data-view="all"></div>
-
-                <!-- Fallback shown only if JavaScript is unavailable (keep in sync with PROJECTS) -->
-                <div class="projects-fallback" id="projects-fallback">
-                  <article class="fallback-item">
-                    <h3>Grocify</h3>
-                    <p>Full-Stack Web &amp; Native Android Rebuild &middot; Published on Google Play &middot; IEEE paper in progress</p>
-                    <div class="fallback-links">
-                      <a href="https://play.google.com/store/apps/details?id=com.hsakacompany.grocify" class="text-link" target="_blank" rel="noopener noreferrer">Get it on Google Play &rarr;</a>
-                      <a href="https://github.com/HSAKA25/Grocify" class="text-link" target="_blank" rel="noopener noreferrer">View Grocify Source &rarr;</a>
-                    </div>
-                  </article>
-                  <article class="fallback-item">
-                    <h3>QuizzAI</h3>
-                    <p>Native Android Application &middot; Android App</p>
-                    <div class="fallback-links"><a href="https://github.com/HSAKA25/QuizzAI" class="text-link" target="_blank" rel="noopener noreferrer">View QuizzAI Source &rarr;</a></div>
-                  </article>
-                  <article class="fallback-item">
-                    <h3>TaskFlow</h3>
-                    <p>Android Application &middot; Mobile Productivity</p>
-                    <div class="fallback-links"><a href="https://github.com/HSAKA25/TaskFlow" class="text-link" target="_blank" rel="noopener noreferrer">View TaskFlow Source &rarr;</a></div>
-                  </article>
-                  <article class="fallback-item">
-                    <h3>Smart College Lost &amp; Found</h3>
-                    <p>Full-Stack Web Development &middot; Campus Utility</p>
-                    <div class="fallback-links"><a href="https://github.com/HSAKA25/Lost-and-Found-Portal" class="text-link" target="_blank" rel="noopener noreferrer">View Lost &amp; Found Source &rarr;</a></div>
-                  </article>
-                </div>
-
-                <!-- Low-emphasis "Other work" (not part of the main list or filters) -->
-                <div class="other-work">
-                  <h3 class="card-title">Other work</h3>
-                  <ul role="list">
-                    <li class="other-work-item">
-                      <p class="other-work-text"><a href="#projects/adaptigrid" class="other-work-name" data-route="projects/adaptigrid">AdaptiGrid</a> &mdash; hackathon prototype &middot; Python</p>
-                      <a href="https://github.com/HSAKA25/AdaptiGrid" id="repo-adaptigrid-link" class="text-link other-work-link" target="_blank" rel="noopener noreferrer">Repository<span class="visually-hidden"> for AdaptiGrid (opens in a new tab)</span> <span aria-hidden="true">&nearr;</span></a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <!-- BOOKS (static covers; visible without JS) -->
-            <section class="screen" id="books" data-title="Books" aria-labelledby="books-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="books-title" tabindex="-1">Books</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">E-Books</p>
-                <!-- PLEASE CONFIRM: the word "courses" in the lead below. -->
-                <p class="screen-lead">Interactive digital books I built for my courses.</p>
-
-                <ul class="ebooks-grid" role="list">
-                  <li class="ebook">
-                    <div class="ebook-cover ic-blue">
-                      <span class="ebook-initials" aria-hidden="true">COA</span>
-                    </div>
-                    <div class="ebook-body">
-                      <span class="tag">Interactive e-book</span>
-                      <h3 class="ebook-title">Computer Organization &amp; Architecture</h3>
-                      <p class="ebook-desc">Interactive digital book with flashcards, a practice quiz, search, bookmarks and a study dashboard that saves progress in the browser.</p>
-                      <a href="https://akash-cod-project.netlify.app/" id="ebook-coa-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Computer Organization &amp; Architecture (opens in a new tab)</span></a>
-                    </div>
-                  </li>
-
-                  <li class="ebook">
-                    <div class="ebook-cover ic-slate">
-                      <span class="ebook-initials" aria-hidden="true">SET</span>
-                    </div>
-                    <div class="ebook-body">
-                      <span class="tag">Interactive e-book</span>
-                      <h3 class="ebook-title">Introductory Notes on Sets</h3>
-                      <p class="ebook-desc">Interactive digital book with flashcards.</p>
-                      <a href="https://stately-malasada-53a019.netlify.app/" id="ebook-sets-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: Introductory Notes on Sets (opens in a new tab)</span></a>
-                    </div>
-                  </li>
-
-                  <!-- PLEASE CONFIRM: description for the DevOps e-book. Its badge says "Digital e-book" because the brief describes it as a digital (not interactive) e-book. -->
-                  <li class="ebook">
-                    <div class="ebook-cover ic-ink">
-                      <span class="ebook-initials" aria-hidden="true">DEV</span>
-                    </div>
-                    <div class="ebook-body">
-                      <span class="tag">Digital e-book</span>
-                      <h3 class="ebook-title">DevOps Model (Software Engineering)</h3>
-                      <p class="ebook-desc">Digital e-book on the DevOps model for Software Engineering, hosted on GitHub Pages.</p>
-                      <a href="https://hsaka25.github.io/DevOps-E-Book/" id="ebook-devops-link" class="btn btn-soft btn-sm ebook-link" target="_blank" rel="noopener noreferrer">Open e-book<span class="visually-hidden">: DevOps Model (opens in a new tab)</span></a>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- RESUME -->
-            <section class="screen" id="resume" data-title="Resume" aria-labelledby="resume-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="resume-title" tabindex="-1">Resume</h2>
-              </header>
-              <div class="screen-body">
-                <div class="card resume-card">
-                  <span class="doc-icon" aria-hidden="true"><svg class="ico"><use href="#i-resume"/></svg></span>
-                  <div>
-                    <p class="resume-name">Akash Singh &mdash; Resume</p>
-                    <p class="resume-sub">PDF &middot; Android &amp; Full-Stack (MERN) Developer</p>
-                  </div>
-                </div>
-                <p class="screen-lead">Open to internships and SDE roles in Android and full-stack development.</p>
-
-                <div class="resume-actions">
-                  <a href="assets/resume.pdf" class="btn btn-primary resume-btn" id="resume-download-btn"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
-                  <button type="button" class="btn btn-soft share-portfolio-btn" id="resume-share-btn"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>Share portfolio</button>
-                  <button type="button" class="btn btn-soft copy-email-btn" id="resume-copy-btn"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy email</span></button>
-                </div>
-              </div>
-            </section>
-
-            <!-- CONTACT -->
-            <section class="screen" id="contact" data-title="Contact" aria-labelledby="contact-title">
-              <header class="appbar">
-                <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-                <h2 class="appbar-title" id="contact-title" tabindex="-1">Contact</h2>
-              </header>
-              <div class="screen-body">
-                <p class="screen-kicker">Have an opportunity or project? Let's connect.</p>
-                <p class="screen-lead">Whether you are recruiting for software engineering internships, full-stack roles, or collaborating on Android and web projects, feel free to reach out directly.</p>
-
-                <div class="channels">
-                  <div class="channel-email card">
-                    <span class="label">Direct Email</span>
-                    <a href="mailto:as524610@gmail.com?subject=Portfolio%20Inquiry" id="email-action" class="big-email"><span class="visually-hidden">Send email to </span><span id="email-display">as524610@gmail.com</span></a>
-                    <button type="button" id="copy-email-btn" class="btn btn-soft btn-sm copy-email-btn">
-                      <span id="copy-text" data-copy-label>Copy Email</span>
-                    </button>
-                  </div>
-
-                  <div class="channel-row card">
-                    <span class="label">GitHub</span>
-                    <span class="channel-value">github.com/HSAKA25</span>
-                    <a href="https://github.com/HSAKA25" id="github-channel-link" target="_blank" rel="noopener noreferrer" class="text-link">View Repositories &amp; Profile<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
-                  </div>
-
-                  <div class="channel-row card linkedin-element" id="linkedin-channel-card">
-                    <span class="label">LinkedIn</span>
-                    <span class="channel-value" id="linkedin-display">linkedin.com/in/akash-singh-b32bb42b8</span>
-                    <a href="https://www.linkedin.com/in/akash-singh-b32bb42b8/" id="linkedin-link" target="_blank" rel="noopener noreferrer" class="text-link">Connect on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
-                  </div>
-
-                  <div class="channel-row card">
-                    <span class="label">Live Portfolio</span>
-                    <span class="channel-value">hsaka25.github.io</span>
-                    <a href="https://hsaka25.github.io/" target="_blank" rel="noopener noreferrer" class="text-link">Open Deployed Site<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">&rarr;</span></a>
-                  </div>
-                </div>
-
-                <div class="form-panel card">
-                  <h3 class="card-title">Send a Direct Message</h3>
-                  <p class="form-panel-sub">All fields are required. Your message goes directly to my inbox.</p>
-
-                  <form id="contact-form" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
-                    <!-- Honeypot anti-spam field -->
-                    <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-                    <div class="form-field">
-                      <label for="form-name" class="form-label">Your Name</label>
-                      <input type="text" id="form-name" name="name" class="form-input" required placeholder="Alex Turner" autocomplete="name" aria-describedby="error-form-name">
-                      <span class="field-error" id="error-form-name" role="status">
-                        <span aria-hidden="true">!</span>
-                        <span>Please enter your name.</span>
-                      </span>
-                    </div>
-
-                    <div class="form-field">
-                      <label for="form-email" class="form-label">Your Email</label>
-                      <input type="email" id="form-email" name="_replyto" class="form-input" required placeholder="alex@example.com" autocomplete="email" inputmode="email" aria-describedby="error-form-email">
-                      <span class="field-error" id="error-form-email" role="status">
-                        <span aria-hidden="true">!</span>
-                        <span>Please enter a valid email address.</span>
-                      </span>
-                    </div>
-
-                    <div class="form-field">
-                      <label for="form-subject" class="form-label">Subject</label>
-                      <input type="text" id="form-subject" name="subject" class="form-input" required placeholder="Internship Opportunity / Project Collaboration" aria-describedby="error-form-subject">
-                      <span class="field-error" id="error-form-subject" role="status">
-                        <span aria-hidden="true">!</span>
-                        <span>Please provide a subject line.</span>
-                      </span>
-                    </div>
-
-                    <div class="form-field">
-                      <label for="form-message" class="form-label">Message</label>
-                      <textarea id="form-message" name="message" class="form-textarea" required placeholder="Hi Akash, I'd like to discuss..." aria-describedby="error-form-message"></textarea>
-                      <span class="field-error" id="error-form-message" role="status">
-                        <span aria-hidden="true">!</span>
-                        <span>Please enter your message (at least 10 characters).</span>
-                      </span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" id="form-submit-btn">
-                      <span class="btn-label">Send Message</span>
-                    </button>
-
-                    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-                  </form>
-                </div>
-              </div>
-            </section>
-
-            <!-- Project detail screens (store-style pages) are generated from PROJECTS by script.js and inserted here. -->
-          </main>
-
-          <!-- Bottom navigation bar -->
-          <nav class="navbar" id="navbar" aria-label="Phone navigation">
-            <button type="button" class="nav-btn" id="nav-back" data-action="back" disabled>
-              <svg class="ico" aria-hidden="true"><use href="#i-nav-back"/></svg><span>Back</span>
-            </button>
-            <button type="button" class="nav-btn" id="nav-home" data-action="home">
-              <svg class="ico" aria-hidden="true"><use href="#i-nav-home"/></svg><span>Home</span>
-            </button>
-            <button type="button" class="nav-btn" id="nav-quick" aria-expanded="false" aria-controls="shade">
-              <svg class="ico" aria-hidden="true"><use href="#i-nav-quick"/></svg><span>Quick links</span>
-            </button>
-          </nav>
-
-          <!-- Toast Notification -->
-          <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
-            <span id="toast-message">Notification</span>
-          </div>
         </div>
+        <span class="phone-shadow" aria-hidden="true"></span>
+        <aside class="phone-caption" aria-label="Phone tips"><p>Tap an app. Swipe up for all apps. Tap the pill to go home.</p></aside>
       </div>
     </div>
   </div>

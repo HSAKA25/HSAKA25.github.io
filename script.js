@@ -1,6 +1,7 @@
-/* script.js — page logic for hsaka25.github.io (the portfolio-as-an-Android-phone): config block (EMAIL, LINKEDIN_URL,
-   FORMSPREE_ENDPOINT, RESUME_PATH, Play Store and repo links), PROJECTS and SKILLS data, and all UI modules (config,
-   projects, skills, theme, resume, copy/share, clock, router and screen transitions, quick-settings shade, gestures,
+/* script.js — page logic for hsaka25.github.io (the portfolio-as-an-Android-phone, version 2): config block (EMAIL,
+   LINKEDIN_URL, FORMSPREE_ENDPOINT, RESUME_PATH, Play Store and repo links), PROJECTS and SKILLS data, and all UI modules
+   (config, projects, skills, theme, resume, copy/share, clock and battery, ripples, router with container-transform
+   transitions, lock screen, recents, all-apps drawer, two-stage shade, shortcut popups, home search, gestures, snackbar,
    contact form). Loaded with defer from index.html. */
     /**
      * ==========================================================================
@@ -75,7 +76,7 @@
         built: 'Engineered a native Android application covering 10 programming languages. Implemented Firebase Authentication, Cloud Firestore real-time persistence, flashcard revision mode, and an AI conversational chatbot powered by Dialogflow, following clean MVVM architecture and Material Design 3 guidelines.',
         stack: ['Java', 'Android Studio', 'Firebase Auth', 'Cloud Firestore', 'Dialogflow', 'MVVM', 'Material 3'],
         links: [
-          { id: 'repo-quizzai-link', href: REPO_QUIZZAI, label: 'View QuizzAI Source' }
+          { id: 'repo-quizzai-link', href: REPO_QUIZZAI, label: 'View QuizzAI Source', primary: true }
         ]
       },
       {
@@ -94,7 +95,7 @@
         built: 'Created a Google Keep-inspired Android notes and checklists utility in Java. Integrates Google Sign-In with Firebase Authentication, real-time Cloud Firestore synchronization, fast text searching, and flexible color-categorized tags.',
         stack: ['Java', 'Android Studio', 'Firebase Auth', 'Google Sign-In', 'Cloud Firestore', 'Material 3'],
         links: [
-          { id: 'repo-taskflow-link', href: REPO_TASKFLOW, label: 'View TaskFlow Source' }
+          { id: 'repo-taskflow-link', href: REPO_TASKFLOW, label: 'View TaskFlow Source', primary: true }
         ]
       },
       {
@@ -113,7 +114,7 @@
         built: 'Built a centralized web portal providing structured item reporting, category filtering, campus location tagging (laboratories, auditoriums, library), and a status lifecycle for claimed belongings.',
         stack: ['HTML5', 'CSS3', 'JavaScript', 'REST APIs', 'Full-Stack'],
         links: [
-          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source' }
+          { id: 'repo-lostfound-link', href: REPO_LOST_FOUND, label: 'View Lost & Found Source', primary: true }
         ]
       }
     ];
@@ -128,20 +129,19 @@
       core: ['Java', 'Android Studio', 'MVVM', 'Firebase', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'SQL'],
       languages: ['Java', 'Python', 'JavaScript (ES6+)', 'C', 'SQL'],
       domains: [
-        { title: 'Android Development', tags: ['Java', 'Android Studio', 'MVVM Architecture', 'Material Design 3', 'Firebase Auth', 'Google Play Console'] },
-        { title: 'Full-Stack & Web', tags: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Dialogflow Webhooks'] },
-        { title: 'Prompt Engineering & AI Tools', tags: ['Prompt Engineering', 'Dialogflow', 'Conversational Chatbots', 'NumPy', 'Pandas', 'scikit-learn'] },
-        { title: 'Databases & Cloud', tags: ['MongoDB', 'Cloud Firestore', 'Firebase', 'MySQL'] },
-        { title: 'Tools & Platforms', tags: ['Git', 'GitHub', 'Google Colab', 'Netlify', 'GitHub Pages'] }
+        { title: 'Android Development', icon: 'phone', tags: ['Java', 'Android Studio', 'MVVM Architecture', 'Material Design 3', 'Firebase Auth', 'Google Play Console'] },
+        { title: 'Full-Stack & Web', icon: 'globe', tags: ['React.js', 'Node.js', 'Express.js', 'RESTful APIs', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Dialogflow Webhooks'] },
+        { title: 'Prompt Engineering & AI Tools', icon: 'spark', tags: ['Prompt Engineering', 'Dialogflow', 'Conversational Chatbots', 'NumPy', 'Pandas', 'scikit-learn'] },
+        { title: 'Databases & Cloud', icon: 'database', tags: ['MongoDB', 'Cloud Firestore', 'Firebase', 'MySQL'] },
+        { title: 'Tools & Platforms', icon: 'tools', tags: ['Git', 'GitHub', 'Google Colab', 'Netlify', 'GitHub Pages'] }
       ],
       // Project stacks list Firebase by product name, so these entries count as "Firebase" when matching.
       aliases: { firebase: ['Firebase Auth', 'Cloud Firestore'] }
     };
 
-
     /**
      * ==========================================================================
-     * 2c. OTHER WORK (shown as an app on the Home screen; not part of the filters)
+     * 2c. OTHER WORK (shown as an app on the phone; not part of the filters)
      * ==========================================================================
      */
     const OTHER_APPS = [
@@ -153,9 +153,31 @@
         domain: 'Hackathon prototype',
         tags: ['Hackathon prototype', 'Python'],
         links: [
-          { id: 'repo-adaptigrid-detail-link', href: REPO_ADAPTIGRID, label: 'Repository' }
+          { id: 'repo-adaptigrid-detail-link', href: REPO_ADAPTIGRID, label: 'Repository', primary: true }
         ]
       }
+    ];
+
+    /**
+     * ==========================================================================
+     * 2d. SYSTEM APPS AND NOTIFICATIONS
+     *     Notifications repeat REAL facts from this page only (nothing invented, no timestamps).
+     * ==========================================================================
+     */
+    const SYSTEM_APPS = {
+      skills: { name: 'Skills', icon: 'skills', tone: 'blue' },
+      projects: { name: 'Projects', icon: 'projects', tone: 'blue' },
+      journey: { name: 'Journey', icon: 'journey', tone: 'slate' },
+      certificates: { name: 'Certificates', icon: 'cert', tone: 'ink' },
+      books: { name: 'Books', icon: 'books', tone: 'blue' },
+      resume: { name: 'Resume', icon: 'resume', tone: 'slate' },
+      contact: { name: 'Contact', icon: 'contact', tone: 'ink' }
+    };
+
+    const NOTIFS = [
+      { id: 'play', app: 'Grocify', text: 'Published on Google Play', route: 'projects/grocify', mono: 'Gr', ic: 'blue' },
+      { id: 'ieee', app: 'Research', text: 'IEEE-format paper on Grocify is in progress', route: 'projects/grocify', icon: 'books', tone: 'slate' },
+      { id: 'mca', app: 'Education', text: 'Currently studying MCA at CHRIST (Deemed to be University)', route: 'journey', icon: 'journey', tone: 'ink' }
     ];
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -181,19 +203,36 @@
        * 3. HELPER FUNCTIONS
        * ========================================================================
        */
-      const toastEl = $('toast-notification');
-      const toastMsgEl = $('toast-message');
-      let toastTimer = null;
+      const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+
+      const svg = (name, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+      // Snackbar (live region: text is set synchronously, cleared again when it hides)
+      const snackEl = $('snackbar');
+      const snackMsgEl = $('snackbar-message');
+      let snackTimer = null;
+
+      const hideToast = () => {
+        if (snackTimer) clearTimeout(snackTimer);
+        snackTimer = null;
+        if (!snackEl || !snackMsgEl) return;
+        snackEl.classList.remove('show');
+        snackMsgEl.textContent = '';
+      };
 
       const showToast = (message) => {
-        if (!toastEl || !toastMsgEl) return;
-        toastMsgEl.textContent = message;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('show');
-        }, 3500);
+        if (!snackEl || !snackMsgEl) return;
+        if (snackTimer) clearTimeout(snackTimer);
+        // Same message twice in a row still needs a text change so assistive tech announces it again
+        snackMsgEl.textContent = snackMsgEl.textContent === message ? `${message} ` : message;
+        snackEl.classList.add('show');
+        snackTimer = setTimeout(hideToast, 4200);
       };
+
+      const dismissBtn = $('snackbar-dismiss');
+      if (dismissBtn) dismissBtn.addEventListener('click', hideToast);
 
       const copyTextToClipboard = async (text) => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -224,10 +263,6 @@
         const trimmed = url.trim();
         return trimmed === '' || trimmed.includes('YOUR_FORM_ID');
       };
-
-      const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
 
       /**
        * ========================================================================
@@ -304,7 +339,7 @@
 
       /**
        * ========================================================================
-       * 5. PROJECTS: LIST ROWS, STORE-STYLE DETAIL SCREENS, FILTER
+       * 5. PROJECTS: LIST ROWS, PLAY STORE-STYLE DETAIL SCREENS, FILTER
        * ========================================================================
        */
       const CATEGORY_LABELS = { all: 'all', android: 'Android', web: 'Web' };
@@ -313,7 +348,7 @@
       const screensEl = $('screens');
       let applyProjectFilter = null; // set by the projects module; used by the skill highlight
 
-      const renderProjectRow = (p, index) => {
+      const renderProjectRow = (p) => {
         const cats = p.categories.map((c) => CATEGORY_LABELS[c] || c).join(' · ');
         return `
           <article class="project-row${p.featured ? ' is-featured' : ''}" id="project-${esc(p.key)}" data-categories="${esc(p.categories.join(' '))}" aria-labelledby="project-${esc(p.key)}-row-title">
@@ -329,7 +364,7 @@
                 </span>
               </p>
             </div>
-            <svg class="ico project-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            ${svg('right', 'ico project-chevron')}
           </article>`;
       };
 
@@ -338,35 +373,60 @@
         const tags = isListed
           ? [...p.categories.map((c) => CATEGORY_LABELS[c] || c), p.status, p.note].filter(Boolean)
           : p.tags;
-        const links = p.links.map((l) => `
-          <a href="${esc(l.href)}" id="${esc(l.id)}" target="_blank" rel="noopener noreferrer" class="btn ${l.primary ? 'btn-primary' : 'btn-soft'}">${esc(l.label)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> &nearr;</span></a>`).join('');
-        const stats = isListed && p.kpis
-          ? `<ul class="store-stats" role="list">${p.kpis.map((k) => `<li><strong>${esc(k.value)}</strong><span>${esc(k.label)}</span></li>`).join('')}</ul>`
-          : '';
+        const stats = isListed
+          ? [...p.kpis.slice(0, 2), { value: p.categories.map((c) => CATEGORY_LABELS[c] || c).join(' · '), label: 'Platform' }]
+          : [{ value: 'Python', label: 'Language' }, { value: 'Prototype', label: 'Hackathon' }, { value: 'GitHub', label: 'Source code' }];
+        const k = esc(p.key);
+        const actions = p.links.map((l) => `
+          <a href="${esc(l.href)}" id="${esc(l.id)}" target="_blank" rel="noopener noreferrer" class="btn btn-wide ${l.primary ? 'btn-primary' : 'btn-soft'}">${esc(l.label)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> &nearr;</span></a>`).join('');
         const about = isListed
-          ? `<section class="store-block" aria-labelledby="app-${esc(p.key)}-problem"><h3 class="store-h" id="app-${esc(p.key)}-problem">Problem</h3><p>${esc(p.problem)}</p></section>
-             <section class="store-block" aria-labelledby="app-${esc(p.key)}-built"><h3 class="store-h" id="app-${esc(p.key)}-built">What I Built</h3><p>${esc(p.built)}</p></section>
-             <section class="store-block" aria-labelledby="app-${esc(p.key)}-stack"><h3 class="store-h" id="app-${esc(p.key)}-stack">Tech stack</h3><ul class="tag-row" role="list" aria-label="${esc(p.name)} tech stack">${p.stack.map((s) => `<li class="tag">${esc(s)}</li>`).join('')}</ul></section>`
-          : '';
+          ? `<details class="expand-card" open>
+               <summary class="expand-sum"><span>What I built</span>${svg('down', 'ico expand-chevron')}</summary>
+               <p class="expand-body">${esc(p.built)}</p>
+             </details>
+             <details class="expand-card" open>
+               <summary class="expand-sum"><span>Problem</span>${svg('down', 'ico expand-chevron')}</summary>
+               <p class="expand-body">${esc(p.problem)}</p>
+             </details>`
+          : `<details class="expand-card" open>
+               <summary class="expand-sum"><span>Overview</span>${svg('down', 'ico expand-chevron')}</summary>
+               <p class="expand-body">${esc(p.domain)}. Built with ${esc(p.tags[p.tags.length - 1])}.</p>
+             </details>`;
+        const stackTags = isListed ? p.stack : p.tags;
+        const linkRows = p.links.map((l) => `
+          <li><a class="link-row" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"><span class="link-ico" aria-hidden="true">${svg('link')}</span><span class="link-text">${esc(l.label)}<span class="visually-hidden"> (opens in a new tab)</span></span>${svg('right', 'ico link-arrow')}</a></li>`).join('');
+        const tab = (id, label, selected) => `<button type="button" role="tab" class="seg-tab" id="app-${k}-tab-${id}" aria-selected="${selected}" aria-controls="app-${k}-panel-${id}" tabindex="${selected ? '0' : '-1'}">${label}</button>`;
         return `
-          <section class="screen screen-detail" id="app-${esc(p.key)}" data-route="projects/${esc(p.key)}" data-title="${esc(p.name)}" aria-labelledby="app-${esc(p.key)}-title">
+          <section class="screen screen-detail" id="app-${k}" data-route="projects/${k}" data-title="${esc(p.name)}" aria-labelledby="app-${k}-title">
             <header class="appbar">
-              <button type="button" class="appbar-back" data-action="back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
-              <h2 class="appbar-title" id="app-${esc(p.key)}-title" tabindex="-1">${esc(p.name)}</h2>
+              <button type="button" class="appbar-back" data-action="back" aria-label="Back">${svg('back')}</button>
+              <span class="appbar-title" aria-hidden="true">${esc(p.name)}</span>
             </header>
             <div class="screen-body">
-              <div class="store-head">
-                <span class="app-icon lg ic-${esc(p.ic)}" aria-hidden="true"><span class="app-mono">${esc(p.monogram)}</span></span>
+              <div class="store-hero">
+                <span class="app-icon xl ic-${esc(p.ic)}" aria-hidden="true"><span class="app-mono">${esc(p.monogram)}</span></span>
                 <div class="store-id">
-                  <p class="store-name">${esc(p.name)}</p>
-                  <p class="store-domain">${esc(p.domain)}</p>
+                  <h2 class="large-title store-title" id="app-${k}-title" tabindex="-1">${esc(p.name)}</h2>
                   <p class="store-dev">Akash Singh</p>
+                  <p class="store-domain">${esc(p.domain)}</p>
                 </div>
               </div>
-              <ul class="tag-row" role="list" aria-label="${esc(p.name)} tags">${tags.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}</ul>
-              <div class="store-actions">${links}</div>
-              ${stats}
-              ${about}
+              <span class="title-sentinel" aria-hidden="true"></span>
+              <ul class="store-stats" role="list">${stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join('')}</ul>
+              <div class="store-actions">${actions}</div>
+              <div class="seg-tabs" role="tablist" aria-label="${esc(p.name)} details">
+                ${tab('about', 'About', true)}${tab('stack', 'Stack', false)}${tab('links', 'Links', false)}
+              </div>
+              <div class="seg-panel" role="tabpanel" id="app-${k}-panel-about" aria-labelledby="app-${k}-tab-about">
+                <ul class="tag-row" role="list" aria-label="${esc(p.name)} tags">${tags.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}</ul>
+                ${about}
+              </div>
+              <div class="seg-panel" role="tabpanel" id="app-${k}-panel-stack" aria-labelledby="app-${k}-tab-stack" hidden>
+                <ul class="tag-row" role="list" aria-label="${esc(p.name)} tech stack">${stackTags.map((s) => `<li class="tag">${esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="seg-panel" role="tabpanel" id="app-${k}-panel-links" aria-labelledby="app-${k}-tab-links" hidden>
+                <ul class="link-list pref-card" role="list">${linkRows}</ul>
+              </div>
             </div>
           </section>`;
       };
@@ -379,6 +439,36 @@
         }
         if (screensEl) {
           screensEl.insertAdjacentHTML('beforeend', PROJECTS.concat(OTHER_APPS).map(renderDetail).join(''));
+
+          // Segmented tabs (About / Stack / Links)
+          const selectTab = (tabEl, focus) => {
+            const list = tabEl.closest('[role="tablist"]');
+            if (!list) return;
+            list.querySelectorAll('[role="tab"]').forEach((t) => {
+              const on = t === tabEl;
+              t.setAttribute('aria-selected', on ? 'true' : 'false');
+              t.tabIndex = on ? 0 : -1;
+              const panel = $(t.getAttribute('aria-controls'));
+              if (panel) panel.hidden = !on;
+            });
+            if (focus) tabEl.focus();
+          };
+          screensEl.addEventListener('click', (e) => {
+            const t = e.target instanceof Element ? e.target.closest('.seg-tab') : null;
+            if (t) selectTab(t, false);
+          });
+          screensEl.addEventListener('keydown', (e) => {
+            const t = e.target instanceof Element ? e.target.closest('.seg-tab') : null;
+            if (!t || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+            const tabs = Array.from(t.closest('[role="tablist"]').querySelectorAll('[role="tab"]'));
+            let i = tabs.indexOf(t);
+            if (e.key === 'ArrowRight') i = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') i = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') i = 0;
+            else i = tabs.length - 1;
+            e.preventDefault();
+            selectTab(tabs[i], true);
+          });
         }
         if (!projectsList) return;
 
@@ -476,21 +566,25 @@
 
           if (corePanel) {
             corePanel.innerHTML = `
-              <div class="core-row">
-                <h3 class="core-label" id="core-stack-label">Core stack</h3>
+              <h3 class="section-label" id="core-stack-label">Core stack</h3>
+              <div class="pref-card">
                 <ul class="core-chips" role="list" aria-labelledby="core-stack-label">${SKILLS.core.map((s) => renderChip(s, 'stack')).join('')}</ul>
               </div>
-              <div class="core-row">
-                <h3 class="core-label" id="core-lang-label">Core languages</h3>
+              <h3 class="section-label" id="core-lang-label">Core languages</h3>
+              <div class="pref-card">
                 <ul class="core-chips" role="list" aria-labelledby="core-lang-label">${SKILLS.languages.map((s) => renderChip(s, 'lang')).join('')}</ul>
               </div>
               <p class="core-hint" id="core-hint">${HINT}</p>`;
           }
 
           if (grid) {
-            grid.innerHTML = SKILLS.domains.map((d) => `
-              <article class="skill-group">
-                <h3 class="spec-domain">${esc(d.title)}</h3>
+            grid.innerHTML = `<h3 class="section-label">Domains</h3>` + SKILLS.domains.map((d) => `
+              <article class="skill-group pref-card">
+                <header class="skill-head">
+                  <span class="skill-ico" aria-hidden="true">${svg(d.icon)}</span>
+                  <h3 class="spec-domain">${esc(d.title)}</h3>
+                  <span class="skill-count">${d.tags.length}<span class="visually-hidden"> skills</span></span>
+                </header>
                 <ul class="spec-tags" role="list">${d.tags.map((t) => `<li class="tag">${esc(t)}</li>`).join('')}</ul>
               </article>`).join('');
           }
@@ -515,8 +609,8 @@
         corePanel.addEventListener('focusin', (e) => showEvidence(e.target));
         corePanel.addEventListener('focusout', () => showEvidence(null));
 
-        // Select a skill → highlight the project rows + Home app icons that use it
-        const matchBars = Array.from(document.querySelectorAll('.skill-match-bar'));
+        // Select a skill → highlight the project rows + app icons that use it
+        const matchBars = Array.from(document.querySelectorAll('.action-bar'));
         const matchLive = $('skill-match-live');
         const appIcons = Array.from(document.querySelectorAll('.app[data-app]'));
         let activeSkill = null;
@@ -534,6 +628,7 @@
           badge.classList.remove('is-pulse');
           if (count > 0) {
             badge.textContent = String(count);
+            badge.setAttribute('aria-hidden', 'true');
             badge.hidden = false;
             if (!reduceMotion.matches) {
               void badge.offsetWidth;
@@ -632,7 +727,7 @@
        * ========================================================================
        */
       safe('theme', () => {
-        const themeToggleBtn = $('theme-toggle');
+        const switches = Array.from(document.querySelectorAll('[data-theme-switch]'));
         const themeState = $('theme-state');
         const metaThemeColor = $('meta-theme-color');
 
@@ -641,7 +736,7 @@
           if (metaThemeColor) {
             metaThemeColor.setAttribute('content', theme === 'light' ? '#F4F6FA' : '#0A0F1C');
           }
-          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+          switches.forEach((b) => b.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false'));
           if (themeState) themeState.textContent = theme === 'dark' ? 'On' : 'Off';
           if (persist) {
             try {
@@ -652,13 +747,13 @@
 
         applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
 
-        if (themeToggleBtn) {
-          themeToggleBtn.addEventListener('click', () => {
+        switches.forEach((btn) => {
+          btn.addEventListener('click', () => {
             const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
             applyTheme(next, true);
             showToast(`Switched to ${next} theme`);
           });
-        }
+        });
 
         const schemeMq = mq('(prefers-color-scheme: dark)');
         if (schemeMq.addEventListener) {
@@ -771,31 +866,48 @@
 
       /**
        * ========================================================================
-       * 11. PHONE: CLOCK, PROFILE PLACEMENT, ROUTER, SCREEN TRANSITIONS,
-       *     QUICK-SETTINGS SHADE, BACK/HOME GESTURES
+       * 11. DEVICE CLOCK, DATE AND BATTERY (all from the visitor's own device)
        * ========================================================================
        */
-      // Live clock (visitor's own device time, refreshed every minute)
       safe('clock', () => {
-        const timeEls = [$('sb-time'), $('home-time')].filter(Boolean);
-        const dateEl = $('home-date');
+        const clocks = document.querySelectorAll('[data-clock]');
+        const dates = document.querySelectorAll('[data-date]');
+        const fmt = (d, opts, fallback) => {
+          try {
+            return d.toLocaleDateString(undefined, opts);
+          } catch (e) {
+            return fallback;
+          }
+        };
         const tick = () => {
           const d = new Date();
           const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-          timeEls.forEach((el) => { el.textContent = hhmm; });
-          if (dateEl) {
-            try {
-              dateEl.textContent = d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-            } catch (e) {
-              dateEl.textContent = d.toDateString();
-            }
-          }
+          clocks.forEach((el) => { el.textContent = hhmm; });
+          const long = fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }, d.toDateString());
+          dates.forEach((el) => { el.textContent = long; });
           setTimeout(tick, 60000 - (Date.now() % 60000) + 40);
         };
         tick();
       });
 
-      // Below 900px the left-column profile becomes the top widgets of the Home screen (one DOM node, moved)
+      safe('battery', () => {
+        const fills = document.querySelectorAll('[data-battery-fill]');
+        const texts = document.querySelectorAll('[data-battery-text]');
+        const set = (level) => {
+          const pct = Math.max(0, Math.min(1, Number(level)));
+          fills.forEach((f) => f.setAttribute('width', String(Math.max(1.6, 16 * pct).toFixed(1))));
+          texts.forEach((t) => { t.textContent = `${Math.round(pct * 100)}%`; });
+        };
+        set(0.8); // fallback when the Battery Status API is unavailable
+        if (typeof navigator.getBattery === 'function') {
+          navigator.getBattery().then((b) => {
+            set(b.level);
+            b.addEventListener('levelchange', () => set(b.level));
+          }).catch(() => {});
+        }
+      });
+
+      // Below 900px the left-column profile becomes a card at the end of the Home screen (one DOM node, moved)
       safe('profile-placement', () => {
         const profile = $('profile');
         const slot = $('profile-slot');
@@ -811,26 +923,230 @@
         if (narrow.addEventListener) narrow.addEventListener('change', place);
       });
 
-      // Router + transitions
+      /**
+       * ========================================================================
+       * 12. MATERIAL RIPPLES (transform + opacity only, clipped to the host)
+       * ========================================================================
+       */
+      safe('ripples', () => {
+        const SEL = '.btn, .chip-link, .core-chip:not(.is-static), .filter-tab, .project-row, .result, .appbar-back, .icon-btn, .chip-btn, .qs-dot, .qs-tile, .noti-main, .noti-x, .snackbar-x, .search-clear, .allapps-handle, .sb-btn, .recent-open, .recent-x, .seg-tab, .menu-item, .link-row, .expand-sum, .app, .apps-all';
+        document.addEventListener('pointerdown', (e) => {
+          if (reduceMotion.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          const t = e.target instanceof Element ? e.target.closest(SEL) : null;
+          if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+          const host = t.classList.contains('app') ? t.querySelector('.app-icon') : t;
+          if (!host) return;
+          const r = host.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const size = Math.round(Math.max(r.width, r.height) * 2);
+          const span = document.createElement('span');
+          span.className = 'ripple';
+          span.setAttribute('aria-hidden', 'true');
+          span.style.width = `${size}px`;
+          span.style.height = `${size}px`;
+          span.style.left = `${Math.round(e.clientX - r.left - size / 2)}px`;
+          span.style.top = `${Math.round(e.clientY - r.top - size / 2)}px`;
+          host.appendChild(span);
+          const remove = () => span.remove();
+          span.addEventListener('animationend', remove, { once: true });
+          setTimeout(remove, 900);
+        }, { passive: true });
+      });
+
+      /**
+       * ========================================================================
+       * 13. THE PHONE: ROUTER, TRANSITIONS, OVERLAYS (lock, shade, drawer, recents,
+       *     shortcut popups), SEARCH AND GESTURES
+       * ========================================================================
+       */
       const phone = { go: () => {}, back: () => {}, home: () => {}, current: 'home' };
 
-      safe('router', () => {
+      safe('phone', () => {
+        const phoneEl = $('phone');
         const phoneScreen = $('phone-screen');
+        const statusbar = $('statusbar');
+        const middle = $('middle');
+        const gesturebar = $('gesturebar');
+        const pill = $('nav-pill');
         const announcer = $('route-announcer');
-        const navBack = $('nav-back');
-        const navHome = $('nav-home');
-        const navQuick = $('nav-quick');
+        const homeBody = $('home-body');
+        const dock = $('dock');
+        const handleRow = document.querySelector('.handle-row');
+        const openDrawerBtn = $('open-drawer');
+        const drawer = $('drawer');
+        const drawerClose = $('drawer-close');
+        const recentsEl = $('recents');
+        const recentsList = $('recents-list');
+        const recentsEmpty = $('recents-empty');
+        const recentsClear = $('recents-clear');
         const shade = $('shade');
         const scrim = $('shade-scrim');
         const shadeToggle = $('shade-toggle');
-        const shadeClose = $('shade-close');
-        if (!screensEl || !phoneScreen) return;
+        const shadeExpand = $('shade-expand');
+        const lockEl = $('lock');
+        const menu = $('shortcut-menu');
+        if (!screensEl || !phoneScreen || !middle) return;
 
         const BASE_TITLE = 'Akash Singh | Android & Full-Stack (MERN) Developer';
         const ALIASES = { hero: 'home', certifications: 'certificates', ebooks: 'books', 'e-books': 'books' };
         const screens = {};
         screensEl.querySelectorAll('.screen').forEach((el) => { screens[el.dataset.route || el.id] = el; });
+        const projectByKey = {};
+        PROJECTS.concat(OTHER_APPS).forEach((p) => { projectByKey[p.key] = p; });
 
+        const isVisible = (el) => Boolean(el) && el.getClientRects().length > 0;
+        const now = () => (window.performance ? performance.now() : Date.now());
+
+        // ---------- app metadata (used by recents, notifications, search) ----------
+        const appMeta = (route) => {
+          const [a, b] = String(route).split('/');
+          if (a === 'projects' && b && projectByKey[b]) {
+            const p = projectByKey[b];
+            return { name: p.name, icon: (cls = '') => `<span class="app-icon ic-${esc(p.ic)} ${cls}" aria-hidden="true"><span class="app-mono">${esc(p.monogram)}</span></span>` };
+          }
+          const s = SYSTEM_APPS[a];
+          if (s) return { name: s.name, icon: (cls = '') => `<span class="app-icon tone-${s.tone} ${cls}" aria-hidden="true">${svg(s.icon)}</span>` };
+          return null;
+        };
+
+        // ---------- overlay bookkeeping ----------
+        let overlay = null; // 'shade' | 'drawer' | 'recents' | null
+        let overlayOpener = null;
+        let current = null;
+        let menuTrigger = null;
+        const timers = new WeakMap();
+
+        const showEl = (el) => {
+          clearTimeout(timers.get(el));
+          el.hidden = false;
+          void el.offsetWidth; // start the entrance transition from the hidden state
+          el.classList.add('is-open');
+        };
+        const hideEl = (el, immediate) => {
+          el.classList.remove('is-open');
+          clearTimeout(timers.get(el));
+          if (immediate || reduceMotion.matches) el.hidden = true;
+          else timers.set(el, setTimeout(() => { el.hidden = true; }, 280));
+        };
+
+        const isLocked = () => root.classList.contains('locked');
+
+        const syncInert = () => {
+          const lock = isLocked();
+          statusbar.inert = lock;
+          middle.inert = lock;
+          gesturebar.inert = lock;
+          screensEl.inert = overlay === 'shade' || overlay === 'recents';
+          if (homeBody) homeBody.inert = overlay === 'drawer';
+          if (drawer) drawer.inert = overlay !== 'drawer';
+          if (recentsEl) recentsEl.inert = overlay !== 'recents';
+          if (shade) shade.inert = overlay !== 'shade';
+          phoneScreen.classList.toggle('shade-open', overlay === 'shade');
+          if (shadeToggle) shadeToggle.setAttribute('aria-expanded', overlay === 'shade' ? 'true' : 'false');
+          if (openDrawerBtn) openDrawerBtn.setAttribute('aria-expanded', overlay === 'drawer' ? 'true' : 'false');
+        };
+
+        const closeMenu = (restoreFocus) => {
+          if (!menu || menu.hidden) return;
+          menu.hidden = true;
+          const trig = menuTrigger;
+          menuTrigger = null;
+          if (restoreFocus && trig && isVisible(trig)) trig.focus({ preventScroll: true });
+        };
+
+        const closeOverlays = (restoreFocus, immediate) => {
+          closeMenu(false);
+          if (!overlay) return;
+          const was = overlay;
+          const opener = overlayOpener;
+          overlay = null;
+          overlayOpener = null;
+          if (was === 'shade') { hideEl(shade, immediate); hideEl(scrim, immediate); }
+          if (was === 'drawer') hideEl(drawer, immediate);
+          if (was === 'recents') hideEl(recentsEl, immediate);
+          syncInert();
+          if (restoreFocus && opener && isVisible(opener)) opener.focus({ preventScroll: true });
+        };
+
+        const setStage = (n) => {
+          if (!shade) return;
+          shade.dataset.stage = String(n);
+          if (shadeExpand) {
+            shadeExpand.setAttribute('aria-expanded', n === 2 ? 'true' : 'false');
+            shadeExpand.setAttribute('aria-label', n === 2 ? 'Show fewer quick settings' : 'Show more quick settings');
+          }
+        };
+
+        const openShade = (opener, stage) => {
+          if (isLocked() || !shade) return;
+          if (overlay === 'shade') { if (stage) setStage(stage); return; }
+          closeOverlays(false, true);
+          overlay = 'shade';
+          overlayOpener = opener || shadeToggle;
+          setStage(stage || 1);
+          showEl(shade);
+          showEl(scrim);
+          syncInert();
+          const first = shade.querySelector('button:not([hidden]), a[href]');
+          if (first) first.focus({ preventScroll: true });
+        };
+
+        const openDrawer = (opener) => {
+          if (isLocked() || !drawer || current !== 'home' || overlay === 'drawer') return;
+          closeOverlays(false, true);
+          overlay = 'drawer';
+          overlayOpener = opener || openDrawerBtn;
+          showEl(drawer);
+          syncInert();
+          if (drawerClose) drawerClose.focus({ preventScroll: true });
+        };
+
+        // ---------- recents (apps opened this session) ----------
+        let recent = [];
+        try {
+          const saved = JSON.parse(sessionStorage.getItem('akash_portfolio_recents') || '[]');
+          if (Array.isArray(saved)) recent = saved.filter((r) => typeof r === 'string' && appMeta(r)).slice(0, 6);
+        } catch (e) {}
+        const saveRecent = () => {
+          try { sessionStorage.setItem('akash_portfolio_recents', JSON.stringify(recent)); } catch (e) {}
+        };
+        const track = (route) => {
+          if (!route || route === 'home' || !appMeta(route)) return;
+          recent = [route, ...recent.filter((r) => r !== route)].slice(0, 6);
+          saveRecent();
+        };
+
+        const renderRecents = () => {
+          if (!recentsList) return;
+          recentsList.innerHTML = recent.map((route) => {
+            const m = appMeta(route);
+            if (!m) return '';
+            return `<li class="recent-card" data-route="${esc(route)}">
+                <button type="button" class="recent-open" data-recent-open="${esc(route)}" aria-label="Open ${esc(m.name)}">
+                  <span class="recent-name">${esc(m.name)}</span>
+                  ${m.icon('xl')}
+                </button>
+                <button type="button" class="recent-x" data-recent-x="${esc(route)}" aria-label="Dismiss ${esc(m.name)}">${svg('close')}</button>
+              </li>`;
+          }).join('');
+          if (recentsEmpty) recentsEmpty.hidden = recent.length > 0;
+          if (recentsClear) recentsClear.hidden = recent.length === 0;
+        };
+
+        const openRecents = (opener) => {
+          if (isLocked() || !recentsEl || overlay === 'recents') return;
+          closeOverlays(false, true);
+          overlay = 'recents';
+          overlayOpener = opener || pill;
+          renderRecents();
+          showEl(recentsEl);
+          syncInert();
+          const first = recentsList.querySelector('.recent-open') || recentsClear;
+          if (first && !first.hidden) first.focus({ preventScroll: true });
+        };
+
+        // ---------- router + container-transform transitions ----------
+        const parentOf = (route) => (route.startsWith('projects/') ? 'projects' : 'home');
         const parseRoute = (hash) => {
           const clean = String(hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
           if (!clean) return 'home';
@@ -839,15 +1155,13 @@
           const route = parts[1] ? `${first}/${parts[1]}` : first;
           return screens[route] ? route : 'home';
         };
-        const parentOf = (route) => (route.startsWith('projects/') ? 'projects' : 'home');
 
-        let current = null;
         let histIdx = 0;
         let pending = null;       // { origin } for the next in-app navigation
         const openedBy = {};      // route → the element that opened it (focus returns there on Back)
         const scrollPos = {};
         let activeVT = null;
-
+        let vtNamed = [];
         const supportsVT = typeof document.startViewTransition === 'function';
 
         const setScreenState = (el, active) => {
@@ -856,8 +1170,37 @@
           if (active) el.removeAttribute('aria-hidden');
           else el.setAttribute('aria-hidden', 'true');
         };
-
         const bodyOf = (el) => el.querySelector('.screen-body');
+
+        const nameEl = (el) => {
+          if (!el) return;
+          el.style.viewTransitionName = 'app-surface';
+          vtNamed.push(el);
+        };
+        const clearNames = () => {
+          vtNamed.forEach((el) => { el.style.viewTransitionName = ''; });
+          vtNamed = [];
+        };
+
+        // The icon (or list-row icon) that a link belongs to, when it is on screen
+        const iconFor = (el) => {
+          if (!(el instanceof Element)) return null;
+          let ic = el.matches('.app-icon') ? el : el.querySelector('.app-icon');
+          if (!ic) {
+            const row = el.closest('.project-row');
+            ic = row ? row.querySelector('.app-icon') : null;
+          }
+          return ic && isVisible(ic) ? ic : null;
+        };
+        const destIconFor = (route) => {
+          const scope = screens[current];
+          if (!scope) return null;
+          let ic = scope.querySelector(`.app[data-route="${route}"] .app-icon`);
+          if (!ic && route.startsWith('projects/')) {
+            ic = scope.querySelector(`#project-${route.slice(9)} .app-icon`);
+          }
+          return ic && isVisible(ic) ? ic : null;
+        };
 
         const setOrigin = (origin) => {
           let x = '50%';
@@ -874,13 +1217,21 @@
           root.style.setProperty('--oy', y);
         };
 
+        const updateHomeStatic = () => {
+          if (!homeBody) return;
+          const searching = homeBody.classList.contains('is-searching');
+          homeBody.classList.toggle('home-static', !searching && homeBody.scrollHeight <= homeBody.clientHeight + 1);
+        };
+
         const render = (route, { dir = 'forward', origin = null, initial = false } = {}) => {
           const prev = current;
           if (route === prev) return;
           const nextEl = screens[route];
           if (!nextEl) return;
+          const prevEl = prev ? screens[prev] : null;
 
           const swap = () => {
+            closeOverlays(false, true);
             if (prev && screens[prev]) {
               const b = bodyOf(screens[prev]);
               if (b) scrollPos[prev] = b.scrollTop;
@@ -890,13 +1241,13 @@
             phone.current = route;
             const nb = bodyOf(nextEl);
             if (nb) nb.scrollTop = dir === 'back' ? (scrollPos[route] || 0) : 0;
+            track(route);
 
-            const title = route === 'home' ? BASE_TITLE : `${nextEl.dataset.title || route} | Akash Singh`;
-            document.title = title;
+            document.title = route === 'home' ? BASE_TITLE : `${nextEl.dataset.title || route} | Akash Singh`;
 
             if (!initial) {
               const op = dir === 'back' && prev ? openedBy[prev] : null;
-              if (op && nextEl.contains(op) && op.getClientRects().length) {
+              if (op && nextEl.contains(op) && isVisible(op)) {
                 op.focus({ preventScroll: true });
               } else {
                 const h = nextEl.querySelector('[tabindex="-1"]');
@@ -907,8 +1258,8 @@
                 announcer.textContent = `${nextEl.dataset.title || 'Home'} screen`;
               }
             }
-            if (navBack) navBack.disabled = route === 'home';
             root.dataset.screen = route === 'home' ? 'home' : 'app';
+            if (route === 'home') requestAnimationFrame(updateHomeStatic);
           };
 
           const animate = !initial && !reduceMotion.matches;
@@ -916,26 +1267,59 @@
 
           if (animate && supportsVT) {
             if (activeVT) { try { activeVT.skipTransition(); } catch (e) {} }
+            clearNames();
+            const srcIcon = dir === 'forward' ? iconFor(origin) : null;
+            if (srcIcon) root.style.setProperty('--morph', getComputedStyle(srcIcon).backgroundColor);
             root.dataset.nav = dir;
+            root.classList.add('vt-run');
+            if (dir === 'forward') nameEl(srcIcon);
+            else nameEl(prevEl);
+
+            const swapVT = () => {
+              clearNames();
+              swap();
+              if (dir === 'forward') nameEl(nextEl);
+              else nameEl(destIconFor(prev));
+            };
+
             let vt = null;
             try {
-              vt = document.startViewTransition(swap);
+              vt = document.startViewTransition(swapVT);
             } catch (e) {
+              clearNames();
               swap();
             }
             if (vt) {
               activeVT = vt;
-              const done = () => { if (activeVT === vt) { activeVT = null; delete root.dataset.nav; } };
+              const quiet = () => {};
+              vt.ready.catch(quiet);
+              vt.updateCallbackDone.catch(quiet);
+              const done = () => {
+                if (activeVT === vt) {
+                  activeVT = null;
+                  clearNames();
+                  delete root.dataset.nav;
+                  root.classList.remove('vt-run');
+                }
+              };
               vt.finished.then(done, done);
+            } else {
+              delete root.dataset.nav;
+              root.classList.remove('vt-run');
             }
           } else {
+            const srcIcon = dir === 'forward' ? iconFor(origin) : null;
+            if (animate && srcIcon) root.style.setProperty('--morph', getComputedStyle(srcIcon).backgroundColor);
+            else root.style.setProperty('--morph', 'var(--accent)');
             swap();
             if (animate) {
               const cls = dir === 'back' ? 'anim-back' : 'anim-in';
               nextEl.classList.remove('anim-back', 'anim-in');
               void nextEl.offsetWidth;
               nextEl.classList.add(cls);
-              nextEl.addEventListener('animationend', () => nextEl.classList.remove('anim-back', 'anim-in'), { once: true });
+              nextEl.addEventListener('animationend', (ev) => {
+                if (ev.target === nextEl) nextEl.classList.remove('anim-back', 'anim-in');
+              });
             }
           }
         };
@@ -958,12 +1342,13 @@
           }
           const origin = pending ? pending.origin : null;
           pending = null;
+          if (route === current) { closeOverlays(false, true); return; }
           render(route, { dir, origin });
         };
 
         const go = (route, opts = {}) => {
           const target = screens[route] ? route : 'home';
-          if (target === current) return;
+          if (target === current) { closeOverlays(false); return; }
           pending = { origin: opts.origin || null };
           if (opts.replace) {
             try { history.replaceState(history.state, '', `#/${target}`); } catch (e) {}
@@ -976,73 +1361,121 @@
         };
 
         const goBack = () => {
+          if (overlay) { closeOverlays(true); return; }
           if (current === 'home') return;
           if (histIdx > 0) history.back();
           else go(parentOf(current), { replace: true, dir: 'back' });
         };
-        const goHome = (origin) => go('home', { origin });
+
+        // Gesture-pill / Home action: close whatever is open, otherwise return to the Home screen
+        const goHome = (origin) => {
+          const hadOverlay = Boolean(overlay) || (menu && !menu.hidden);
+          if (current === 'home') { closeOverlays(false); if (!hadOverlay) closeMenu(false); return; }
+          go('home', { origin });
+        };
 
         phone.go = go;
         phone.back = goBack;
         phone.home = goHome;
 
-        // --- Quick-settings shade ---
-        let shadeOpen = false;
-        let shadeOpener = null;
-        let shadeTimer = null;
-        const mainEl = screensEl;
+        // ---------- lock screen ----------
+        const dismissed = new Set();
+        const notiHtml = (n, withX) => {
+          const icon = n.mono
+            ? `<span class="app-icon ic-${esc(n.ic)} sm" aria-hidden="true"><span class="app-mono">${esc(n.mono)}</span></span>`
+            : `<span class="app-icon tone-${esc(n.tone)} sm" aria-hidden="true">${svg(n.icon)}</span>`;
+          return `<li class="noti" data-noti="${esc(n.id)}">
+              <button type="button" class="noti-main" data-noti-open="${esc(n.id)}">${icon}<span class="noti-text"><span class="noti-app">${esc(n.app)}</span><span class="noti-msg">${esc(n.text)}</span></span></button>
+              ${withX ? `<button type="button" class="noti-x" data-noti-x="${esc(n.id)}" aria-label="Dismiss notification: ${esc(n.app)}, ${esc(n.text)}">${svg('close')}</button>` : ''}
+            </li>`;
+        };
 
-        const setShade = (open, opener) => {
-          if (!shade || !scrim || open === shadeOpen) return;
-          shadeOpen = open;
-          [shadeToggle, navQuick].forEach((b) => { if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
-          if (shadeTimer) { clearTimeout(shadeTimer); shadeTimer = null; }
-          if (open) {
-            shadeOpener = opener || shadeToggle;
-            shade.hidden = false;
-            scrim.hidden = false;
-            shade.inert = false;
-            mainEl.inert = true;
-            void shade.offsetWidth;
-            shade.classList.add('is-open');
-            scrim.classList.add('is-open');
-            const first = shade.querySelector('button, a[href]');
-            if (first) first.focus({ preventScroll: true });
-          } else {
-            shade.classList.remove('is-open');
-            scrim.classList.remove('is-open');
-            shade.inert = true;
-            mainEl.inert = false;
-            const finish = () => { shade.hidden = true; scrim.hidden = true; };
-            if (reduceMotion.matches) finish();
-            else shadeTimer = setTimeout(finish, 240);
+        const lockNotis = $('lock-notis');
+        const shadeNotis = $('shade-notis');
+        const shadeNotiEmpty = $('shade-noti-empty');
+        const renderNotis = () => {
+          const live = NOTIFS.filter((n) => !dismissed.has(n.id));
+          if (lockNotis) lockNotis.innerHTML = live.map((n) => notiHtml(n, false)).join('');
+          if (shadeNotis) shadeNotis.innerHTML = live.map((n) => notiHtml(n, true)).join('');
+          if (shadeNotiEmpty) shadeNotiEmpty.hidden = live.length > 0;
+        };
+        renderNotis();
+
+        const unlock = (route) => {
+          if (!isLocked()) return;
+          try { sessionStorage.setItem('akash_portfolio_unlocked', '1'); } catch (e) {}
+          const slide = !route && !reduceMotion.matches && lockEl;
+          const finish = () => {
+            root.classList.remove('locked');
+            if (lockEl) lockEl.classList.remove('is-leaving');
+            syncInert();
+            if (!route) {
+              const h = $('home-title');
+              if (h) h.focus({ preventScroll: true });
+              requestAnimationFrame(updateHomeStatic);
+            }
+          };
+          if (slide) {
+            lockEl.classList.add('is-leaving');
+            setTimeout(finish, 260);
+            return;
           }
+          finish();
+          if (route) go(route);
         };
 
-        const closeShade = (restoreFocus = true) => {
-          if (!shadeOpen) return;
-          const opener = shadeOpener;
-          setShade(false);
-          if (restoreFocus && opener) opener.focus({ preventScroll: true });
+        const initLock = () => {
+          if (!lockEl || !isLocked()) { syncInert(); return; }
+          syncInert();
+          const skip = $('lock-skip');
+          if (skip) requestAnimationFrame(() => skip.focus({ preventScroll: true }));
         };
 
-        if (shadeToggle) shadeToggle.addEventListener('click', () => (shadeOpen ? closeShade() : setShade(true, shadeToggle)));
-        if (navQuick) navQuick.addEventListener('click', () => (shadeOpen ? closeShade() : setShade(true, navQuick)));
-        if (shadeClose) shadeClose.addEventListener('click', () => closeShade());
-        if (scrim) scrim.addEventListener('click', () => closeShade(false));
+        if (lockEl) {
+          const skipBtn = $('lock-skip');
+          if (skipBtn) skipBtn.addEventListener('click', () => unlock());
+          lockEl.addEventListener('click', (e) => {
+            const t = e.target instanceof Element ? e.target : null;
+            if (!t || t.closest('button, a')) return;
+            unlock();
+          });
+        }
 
-        // --- Delegated navigation clicks ---
+        // ---------- delegated navigation clicks ----------
+        let lastSwipe = 0;
+        let lastLong = 0;
+
         document.addEventListener('click', (e) => {
           const t = e.target instanceof Element ? e.target : null;
           if (!t) return;
+
+          // A click that ends a swipe or a long-press is not a tap
+          if (phoneScreen.contains(t) && (now() - lastSwipe < 350 || now() - lastLong < 600)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+
+          // Close the shortcut popup on any click outside it
+          if (menu && !menu.hidden && !t.closest('#shortcut-menu')) closeMenu(false);
 
           const action = t.closest('[data-action]');
           if (action && phoneScreen.contains(action)) {
             e.preventDefault();
             const kind = action.getAttribute('data-action');
-            if (shadeOpen) closeShade(false);
             if (kind === 'back') goBack();
             else if (kind === 'home') goHome(action);
+            return;
+          }
+
+          const noti = t.closest('[data-noti-open]');
+          if (noti) {
+            const n = NOTIFS.find((x) => x.id === noti.getAttribute('data-noti-open'));
+            if (n) {
+              openedBy[n.route] = noti;
+              if (isLocked()) unlock(n.route);
+              else go(n.route, { origin: noti });
+            }
             return;
           }
 
@@ -1051,10 +1484,12 @@
           const route = link.getAttribute('data-route');
           if (!screens[route]) return;
           e.preventDefault();
-          if (shadeOpen) closeShade(false);
-          openedBy[route] = link;
-          go(route, { origin: link });
-        });
+          let origin = link;
+          if (link.closest('#shortcut-menu') && menuTrigger) origin = menuTrigger;
+          closeMenu(false);
+          openedBy[route] = origin;
+          go(route, { origin });
+        }, true);
 
         const skip = $('skip-link');
         if (skip) {
@@ -1066,48 +1501,436 @@
           });
         }
 
-        // Escape: close the shade first, otherwise behave like Back
+        // ---------- shade controls ----------
+        if (shadeToggle) shadeToggle.addEventListener('click', () => (overlay === 'shade' ? closeOverlays(true) : openShade(shadeToggle, 1)));
+        if (shadeExpand) shadeExpand.addEventListener('click', () => setStage(shade.dataset.stage === '2' ? 1 : 2));
+        if (scrim) scrim.addEventListener('click', () => closeOverlays(false));
+        const shadeRecents = $('shade-recents');
+        if (shadeRecents) shadeRecents.addEventListener('click', () => openRecents(shadeToggle));
+
+        if (shadeNotis) {
+          shadeNotis.addEventListener('click', (e) => {
+            const x = e.target instanceof Element ? e.target.closest('[data-noti-x]') : null;
+            if (!x) return;
+            dismissed.add(x.getAttribute('data-noti-x'));
+            const li = x.closest('.noti');
+            const next = li && (li.nextElementSibling || li.previousElementSibling);
+            renderNotis();
+            const focusTo = next ? shadeNotis.querySelector(`[data-noti-open="${next.getAttribute('data-noti')}"]`) : null;
+            (focusTo || shadeExpand).focus({ preventScroll: true });
+          });
+        }
+
+        // ---------- drawer controls ----------
+        if (openDrawerBtn) openDrawerBtn.addEventListener('click', () => (overlay === 'drawer' ? closeOverlays(true) : openDrawer(openDrawerBtn)));
+        if (drawerClose) drawerClose.addEventListener('click', () => closeOverlays(true));
+
+        // ---------- recents controls ----------
+        if (recentsClear) {
+          recentsClear.addEventListener('click', () => {
+            recent = [];
+            saveRecent();
+            renderRecents();
+            showToast('Recent apps cleared');
+            closeOverlays(false);
+            go('home');
+          });
+        }
+        if (recentsList) {
+          recentsList.addEventListener('click', (e) => {
+            const t = e.target instanceof Element ? e.target : null;
+            if (!t) return;
+            const open = t.closest('[data-recent-open]');
+            const x = t.closest('[data-recent-x]');
+            if (open) {
+              const route = open.getAttribute('data-recent-open');
+              closeOverlays(false);
+              openedBy[route] = open;
+              go(route, { origin: open });
+              return;
+            }
+            if (x) {
+              const route = x.getAttribute('data-recent-x');
+              const li = x.closest('.recent-card');
+              const next = li && (li.nextElementSibling || li.previousElementSibling);
+              recent = recent.filter((r) => r !== route);
+              saveRecent();
+              renderRecents();
+              const target = next ? recentsList.querySelector(`[data-recent-open="${next.getAttribute('data-route')}"]`) : recentsClear;
+              if (target && !target.hidden) target.focus({ preventScroll: true });
+            }
+          });
+
+          // Swipe a card up to dismiss it
+          let drag = null;
+          recentsList.addEventListener('pointerdown', (e) => {
+            const card = e.target instanceof Element ? e.target.closest('.recent-card') : null;
+            if (!card || (e.pointerType === 'mouse' && e.button !== 0)) return;
+            drag = { card, id: e.pointerId, y: e.clientY, x: e.clientX, dy: 0, moved: false };
+            const move = (ev) => {
+              if (!drag || ev.pointerId !== drag.id) return;
+              const dy = Math.min(0, ev.clientY - drag.y);
+              if (Math.abs(ev.clientX - drag.x) > 24 && Math.abs(dy) < 12) return;
+              drag.dy = dy;
+              if (dy < -8) {
+                drag.moved = true;
+                drag.card.classList.add('is-dragging');
+                drag.card.style.transform = `translateY(${dy}px)`;
+                drag.card.style.opacity = String(Math.max(0.3, 1 + dy / 260));
+              }
+            };
+            const end = (ev) => {
+              window.removeEventListener('pointermove', move);
+              window.removeEventListener('pointerup', end);
+              window.removeEventListener('pointercancel', end);
+              if (!drag || ev.pointerId !== drag.id) return;
+              const d = drag;
+              drag = null;
+              d.card.classList.remove('is-dragging');
+              if (d.moved) lastSwipe = now();
+              if (d.dy < -80 && ev.type === 'pointerup') {
+                const route = d.card.getAttribute('data-route');
+                d.card.classList.add('is-gone');
+                const finish = () => {
+                  recent = recent.filter((r) => r !== route);
+                  saveRecent();
+                  renderRecents();
+                };
+                if (reduceMotion.matches) finish();
+                else setTimeout(finish, 200);
+              } else {
+                d.card.style.transform = '';
+                d.card.style.opacity = '';
+              }
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+          });
+        }
+
+        // Links and images inside the phone are never dragged (a native drag would cancel the swipe gestures)
+        phoneScreen.addEventListener('dragstart', (e) => e.preventDefault());
+
+        // ---------- generic swipe helper (pointer events; click is suppressed after a swipe) ----------
+        const onSwipe = (el, handlers, min = 44) => {
+          if (!el) return;
+          el.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const s = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            const end = (ev) => {
+              window.removeEventListener('pointerup', end);
+              window.removeEventListener('pointercancel', end);
+              if (ev.pointerId !== s.id || ev.type !== 'pointerup') return;
+              const dx = ev.clientX - s.x;
+              const dy = ev.clientY - s.y;
+              if (Math.abs(dy) >= min && Math.abs(dy) > Math.abs(dx) * 1.2) {
+                const fn = dy < 0 ? handlers.up : handlers.down;
+                if (fn) { lastSwipe = now(); fn(ev); }
+              }
+            };
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+          });
+        };
+
+        // Swipe up on the dock, the All apps handle or a non-scrolling Home opens the drawer
+        onSwipe(dock, { up: () => openDrawer(openDrawerBtn) });
+        onSwipe(handleRow, { up: () => openDrawer(openDrawerBtn) });
+        onSwipe(homeBody, { up: () => { if (homeBody.classList.contains('home-static')) openDrawer(openDrawerBtn); } });
+        onSwipe(document.querySelector('.drawer-head'), { down: () => closeOverlays(true) });
+        // Pull down from the status bar: shade stage 1, then stage 2
+        onSwipe(statusbar, { down: () => (overlay === 'shade' ? setStage(2) : openShade(shadeToggle, 1)) });
+        onSwipe(document.querySelector('.shade-head'), { down: () => setStage(2), up: () => (shade.dataset.stage === '2' ? setStage(1) : closeOverlays(true)) });
+        onSwipe(document.querySelector('.shade-grabber'), { up: () => (shade.dataset.stage === '2' ? setStage(1) : closeOverlays(true)) });
+        // Lock screen: swipe up to unlock
+        onSwipe(lockEl, { up: () => unlock() }, 60);
+
+        // ---------- gesture pill ----------
+        if (pill) {
+          pill.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (now() - lastSwipe < 350) return;
+            goHome(pill);
+          });
+          pill.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const g = { id: e.pointerId, y: e.clientY, swiped: false, held: false, timer: null };
+            const move = (ev) => {
+              if (ev.pointerId !== g.id || g.swiped) return;
+              if (ev.clientY - g.y < -24) {
+                g.swiped = true;
+                g.timer = setTimeout(() => { g.held = true; openRecents(pill); }, 380);
+              }
+            };
+            const end = (ev) => {
+              if (ev.pointerId !== g.id) return;
+              window.removeEventListener('pointermove', move);
+              window.removeEventListener('pointerup', end);
+              window.removeEventListener('pointercancel', end);
+              clearTimeout(g.timer);
+              if (g.swiped) {
+                lastSwipe = now();
+                if (!g.held && ev.type === 'pointerup') goHome(pill);
+              }
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+          });
+        }
+
+        // ---------- edge swipes = Back ----------
+        phoneScreen.addEventListener('pointerdown', (e) => {
+          if (isLocked() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          if (e.target instanceof Element && e.target.closest('input, textarea, #nav-pill')) return;
+          const r = phoneScreen.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const dirSign = x < 24 ? 1 : (x > r.width - 24 ? -1 : 0);
+          if (!dirSign) return;
+          const s = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          const end = (ev) => {
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+            if (ev.pointerId !== s.id || ev.type !== 'pointerup') return;
+            const dx = (ev.clientX - s.x) * dirSign;
+            const dy = ev.clientY - s.y;
+            if (dx > 56 && Math.abs(dy) < dx * 0.7) {
+              lastSwipe = now();
+              goBack();
+            }
+          };
+          window.addEventListener('pointerup', end);
+          window.addEventListener('pointercancel', end);
+        });
+
+        // ---------- shortcut popup (long-press, right-click, Shift+F10) ----------
+        const buildMenuItems = (appEl) => {
+          const route = appEl.getAttribute('data-route');
+          const items = [{ label: 'Open', route }];
+          const p = projectByKey[appEl.getAttribute('data-app')];
+          if (p && p.links) {
+            p.links.forEach((l) => {
+              items.push({ label: l.href === PLAY_STORE ? 'Get it on Google Play' : 'View source', href: l.href });
+            });
+          }
+          return items;
+        };
+
+        const openMenu = (appEl) => {
+          if (!menu || isLocked()) return;
+          if (menuTrigger === appEl && !menu.hidden) return;
+          closeOverlays(false, true);
+          menuTrigger = appEl;
+          menu.innerHTML = buildMenuItems(appEl).map((it) => it.route
+            ? `<a class="menu-item" role="menuitem" tabindex="-1" href="#/${esc(it.route)}" data-route="${esc(it.route)}">${svg('right')}<span>${esc(it.label)}</span></a>`
+            : `<a class="menu-item" role="menuitem" tabindex="-1" href="${esc(it.href)}" target="_blank" rel="noopener noreferrer">${svg('link')}<span>${esc(it.label)}<span class="visually-hidden"> (opens in a new tab)</span></span></a>`).join('');
+          menu.hidden = false;
+          const s = phoneScreen.getBoundingClientRect();
+          const r = (appEl.querySelector('.app-icon') || appEl).getBoundingClientRect();
+          const w = menu.offsetWidth || 220;
+          const h = menu.offsetHeight || 120;
+          let left = r.left - s.left + r.width / 2 - w / 2;
+          left = Math.max(10, Math.min(s.width - w - 10, left));
+          let top = r.bottom - s.top + 8;
+          if (top + h > s.height - 40) top = r.top - s.top - h - 8;
+          top = Math.max(48, top);
+          menu.style.left = `${Math.round(left)}px`;
+          menu.style.top = `${Math.round(top)}px`;
+          const first = menu.querySelector('.menu-item');
+          if (first) first.focus({ preventScroll: true });
+        };
+
+        phoneScreen.addEventListener('contextmenu', (e) => {
+          const t = e.target instanceof Element ? e.target : null;
+          const a = t ? t.closest('a.app[data-route]') : null;
+          if (!a) return;
+          e.preventDefault();
+          openMenu(a);
+        });
+
+        // Long-press (touch and pen) on any app icon
+        phoneScreen.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse') return;
+          const t = e.target instanceof Element ? e.target : null;
+          const a = t ? t.closest('a.app[data-route]') : null;
+          if (!a) return;
+          const s = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          const timer = setTimeout(() => { lastLong = now(); openMenu(a); }, 480);
+          const move = (ev) => {
+            if (ev.pointerId === s.id && Math.hypot(ev.clientX - s.x, ev.clientY - s.y) > 10) stop();
+          };
+          const stop = () => {
+            clearTimeout(timer);
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', stop);
+            window.removeEventListener('pointercancel', stop);
+          };
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', stop);
+          window.addEventListener('pointercancel', stop);
+        });
+
+        if (menu) {
+          menu.addEventListener('keydown', (e) => {
+            const items = Array.from(menu.querySelectorAll('.menu-item'));
+            const i = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+            else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+            else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+            else if (e.key === 'Tab') closeMenu(true);
+          });
+        }
+        document.addEventListener('pointerdown', (e) => {
+          if (menu && !menu.hidden && e.target instanceof Element && !e.target.closest('#shortcut-menu')) closeMenu(false);
+        }, true);
+
+        // ---------- keyboard ----------
         document.addEventListener('keydown', (e) => {
+          const t = e.target instanceof Element ? e.target : null;
+          // Shift+F10 / the Menu key on a focused app icon opens its shortcut popup
+          if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && !isLocked()) {
+            const a = t ? t.closest('a.app[data-route]') : null;
+            if (a) { e.preventDefault(); openMenu(a); return; }
+          }
+          if (isLocked()) {
+            if (e.key === 'Escape') { e.preventDefault(); unlock(); }
+            else if (e.key === 'Enter' && !(t && t.closest('button, a'))) { e.preventDefault(); unlock(); }
+            return;
+          }
           if (e.key !== 'Escape' || e.defaultPrevented) return;
-          if (shadeOpen) { e.preventDefault(); closeShade(); return; }
+          if (menu && !menu.hidden) { e.preventDefault(); closeMenu(true); return; }
+          const search = $('home-search');
+          if (t === search && search.value) { e.preventDefault(); clearSearch(true); return; }
+          if (overlay) { e.preventDefault(); closeOverlays(true); return; }
           if (current && current !== 'home') { e.preventDefault(); goBack(); }
         });
 
-        // --- Touch gestures (optional extras; every action also has a visible button) ---
-        let touch = null;
-        phoneScreen.addEventListener('touchstart', (e) => {
-          if (e.touches.length !== 1) { touch = null; return; }
-          const p = e.touches[0];
-          const r = phoneScreen.getBoundingClientRect();
-          const t = e.target instanceof Element ? e.target : null;
-          touch = {
-            x: p.clientX,
-            y: p.clientY,
-            edge: p.clientX - r.left < 28,
-            bar: Boolean(t && t.closest('#navbar')),
-            field: Boolean(t && t.closest('input, textarea, select'))
-          };
-        }, { passive: true });
-        phoneScreen.addEventListener('touchend', (e) => {
-          if (!touch || !e.changedTouches.length) return;
-          const p = e.changedTouches[0];
-          const dx = p.clientX - touch.x;
-          const dy = p.clientY - touch.y;
-          const g = touch;
-          touch = null;
-          if (g.field) return;
-          if (shadeOpen) {
-            if (dy < -60 && Math.abs(dx) < 50) closeShade();
+        // ---------- home search (apps, skills, certificates, projects, books) ----------
+        const searchForm = $('search-form');
+        const searchInput = $('home-search');
+        const searchClear = $('search-clear');
+        const searchResults = $('search-results');
+        const searchList = $('search-list');
+        const searchStatus = $('search-status');
+        const widgets = $('home-widgets');
+        let searchIndex = null;
+
+        const buildIndex = () => {
+          const items = [];
+          const add = (label, sub, kind, route, extra) => items.push({
+            label, sub, kind, route, hay: `${label} ${sub} ${extra || ''}`.toLowerCase()
+          });
+          Object.keys(SYSTEM_APPS).forEach((r) => add(SYSTEM_APPS[r].name, 'App', 'App', r));
+          PROJECTS.concat(OTHER_APPS).forEach((p) => add(p.name, p.domain, 'Project', `projects/${p.key}`, [...(p.stack || p.tags || []), p.status, p.note, ...(p.categories || []).map((c) => CATEGORY_LABELS[c] || c)].filter(Boolean).join(' ')));
+          const seen = new Set();
+          SKILLS.core.concat(SKILLS.languages, ...SKILLS.domains.map((d) => d.tags)).forEach((s) => {
+            const k = skillKey(s);
+            if (seen.has(k)) return;
+            seen.add(k);
+            add(s, 'Skills', 'Skill', 'skills');
+          });
+          document.querySelectorAll('#certificates .cert-row').forEach((row) => {
+            const title = row.querySelector('.cert-title');
+            const issuer = row.querySelector('.cert-issuer');
+            if (title) add(title.textContent.trim(), issuer ? issuer.textContent.trim() : '', 'Certificate', 'certificates');
+          });
+          document.querySelectorAll('#books .ebook-title').forEach((h) => add(h.textContent.trim(), 'E-book', 'Book', 'books'));
+          return items;
+        };
+
+        const resultIcon = (it) => {
+          if (it.kind === 'Project' || it.kind === 'App') {
+            const m = appMeta(it.route);
+            if (m) return m.icon('sm');
+          }
+          const map = { Skill: ['skills', 'blue'], Certificate: ['cert', 'ink'], Book: ['books', 'slate'] };
+          const [icon, tone] = map[it.kind] || ['search', 'slate'];
+          return `<span class="app-icon tone-${tone} sm" aria-hidden="true">${svg(icon)}</span>`;
+        };
+
+        const runSearch = () => {
+          if (!searchInput || !searchList) return;
+          const q = searchInput.value.trim().toLowerCase();
+          if (searchClear) searchClear.hidden = !q;
+          const active = Boolean(q);
+          if (homeBody) homeBody.classList.toggle('is-searching', active);
+          if (widgets) widgets.hidden = active;
+          if (searchResults) searchResults.hidden = !active;
+          if (!active) {
+            searchList.innerHTML = '';
+            if (searchStatus) searchStatus.textContent = '';
+            requestAnimationFrame(updateHomeStatic);
             return;
           }
-          if (g.bar && dy < -40 && Math.abs(dx) < 60) { goHome(null); return; }
-          const need = g.edge ? 56 : 96;
-          if (dx > need && Math.abs(dy) < Math.abs(dx) * 0.5) goBack();
-        }, { passive: true });
-        phoneScreen.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+          if (!searchIndex) searchIndex = buildIndex();
+          const tokens = q.split(/\s+/);
+          const hits = searchIndex
+            .filter((it) => tokens.every((tk) => it.hay.includes(tk)))
+            .map((it) => ({ it, score: it.label.toLowerCase().startsWith(q) ? 0 : (it.label.toLowerCase().includes(q) ? 1 : 2) }))
+            .sort((a, b) => a.score - b.score)
+            .slice(0, 10)
+            .map((h) => h.it);
+          if (!hits.length) {
+            searchList.innerHTML = '<li class="result-empty">No match</li>';
+            if (searchStatus) searchStatus.textContent = 'No match';
+          } else {
+            searchList.innerHTML = hits.map((it) => `<li><a class="result" href="#/${esc(it.route)}" data-route="${esc(it.route)}">${resultIcon(it)}<span class="result-text"><span class="result-label">${esc(it.label)}</span><span class="result-sub">${esc(it.kind)}${it.sub && it.sub !== it.kind ? ` · ${esc(it.sub)}` : ''}</span></span></a></li>`).join('');
+            if (searchStatus) searchStatus.textContent = `${hits.length} result${hits.length === 1 ? '' : 's'}`;
+          }
+          homeBody.classList.remove('home-static');
+        };
 
-        // --- Start ---
+        function clearSearch(focus) {
+          if (!searchInput) return;
+          searchInput.value = '';
+          runSearch();
+          if (focus) searchInput.focus({ preventScroll: true });
+        }
+
+        if (searchInput && searchForm) {
+          searchInput.addEventListener('input', runSearch);
+          searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!searchInput.value.trim()) return;
+            runSearch();
+            const first = searchList.querySelector('a.result');
+            if (first) first.click();
+            else if (searchStatus) searchStatus.textContent = 'No match';
+          });
+          if (searchClear) searchClear.addEventListener('click', () => clearSearch(true));
+        }
+
+        // ---------- cursor tilt + wallpaper parallax (desktop pointer only, never under reduced motion) ----------
+        safe('tilt', () => {
+          const fine = mq('(hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference)');
+          let raf = 0;
+          let nx = 0;
+          let ny = 0;
+          const apply = () => {
+            raf = 0;
+            phoneEl.style.setProperty('--ry', `${(nx * 4).toFixed(2)}deg`);
+            phoneEl.style.setProperty('--rx', `${(-ny * 4).toFixed(2)}deg`);
+            phoneScreen.style.setProperty('--px', `${(nx * 6).toFixed(1)}px`);
+            phoneScreen.style.setProperty('--py', `${(ny * 6).toFixed(1)}px`);
+          };
+          const schedule = () => { if (!raf) raf = requestAnimationFrame(apply); };
+          document.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse' || !fine.matches || root.classList.contains('vt-run')) return;
+            nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+            ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight) * 2 - 1));
+            schedule();
+          }, { passive: true });
+          document.documentElement.addEventListener('mouseleave', () => { nx = 0; ny = 0; schedule(); });
+          const reset = () => { nx = 0; ny = 0; schedule(); };
+          if (fine.addEventListener) fine.addEventListener('change', () => { if (!fine.matches) reset(); });
+        });
+
+        // ---------- start ----------
         window.addEventListener('hashchange', onHashChange);
+        window.addEventListener('resize', () => requestAnimationFrame(updateHomeStatic), { passive: true });
+        window.addEventListener('load', () => requestAnimationFrame(updateHomeStatic));
         const st = history.state;
         histIdx = st && typeof st.idx === 'number' ? st.idx : 0;
         if (!(st && typeof st.idx === 'number')) {
@@ -1118,18 +1941,32 @@
           try { history.replaceState(history.state, '', `#/${startRoute}`); } catch (e) {}
         }
         render(startRoute, { initial: true });
-        if (navHome) navHome.disabled = false;
+        initLock();
+        requestAnimationFrame(updateHomeStatic);
+
+        // Collapsing large titles: a sentinel under each big title; only a class is toggled (no layout reads)
+        safe('large-titles', () => {
+          if (!('IntersectionObserver' in window)) return;
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const screen = en.target.closest('.screen');
+              if (!screen || !en.rootBounds) return;
+              screen.classList.toggle('is-scrolled', !en.isIntersecting && en.boundingClientRect.top < en.rootBounds.top);
+            });
+          });
+          screensEl.querySelectorAll('.title-sentinel').forEach((s) => io.observe(s));
+        });
       });
 
       // One-time icon pop-in finishes; afterwards screens never replay it
       safe('intro', () => {
         if (!root.classList.contains('intro')) return;
-        setTimeout(() => root.classList.remove('intro'), 800);
+        setTimeout(() => root.classList.remove('intro'), 900);
       });
 
       /**
        * ========================================================================
-       * 11. INLINE-VALIDATED CONTACT FORM (Mailto Fallback + Fetch POST)
+       * 14. INLINE-VALIDATED CONTACT FORM (Mailto Fallback + Fetch POST)
        * ========================================================================
        */
       safe('contact-form', () => {
