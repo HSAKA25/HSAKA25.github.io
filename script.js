@@ -1,4 +1,4 @@
-/* script.js — page logic for hsaka25.github.io: config block (EMAIL, LINKEDIN_URL, FORMSPREE_ENDPOINT, RESUME_PATH,
+/* script.js — page logic for hsaka25.github.io: config block (EMAIL, LINKEDIN_URL, FORM_ENDPOINT, RESUME_PATH,
    Play Store and repo links), PROJECTS and SKILLS data, and all UI modules (config, projects, skills, theme, resume,
    navigation & drawer, copy/share, contact form, typewriter, scroll reveal). Loaded with defer from index.html. */
     /**
@@ -8,7 +8,7 @@
      */
     const EMAIL = "as524610@gmail.com";
     const LINKEDIN_URL = "https://www.linkedin.com/in/akash-singh-b32bb42b8/";
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+    const FORM_ENDPOINT = "https://formsubmit.co/ajax/as524610@gmail.com";
     const RESUME_PATH = "assets/resume.pdf";
     const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.hsakacompany.grocify";
     const PLAY_STORE_GROCIFY_URL = PLAY_STORE;
@@ -211,7 +211,7 @@
         return trimmed === '' || trimmed.includes('YOUR_') || trimmed.endsWith('/in/');
       };
 
-      const isPlaceholderFormspree = (url) => {
+      const isPlaceholderEndpoint = (url) => {
         if (!url || typeof url !== 'string') return true;
         const trimmed = url.trim();
         return trimmed === '' || trimmed.includes('YOUR_FORM_ID');
@@ -880,7 +880,7 @@
       safe('contact-form', () => {
         const contactForm = document.getElementById('contact-form');
         if (!contactForm) return;
-        contactForm.action = FORMSPREE_ENDPOINT;
+        contactForm.action = FORM_ENDPOINT;
 
         const nameInput = document.getElementById('form-name');
         const emailInput = document.getElementById('form-email');
@@ -956,7 +956,7 @@
           e.preventDefault();
 
           // Honeypot check
-          const honeypot = contactForm.querySelector('input[name="_gotcha"]');
+          const honeypot = contactForm.querySelector('input[name="_honey"]');
           if (honeypot && honeypot.value.trim() !== '') return;
 
           let firstInvalid = null;
@@ -980,10 +980,10 @@
           const subjectVal = subjectInput.value.trim();
           const messageVal = messageInput.value.trim();
 
-          const currentAction = contactForm.getAttribute('action') || FORMSPREE_ENDPOINT;
+          const currentAction = contactForm.getAttribute('action') || FORM_ENDPOINT;
 
           // While the Formspree ID is still a placeholder, fall back to a prefilled mailto:
-          if (isPlaceholderFormspree(currentAction)) {
+          if (isPlaceholderEndpoint(currentAction)) {
             const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`From: ${nameVal} (${emailVal})\n\n${messageVal}`)}`;
             setStatus('info', [
               'Opening your email client with your message pre-filled. You can also ',
@@ -1004,14 +1004,18 @@
           setStatus('', []);
 
           try {
-            const formData = new FormData(contactForm);
+            const payload = Object.fromEntries(new FormData(contactForm));
+            payload._subject = `Portfolio message: ${subjectVal}`;
+            payload._template = 'table';
             const response = await fetch(currentAction, {
               method: 'POST',
-              body: formData,
-              headers: { Accept: 'application/json' }
+              body: JSON.stringify(payload),
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
             });
+            const data = await response.json().catch(() => null);
 
-            if (response.ok) {
+            // FormSubmit can answer 200 and still refuse the message, so check its success flag too.
+            if (response.ok && data && String(data.success) === 'true') {
               contactForm.reset();
               validators.forEach((item) => {
                 if (item.input) item.input.removeAttribute('aria-invalid');
@@ -1020,11 +1024,11 @@
               setStatus('success', ['Message sent! Thank you for reaching out.']);
               showToast('Message sent!');
             } else {
-              const data = await response.json().catch(() => null);
-              const errMsg = data && Array.isArray(data.errors)
-                ? data.errors.map((err) => err.message).join(', ')
-                : `Could not send message. Please email ${EMAIL} directly.`;
-              setStatus('error', [errMsg]);
+              setStatus('error', [
+                'Could not send your message. Please email me directly at ',
+                makeLink(`mailto:${EMAIL}?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(messageVal)}`, EMAIL),
+                '.'
+              ]);
               showToast('Submission failed.');
             }
           } catch (err) {

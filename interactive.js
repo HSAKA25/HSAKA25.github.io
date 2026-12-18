@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const light = document.documentElement.getAttribute('data-theme') === 'light';
     items.push(
+      { label: 'Ask AI about Akash', group: 'Action', run: () => setTimeout(click('ask-open-btn'), 0) },
       { label: 'Download resume', group: 'Action', run: click('nav-resume-btn') },
       { label: 'Copy email address', group: 'Action', run: click('copy-email-btn') },
       { label: light ? 'Switch to dark theme' : 'Switch to light theme', group: 'Action', run: click('theme-toggle') },
