@@ -18,7 +18,7 @@
     const REPO_QUIZZAI = "https://github.com/HSAKA25/QuizzAI";
     const REPO_ADAPTIGRID = "https://github.com/HSAKA25/AdaptiGrid";
     const REPO_TASKFLOW = "https://github.com/HSAKA25/TaskFlow";
-    const REPO_LOST_FOUND = "https://github.com/HSAKA25/Lost-and-Found-Portal";
+    const REPO_LOST_FOUND = "https://github.com/HSAKA25/smart-college-lost-and-found-portal";
 
     // Live app URLs
     const LOSTFOUND_LIVE_URL = "https://hsaka25.github.io/smart-college-lost-and-found-portal/";
@@ -35,7 +35,7 @@
      * ==========================================================================
      * 2. PROJECT DATA (single source of truth for the project cards)
      *    rgb: two "r, g, b" accent colours for the generated cover.
-     *    image: optional screenshot; shown only if the file actually loads.
+     *    image: optional screenshot. Add the file first, then e.g. image: 'assets/projects/grocify.png'.
      * ==========================================================================
      */
     const PROJECTS = [
@@ -56,7 +56,6 @@
         problem: 'Household food waste and grocery overspending occur because consumers lack real-time visibility into pantry stocks, expiration cycles, and recipe suggestions tailored to ingredients on hand.',
         built: 'Built an initial full-stack web application with the MERN stack (MongoDB, Express, React, Node.js), followed by a native Android rebuild in Java using Firebase Auth, Cloud Firestore, and Material Design 3—featuring inventory tracking, shopping lists, expense management, and AI-powered recipe suggestions. Currently writing an IEEE-format research paper on Grocify (in progress).',
         stack: ['Java', 'Android Studio', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Cloud Firestore', 'Material 3'],
-        image: 'assets/projects/grocify.png',
         imageAlt: 'Grocify smart inventory management platform',
         links: [
           { id: 'playstore-grocify-link', href: PLAY_STORE_GROCIFY_URL, label: 'Get it on Google Play', icon: 'play', primary: true },
@@ -79,7 +78,6 @@
         problem: 'Computer science students and aspiring developers needed a streamlined, interactive mobile application to test programming proficiency across multiple languages with intelligent tutoring.',
         built: 'Engineered a native Android application covering 10 programming languages. Implemented Firebase Authentication, Cloud Firestore real-time persistence, flashcard revision mode, and an AI conversational chatbot powered by Dialogflow, following clean MVVM architecture and Material Design 3 guidelines.',
         stack: ['Java', 'Android Studio', 'Firebase Auth', 'Cloud Firestore', 'Dialogflow', 'MVVM', 'Material 3'],
-        image: 'assets/projects/quizzai.png',
         imageAlt: 'QuizzAI Android application',
         links: [
           { id: 'repo-quizzai-link', href: REPO_QUIZZAI, label: 'View QuizzAI Source', icon: 'github' }
@@ -100,7 +98,6 @@
         problem: 'Users need an unencumbered, lightweight note-taking experience with instant cloud synchronization and zero visual clutter.',
         built: 'Created a Google Keep-inspired Android notes and checklists utility in Java. Integrates Google Sign-In with Firebase Authentication, real-time Cloud Firestore synchronization, fast text searching, and flexible color-categorized tags.',
         stack: ['Java', 'Android Studio', 'Firebase Auth', 'Google Sign-In', 'Cloud Firestore', 'Material 3'],
-        image: 'assets/projects/taskflow.png',
         imageAlt: 'TaskFlow Android productivity application',
         links: [
           { id: 'repo-taskflow-link', href: REPO_TASKFLOW, label: 'View TaskFlow Source', icon: 'github' }
@@ -121,7 +118,6 @@
         problem: 'Lost articles across large college campuses (identification badges, notebooks, calculators) are scattered across informal groups, leaving recovery rates low and uncoordinated.',
         built: 'Built a centralized web portal providing structured item reporting, category filtering, campus location tagging (laboratories, auditoriums, library), and a status lifecycle for claimed belongings.',
         stack: ['HTML5', 'CSS3', 'JavaScript', 'REST APIs', 'Full-Stack'],
-        image: 'assets/projects/lost-found.png',
         imageAlt: 'Smart College Lost and Found web portal',
         links: [
           { id: 'live-lostfound-link', href: LOSTFOUND_LIVE_URL, label: 'Open live app', icon: 'external', primary: true },
@@ -881,6 +877,7 @@
         const contactForm = document.getElementById('contact-form');
         if (!contactForm) return;
         contactForm.action = FORM_ENDPOINT;
+        contactForm.noValidate = true; // the script shows its own field errors; without it the browser validates
 
         const nameInput = document.getElementById('form-name');
         const emailInput = document.getElementById('form-email');
@@ -982,7 +979,7 @@
 
           const currentAction = contactForm.getAttribute('action') || FORM_ENDPOINT;
 
-          // While the Formspree ID is still a placeholder, fall back to a prefilled mailto:
+          // While the form endpoint is still a placeholder, fall back to a prefilled mailto:
           if (isPlaceholderEndpoint(currentAction)) {
             const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`From: ${nameVal} (${emailVal})\n\n${messageVal}`)}`;
             setStatus('info', [

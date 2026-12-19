@@ -80,6 +80,30 @@
 .toast-notification { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
 .site-footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
 
+/* Under 116rem there is no free margin beside the content for the floating buttons, so they get
+   their own strip along the bottom (same glass as the header) and never sit on top of a card. */
+@media (max-width: 115.99rem) {
+  .fx-dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    padding: 0.5rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.5rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--border-hairline);
+    background-color: var(--bg-glass);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    backdrop-filter: saturate(160%) blur(16px);
+  }
+  /* Keyboard focus and in-page links stop above the strip */
+  html.js { scroll-padding-bottom: calc(var(--tap) + 1.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (max-width: 115.99rem) {
+    .fx-dock { background-color: var(--bg-drawer); }
+  }
+}
+
 /* Quick menu */
 .fx-palette {
   width: min(34rem, calc(100vw - 2rem));

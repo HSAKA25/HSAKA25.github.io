@@ -523,14 +523,17 @@ document.addEventListener('DOMContentLoaded', () => {
   jobRow.append(jobCount, jobCancel, jobGo);
   jobForm.append(jobLabel, jobText, jobRow);
 
-  // Shown only when questions really do leave the browser.
-  const privacy = make('p', 'ask-privacy', "Questions are sent to Google's Gemini API. Don't include personal details.");
-  privacy.hidden = !smartConfigured;
-  const modeLine = make('p', 'ask-mode', 'Basic mode: answers are worked out in your browser.');
-  modeLine.setAttribute('role', 'status');
-  modeLine.hidden = smartConfigured;
+  // Both notes exist only once a Worker URL is set: until then nothing leaves the browser.
+  const modeLine = smartConfigured ? make('p', 'ask-mode', 'Basic mode: answers are worked out in your browser.') : null;
+  if (modeLine) {
+    modeLine.setAttribute('role', 'status');
+    modeLine.hidden = true; // shown only when the Worker could not answer
+  }
 
-  panel.append(head, modeLine, log, chips, form, jobForm, privacy);
+  panel.append(head, ...(modeLine ? [modeLine] : []), log, chips, form, jobForm);
+  if (smartConfigured) {
+    panel.append(make('p', 'ask-privacy', "Questions are sent to Google's Gemini API. Don't include personal details."));
+  }
   document.body.appendChild(panel);
 
   const say = (who, reply) => {
@@ -613,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const replies = smart ? [smart]
         : (await Promise.all([mode === 'match' ? basicMatch(q) : answerFor(q), new Promise((r) => setTimeout(r, 350))]))[0];
       typing.remove();
-      modeLine.hidden = Boolean(smart);
+      if (modeLine) modeLine.hidden = Boolean(smart);
       history.push({ role: 'user', text: q }, { role: 'assistant', text: replies.map((r) => r.text).join(' ').slice(0, MAX_INPUT) });
       history.splice(0, history.length - 4);
       const bubbles = replies.map((reply) => say('bot', reply));
