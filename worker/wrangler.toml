@@ -1,0 +1,27 @@
+# No secrets belong in this file. Set the key with: wrangler secret put GEMINI_API_KEY
+name = "portfolio-ask"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Set to "true" only after enabling billing on your Gemini project.
+# While "false", visitors from the EEA, UK and Switzerland get Basic mode.
+PAID_TIER = "false"
+
+# Per-IP limit: 10 requests per 60 seconds (counted per Cloudflare location, approximate).
+[[ratelimits]]
+name = "PER_IP"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Strict daily caps (300 in total, 40 per IP), kept in a SQLite-backed Durable Object.
+[[durable_objects.bindings]]
+name = "DAILY_CAP"
+class_name = "DailyCap"
+
+[exports.DailyCap]
+type = "durable-object"
+storage = "sqlite"

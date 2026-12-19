@@ -10,13 +10,14 @@ on:
   schedule:
     - cron: "23 6 * * 1" # Mondays 06:23 UTC
   workflow_dispatch:
+  push: # runs only the secret scan, on every branch
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: portfolio-health
+  group: portfolio-health-${{ github.event_name == 'push' && github.ref || 'report' }}
   cancel-in-progress: false
 
 env:
@@ -25,8 +26,32 @@ env:
   ISSUE_LABEL: portfolio-health
 
 jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Fail if a Google API key is committed
+        run: |
+          # -l prints file names only, so a leaked key is never echoed into the log.
+          rc=0
+          files=$(git grep -alE 'AIza[0-9A-Za-z_-]{35}') || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::A Google API key pattern was found. Revoke that key now, then remove it. Files: $(echo "$files" | tr '\n' ' ')"
+            exit 1
+          elif [ "$rc" -ne 1 ]; then
+            echo "::error::The secret scan could not run (git grep exit $rc)."
+            exit 1
+          fi
+          echo "No Google API key pattern found."
+
   health:
     name: Health checks
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

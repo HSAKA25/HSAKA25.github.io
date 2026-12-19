@@ -53,6 +53,11 @@
   cursor: pointer;
 }
 
+.ask-mode,
+.ask-privacy { margin: 0; padding: 0.375rem 1rem; font-size: var(--fs-2xs); color: var(--text-secondary); }
+.ask-mode { border-bottom: 1px solid var(--border-hairline); }
+.ask-mode[hidden], .ask-privacy[hidden] { display: none; }
+
 .ask-log {
   flex: 1;
   overflow-y: auto;
@@ -94,9 +99,47 @@
 }
 
 .ask-link { margin: 0.5rem 0.375rem 0 0; }
+.ask-url { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); }
 .ask-link:hover, .ask-chips button:hover { background-color: var(--accent-subtle); }
 
-.ask-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0 0.875rem 0.625rem; }
+/* One scrolling row, so 44px chips don't crowd the conversation on small screens */
+.ask-chips { display: flex; flex-shrink: 0; overflow-x: auto; gap: 0.375rem; padding: 0.25rem 0.875rem 0.625rem; }
+.ask-chips button { flex-shrink: 0; }
+.ask-chips[hidden], .ask-form[hidden], .ask-job[hidden] { display: none; }
+
+/* 44px touch targets */
+.ask-link,
+.ask-chips button,
+.ask-form input,
+.ask-form button,
+.ask-go,
+.ask-cancel { min-height: var(--tap); }
+.ask-close { min-width: var(--tap); min-height: var(--tap); margin: -0.5rem -0.5rem 0 0; }
+
+.ask-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ask-typing span.ask-sr { animation: none; }
+
+/* Job description form */
+.ask-job { display: flex; flex-direction: column; gap: 0.375rem; padding: 0.625rem; border-top: 1px solid var(--border-hairline); }
+.ask-job label { font-size: var(--fs-xs); font-weight: 600; }
+.ask-job textarea {
+  width: 100%;
+  resize: vertical;
+  max-height: 30vh;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-bg);
+  color: inherit;
+  font: 1rem var(--font-sans);
+}
+.ask-job-row { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.ask-count { margin-right: auto; font-size: var(--fs-2xs); color: var(--text-secondary); }
+.ask-count.is-over { color: var(--danger-text); }
+.ask-go,
+.ask-cancel { padding: 0 1rem; border-radius: var(--radius-sm); font: 700 var(--fs-sm) var(--font-sans); cursor: pointer; }
+.ask-go { border: 0; background: var(--btn-primary-bg); color: var(--text-on-accent); }
+.ask-cancel { border: 1px solid var(--border-strong); background: none; color: var(--text-primary); }
 
 .ask-form { display: flex; gap: 0.5rem; padding: 0.625rem; border-top: 1px solid var(--border-hairline); }
 
@@ -119,6 +162,12 @@
   color: var(--text-on-accent);
   font: 700 var(--fs-sm) var(--font-sans);
   cursor: pointer;
+}
+
+/* Keep the floating buttons on one line on very narrow phones */
+.ask-open, .fx-menu-btn { white-space: nowrap; }
+@media (max-width: 420px) {
+  .fx-menu-btn kbd { display: none; }
 }
 
 @media print {

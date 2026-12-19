@@ -1,8 +1,16 @@
 /* ask.js — "Ask about Akash": a small assistant that answers from this page only.
-   A sentence-embedding model runs in the visitor's browser (no API key, no server) and matches each
-   question to the closest topic. Every fact in an answer is read from the page, so it cannot invent any.
+   Smart mode sends the question to a small proxy that asks Gemini, using data/portfolio-facts.json
+   (see worker/). Basic mode is the fallback: rules plus a sentence-embedding model in the visitor's
+   browser, where every fact is read from the page. No API key is ever in this file.
    Remove this file, ask.css and their two tags in index.html to undo it. */
 document.addEventListener('DOMContentLoaded', () => {
+  /* SMART MODE: after deploying the Worker (see worker/README.md), paste its URL here.
+     While it still contains YOUR-WORKER, the assistant stays in Basic mode and sends nothing anywhere. */
+  const ASK_PROXY_URL = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
+  const PROXY_TIMEOUT_MS = 8000;
+  const MAX_INPUT = 500; // the Worker rejects anything longer
+  const smartConfigured = /^https?:\/\//.test(ASK_PROXY_URL) && !ASK_PROXY_URL.includes('YOUR-WORKER');
+
   const MODEL_LIBRARY = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
   const MODEL_NAME = 'Xenova/all-MiniLM-L6-v2';
   const MIN_SCORE = 0.45; // below this the question is treated as not covered by the page
@@ -153,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       examples: ['goodbye'],
       answer: () => ({ text: 'Thanks for visiting. Have a good day!', links: [resume, message] }) },
     bot: { early: true,
-      keys: /\b(are you (a |an )?(bot|robot|ai|human|real)|who are you|what can you (do|answer)|^help\b)/i,
+      keys: /\b(are you (a |an )?(bot|chatbot|ai|human|real)|who are you|what can you (do|answer)|^help\b)/i,
       examples: ['are you a real person', 'what can you do', 'what can I ask you'],
       answer: () => ({ text: 'I\'m a small AI assistant running in your browser, not Akash. I match your question to what\'s on this portfolio. You can ask about:', items: ['Projects and what they are built with', 'Skills and experience', 'Education, certifications and research', 'Availability, contact details and resume'], follow: ['What has Akash built?', 'Why hire Akash?'] }) },
     personal: { early: true,
@@ -161,6 +169,18 @@ document.addEventListener('DOMContentLoaded', () => {
       examples: ['what salary do you expect', 'how old are you', 'what is your phone number'],
       answer: () => ({ text: `That isn't on this portfolio, so it's best to ask Akash directly at ${email}.`, links: [message] }) },
 
+    research: { early: true,
+      keys: /\b(research|paper|publication|journal|conference)\b|\bieee\b(?!\s*code)/i,
+      examples: ['have you written a research paper', 'any publications', 'academic research'],
+      answer: () => ({ text: 'Akash is writing an IEEE-format research paper on Grocify. It is in progress.', follow: ['Tell me about Grocify'] }) },
+    numbers: { early: true,
+      keys: /\b(downloads|installs|how many (users|people)|user (count|base)|ratings?|cgpa|gpa|percentage|marks)\b/i,
+      examples: ['how many people use your app', 'what are your grades'],
+      answer: () => ({ text: `That isn't listed on my portfolio. You can ask Akash at ${email}.`, links: [message] }) },
+    role: { early: true,
+      keys: /\b(team ?lead(er)?|lead(ing)? the team|led\b|(your|his|her|their|akash'?s) role)\b/i,
+      examples: ['what was your role in the hackathon team', 'did you lead the team'],
+      answer: () => ({ text: `Akash was a ${fact('Recognition')}. The individual role in the team isn't listed on my portfolio. You can ask at ${email}.`, links: [message] }) },
     chitchat: { early: true,
       keys: /^\W*(yes|yeah|yep|no|nope|sure|hmm+|okay then|maybe)\W*$/i,
       examples: ['yes', 'no', 'hmm'],
@@ -226,9 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
     certifications: { keys: /\b(certif|courses?|credential)/i,
       examples: ['what certifications do you have', 'which courses have you completed', 'any certificates'],
       answer: () => ({ text: `There are ${certs().length} certifications:`, items: certs().map((c) => `${c.title} (${c.issuer})`), links: [show('certifications')] }) },
-    research: { keys: /\b(research|paper|ieee|publication)/i,
-      examples: ['have you written a research paper', 'any publications', 'academic research'],
-      answer: () => ({ text: `Research: ${fact('Research')}.`, follow: ['Tell me about Grocify'] }) },
     recognition: { keys: /\b(hackathon|sih|award|achievement|recognition|competition|won)\b/i,
       examples: ['any achievements or awards', 'did you take part in hackathons', 'what recognition has he received'],
       answer: () => ({ text: `Akash was recognised as ${fact('Recognition')}.`, links: [show('journey')] }) },
@@ -251,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const topics = Object.values(TOPICS);
 
   const unknown = () => ({
-    text: 'I couldn\'t find that on this portfolio, and I only answer from what\'s here. Try one of these, or ask Akash directly.',
+    text: `That isn't listed on my portfolio. You can ask Akash directly at ${email}.`,
     links: [message],
     follow: ['Who is Akash?', 'What has Akash built?', 'What are Akash\'s skills?']
   });
@@ -262,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new RegExp(`(^|[^a-z0-9+#])${safeWord}($|[^a-z0-9+#])`).test(text.toLowerCase());
   };
   // Common technologies, so the answer can say plainly when one is not listed.
-  const OTHER_TECH = ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Dart', 'C++', 'C#', 'PHP', 'Ruby', 'Rust', 'Golang', 'TypeScript', 'Angular', 'Vue', 'Next.js', 'Django', 'Flask', 'Spring', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'PostgreSQL', 'TensorFlow', 'PyTorch'];
+  const OTHER_TECH = ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Dart', 'C++', 'C#', 'PHP', 'Ruby', 'Rust', 'Golang', 'TypeScript', 'Angular', 'Vue', 'Next.js', 'Django', 'Flask', 'Spring', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'PostgreSQL', 'Jetpack Compose', 'Tableau', 'Power BI', 'GraphQL', 'Redux', 'Retrofit', 'Hilt', 'Jenkins', 'CodeQuest'];
 
   const technologyReply = (question) => {
     const other = OTHER_TECH.find((t) => mentions(question, t));
@@ -270,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const onPage = mentions(document.getElementById('main-content').textContent, other);
       return onPage
         ? { text: `${other} is mentioned on this page, but not in Akash's main skill list. Ask Akash about the level of experience.`, links: [message] }
-        : { text: `I don't see ${other} listed on this portfolio. The closest thing I can show you is the full skill list.`, links: [show('skills'), message], follow: ['What are Akash\'s skills?'] };
+        : { text: `${other} isn't listed on my portfolio. You can see the full skill list, or ask Akash at ${email}.`, links: [show('skills'), message], follow: ['What are Akash\'s skills?'] };
     }
 
     const known = new Set(['React', 'MVVM', 'JavaScript', 'HTML', 'CSS', 'SQL', 'C', 'Express']);
@@ -292,6 +309,84 @@ document.addEventListener('DOMContentLoaded', () => {
       links: [show('skills')],
       follow: used.slice(0, 2).map((n) => `Tell me about ${n}`)
     };
+  };
+
+  /* ---------- Job match, Basic mode: a plain keyword comparison ---------- */
+  const JOB_SKILLS = [
+    ['Java', /\bjava\b(?!\s*script)/i], ['Android', /\bandroid\b/i], ['MVVM', /\bmvvm\b/i], ['Firebase', /\b(firebase|firestore)\b/i],
+    ['React', /\breact(\.?js)?\b/i], ['Node.js', /\bnode(\.?js)?\b/i], ['Express', /\bexpress(\.?js)?\b/i], ['MongoDB', /\bmongo(db)?\b/i],
+    ['MERN', /\bmern\b/i], ['REST APIs', /\brest(ful)?\b|\bapis?\b/i], ['JavaScript', /\bjavascript\b/i], ['HTML', /\bhtml5?\b/i], ['CSS', /\bcss3?\b/i],
+    ['Python', /\bpython\b/i], ['SQL', /\b(my)?sql\b/i], ['Git', /\bgit(hub)?\b/i], ['Prompt engineering', /\bprompt\b/i], ['Dialogflow', /\b(dialogflow|chatbots?)\b/i],
+    ['Material Design', /\bmaterial design\b/i], ['NumPy', /\bnumpy\b/i], ['Pandas', /\bpandas\b/i], ['scikit-learn', /\bscikit/i]
+  ];
+
+  const basicMatch = (description) => {
+    const gaps = OTHER_TECH.filter((t) => mentions(description, t));
+    // "React Native" must not count as "React".
+    const text = description.replace(/react native/gi, ' ');
+    const matches = JOB_SKILLS.filter(([, pattern]) => pattern.test(text)).map(([name, pattern]) => {
+      const used = projects().filter((p) => pattern.test(`${p.stack.join(' ')} ${p.built}`)).map((p) => p.name);
+      return used.length ? `${name}: used in ${list(used)}` : `${name}: listed, no project shows it`;
+    });
+    const years = description.match(/\b(\d+)\s*\+?\s*(years?|yrs?)\b/i);
+    if (years) gaps.push(`${years[0]} of experience (the portfolio shows a student with no years of full-time work listed)`);
+    if (!matches.length && !gaps.length) {
+      return [{ text: 'I couldn\'t pick out skills I can compare. Paste the line that lists the required skills, or send Akash the description.', links: [message] }];
+    }
+    return [
+      { text: matches.length ? 'Matches:' : 'Matches: none of the listed skills were found.', items: matches },
+      { text: gaps.length ? 'Gaps (not listed on the portfolio):' : 'Gaps: none spotted by this keyword check. It can miss requirements, so please compare the full description.', items: gaps, links: [resume, message] }
+    ];
+  };
+
+  /* ---------- Smart mode ---------- */
+  const history = []; // the last few messages, sent so follow-up questions make sense
+
+  const askSmart = async (question, mode) => {
+    if (!smartConfigured || navigator.onLine === false) return null;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), PROXY_TIMEOUT_MS);
+    try {
+      const response = await fetch(ASK_PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, history: history.slice(-4), mode }),
+        signal: controller.signal
+      });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return data && typeof data.answer === 'string' && data.answer.trim() ? { text: data.answer.trim(), linkify: true } : null;
+    } catch (err) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  // Only links to places this portfolio itself points to are made clickable.
+  const trustedLink = (value) => {
+    if (value.toLowerCase() === `mailto:${email}`.toLowerCase() || value === email) return `mailto:${email}`;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || url.username) return null;
+      const known = all('a[href^="https://"]').map((a) => new URL(a.href));
+      const ok = url.hostname === 'hsaka25.github.io' || known.some((k) => k.hostname === url.hostname && k.pathname.replace(/\/$/, '') === url.pathname.replace(/\/$/, ''));
+      return ok ? url.href : null;
+    } catch (err) {
+      return null;
+    }
+  };
+
+  // Plain text nodes and links built with textContent; markup in an answer is shown, never run.
+  const fill = (el, text) => {
+    text.split(/(https:\/\/[^\s<>()"']+[^\s<>()"'.,;:!?]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g).forEach((piece) => {
+      const href = piece && /^(https:|[\w.+-]+@)/.test(piece) ? trustedLink(piece) : null;
+      if (!href) { el.appendChild(document.createTextNode(piece)); return; }
+      const a = make('a', 'ask-url', piece);
+      a.href = href;
+      if (!href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      el.appendChild(a);
+    });
   };
 
   /* ---------- The model ---------- */
@@ -347,6 +442,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const byKeyword = topics.find((t) => t.keys.test(question));
     // While the model is still downloading, answer obvious questions straight away.
     if (!modelReady && byKeyword) return byKeyword.answer();
+    // In smart mode this is only a fallback, so don't make the visitor wait for a download.
+    if (!modelReady && smartConfigured) { loadModel().catch(() => {}); return unknown(); }
     try {
       const match = await loadModel();
       // Clear wording wins; the model handles everything phrased another way.
@@ -383,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const head = make('div', 'ask-head');
   const title = make('div');
-  const status = make('small', 'ask-status', 'Answers come from this portfolio. Your question stays in your browser.');
+  const status = make('small', 'ask-status', 'Answers come from this portfolio.');
   title.append(make('h2', '', 'Ask about Akash'), status);
   const closeBtn = make('button', 'ask-close', '×');
   closeBtn.type = 'button';
@@ -391,25 +488,57 @@ document.addEventListener('DOMContentLoaded', () => {
   head.append(title, closeBtn);
 
   const log = make('div', 'ask-log');
+  log.setAttribute('role', 'log');
   log.setAttribute('aria-live', 'polite');
+  log.setAttribute('aria-label', 'Conversation');
+  log.tabIndex = 0; // lets keyboard users scroll the conversation
 
   const chips = make('div', 'ask-chips');
   const form = make('form', 'ask-form');
   const input = make('input');
   input.type = 'text';
-  input.maxLength = 200;
+  input.maxLength = MAX_INPUT;
   input.placeholder = 'Ask a question…';
   input.setAttribute('aria-label', 'Your question');
   const sendBtn = make('button', '', 'Ask');
   sendBtn.type = 'submit';
   form.append(input, sendBtn);
 
-  panel.append(head, log, chips, form);
+  // "Match me to a job": a second form that takes a pasted job description.
+  const jobForm = make('form', 'ask-job');
+  jobForm.hidden = true;
+  jobForm.noValidate = true;
+  const jobLabel = make('label', '', 'Paste the key requirements of the job');
+  jobLabel.htmlFor = 'ask-job-text';
+  const jobText = make('textarea');
+  jobText.id = 'ask-job-text';
+  jobText.rows = 4;
+  const jobCount = make('small', 'ask-count', `0 / ${MAX_INPUT}`);
+  jobCount.setAttribute('aria-live', 'polite');
+  const jobGo = make('button', 'ask-go', 'Check fit');
+  jobGo.type = 'submit';
+  const jobCancel = make('button', 'ask-cancel', 'Cancel');
+  jobCancel.type = 'button';
+  const jobRow = make('div', 'ask-job-row');
+  jobRow.append(jobCount, jobCancel, jobGo);
+  jobForm.append(jobLabel, jobText, jobRow);
+
+  // Shown only when questions really do leave the browser.
+  const privacy = make('p', 'ask-privacy', "Questions are sent to Google's Gemini API. Don't include personal details.");
+  privacy.hidden = !smartConfigured;
+  const modeLine = make('p', 'ask-mode', 'Basic mode: answers are worked out in your browser.');
+  modeLine.setAttribute('role', 'status');
+  modeLine.hidden = smartConfigured;
+
+  panel.append(head, modeLine, log, chips, form, jobForm, privacy);
   document.body.appendChild(panel);
 
   const say = (who, reply) => {
     const bubble = make('div', `ask-msg ask-${who}`);
-    bubble.appendChild(make('p', '', reply.text));
+    const text = make('p');
+    if (reply.linkify) fill(text, reply.text);
+    else text.textContent = reply.text;
+    bubble.appendChild(text);
     if (reply.items && reply.items.length) {
       const ul = make('ul');
       reply.items.forEach((item) => ul.appendChild(make('li', '', item)));
@@ -433,28 +562,63 @@ document.addEventListener('DOMContentLoaded', () => {
       chip.addEventListener('click', () => ask(q));
       chips.appendChild(chip);
     });
+    const job = make('button', 'ask-job-chip', 'Match me to a job');
+    job.type = 'button';
+    job.addEventListener('click', () => jobMode(true));
+    chips.prepend(job);
+    chips.scrollLeft = 0;
   };
+
+  const jobMode = (on) => {
+    jobForm.hidden = !on;
+    form.hidden = on;
+    chips.hidden = on;
+    (on ? jobText : input).focus();
+  };
+  jobCancel.addEventListener('click', () => jobMode(false));
+  jobText.addEventListener('input', () => {
+    const over = jobText.value.length > MAX_INPUT;
+    jobCount.textContent = `${jobText.value.length} / ${MAX_INPUT}${over ? ' - please shorten it' : ''}`;
+    jobCount.classList.toggle('is-over', over);
+  });
+  jobForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = jobText.value.trim();
+    if (value.length < 20 || value.length > MAX_INPUT) {
+      jobCount.textContent = value.length < 20 ? 'Add a little more of the description.' : `${value.length} / ${MAX_INPUT} - please shorten it`;
+      jobText.focus();
+      return;
+    }
+    jobText.value = '';
+    jobCount.textContent = `0 / ${MAX_INPUT}`;
+    jobMode(false);
+    ask(value, 'match');
+  });
   const STARTERS = ['What has Akash built?', 'Why hire Akash?', 'Open to internships?', 'How do I contact Akash?'];
   suggest(STARTERS);
 
   let busy = false;
-  async function ask(question) {
-    const q = question.trim();
+  async function ask(question, mode = 'ask') {
+    const q = question.trim().slice(0, MAX_INPUT);
     if (!q || busy) return;
     busy = true;
     say('user', { text: q });
     const typing = make('div', 'ask-msg ask-bot ask-typing');
-    typing.setAttribute('aria-label', 'Typing');
-    typing.append(make('span'), make('span'), make('span'));
+    typing.append(make('span'), make('span'), make('span'), make('span', 'ask-sr', 'Writing a reply'));
     log.appendChild(typing);
     log.scrollTop = log.scrollHeight;
     try {
-      // A short pause so the reply doesn't snap in before the question is read.
-      const [replies] = await Promise.all([answerFor(q), new Promise((r) => setTimeout(r, 350))]);
+      const smart = await askSmart(q, mode);
+      // Basic mode: a short pause so the reply doesn't snap in before the question is read.
+      const replies = smart ? [smart]
+        : (await Promise.all([mode === 'match' ? basicMatch(q) : answerFor(q), new Promise((r) => setTimeout(r, 350))]))[0];
       typing.remove();
+      modeLine.hidden = Boolean(smart);
+      history.push({ role: 'user', text: q }, { role: 'assistant', text: replies.map((r) => r.text).join(' ').slice(0, MAX_INPUT) });
+      history.splice(0, history.length - 4);
       const bubbles = replies.map((reply) => say('bot', reply));
       const follow = replies.flatMap((r) => r.follow || []).filter((f) => f !== q);
-      suggest(follow.length ? follow.slice(0, 3) : STARTERS.filter((s) => s !== q).slice(0, 3));
+      suggest(follow.length ? follow.slice(0, 3) : STARTERS.filter((x) => x !== q).slice(0, 3));
       // Start reading at the top of the new answer.
       log.scrollTop = bubbles[0].offsetTop - log.offsetTop - 8;
     } finally {
@@ -474,11 +638,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!log.childElementCount) say('bot', { text: 'Hi! I can tell you about Akash\'s projects, skills and education, or help you get in touch. What would you like to know?' });
     input.focus();
     // Download the model only once someone opens the panel, and not on data-saver connections.
-    if (!(navigator.connection && navigator.connection.saveData) && !modelPromise) {
+    if (!smartConfigured && !(navigator.connection && navigator.connection.saveData) && !modelPromise) {
       status.textContent = 'Loading the AI model (first visit only)…';
       loadModel()
-        .then(() => { status.textContent = 'AI ready. Runs in your browser; answers come from this portfolio.'; })
-        .catch(() => { status.textContent = 'AI model unavailable. Using simple keyword answers.'; });
+        .then(() => { status.textContent = 'Ready. Answers come from this portfolio.'; })
+        .catch(() => { status.textContent = 'Using simple keyword answers.'; });
     }
   };
 

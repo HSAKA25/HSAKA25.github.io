@@ -1,0 +1,175 @@
+{
+  "about_this_file": "Single source of truth for the smart assistant. Entries with verified set to false are removed before the assistant sees the data. This file is public once deployed.",
+  "updated": "2026-12-19",
+
+  "profile": {
+    "verified": true,
+    "name": "Akash Singh",
+    "headline": "Android and full-stack (MERN) developer",
+    "summary": "Builds Android applications with Java and MVVM, and full-stack web platforms with the MERN stack. Actively sharpening prompt engineering as an added skill."
+  },
+
+  "status": {
+    "verified": true,
+    "now": "Pursuing MCA",
+    "open_to": "Internships and SDE roles in Android and full-stack development",
+    "start_date": { "verified": false, "value": null },
+    "location_preference": { "verified": false, "value": null },
+    "remote_or_relocation": { "verified": false, "value": null }
+  },
+
+  "contact": {
+    "verified": true,
+    "email": "as524610@gmail.com",
+    "github": "https://github.com/HSAKA25",
+    "linkedin": "https://www.linkedin.com/in/akash-singh-b32bb42b8/",
+    "portfolio": "https://hsaka25.github.io/",
+    "resume": "https://hsaka25.github.io/assets/resume.pdf",
+    "contact_form": "https://hsaka25.github.io/#contact"
+  },
+
+  "education": [
+    {
+      "verified": true,
+      "degree": "MCA (Master of Computer Applications)",
+      "institution": "CHRIST (Deemed to be University), Delhi NCR campus",
+      "status": "pursuing",
+      "years": { "verified": false, "value": null }
+    },
+    {
+      "verified": true,
+      "degree": "BCA in Data Science and AI",
+      "institution": "Shri Ramswaroop Memorial University (SRMU), Lucknow",
+      "status": "completed",
+      "years": "2023 to 2026"
+    }
+  ],
+
+  "experience": [
+    {
+      "verified": true,
+      "organisation": "NIELIT (National Institute of Electronics and Information Technology)",
+      "programme": "Mobile App Development using Android",
+      "date": "Jun 2025",
+      "credential": "https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf",
+      "type": { "verified": false, "value": "The site says internship; the README says certified training" }
+    }
+  ],
+
+  "skills": {
+    "verified": true,
+    "level_meaning": "Levels describe the evidence on the portfolio. They are not proficiency ratings.",
+    "used_in_projects": [
+      { "name": "Java", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
+      { "name": "Android Studio", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
+      { "name": "Material Design 3", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
+      { "name": "Firebase (Authentication and Cloud Firestore)", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
+      { "name": "MVVM architecture", "projects": ["QuizzAI"] },
+      { "name": "Dialogflow and conversational chatbots", "projects": ["QuizzAI"] },
+      { "name": "React.js", "projects": ["Grocify"] },
+      { "name": "Node.js", "projects": ["Grocify"] },
+      { "name": "Express.js", "projects": ["Grocify"] },
+      { "name": "MongoDB", "projects": ["Grocify"] },
+      { "name": "JavaScript", "projects": ["Smart College Lost and Found"] },
+      { "name": "HTML5 and CSS3", "projects": ["Smart College Lost and Found"] },
+      { "name": "REST APIs", "projects": ["Smart College Lost and Found"] },
+      { "name": "Python", "projects": ["AdaptiGrid"] }
+    ],
+    "covered_by_certificates": ["Python", "JavaScript", "Artificial intelligence and data science", "Data analysis", "Data visualization", "Networking and security", "IBM Cognos Analytics reporting"],
+    "also_listed": ["SQL", "MySQL", "C", "NumPy", "Pandas", "scikit-learn", "Dialogflow Webhooks", "Google Play Console", "Git", "GitHub", "Google Colab", "Netlify", "GitHub Pages"],
+    "currently_learning": ["Prompt engineering", "Data structures and algorithms in Java and Python", "Modular full-stack web and mobile apps", "Clean architecture and software design"],
+    "readme_only": { "verified": false, "value": ["Matplotlib", "Seaborn"] }
+  },
+
+  "projects": [
+    {
+      "verified": true,
+      "name": "Grocify",
+      "type": "Full-stack web app, then a native Android rebuild",
+      "what_it_does": "Inventory tracking, shopping lists, expense management and AI-powered recipe suggestions, to reduce household food waste and overspending",
+      "my_role": "Built the MERN web app, rebuilt it natively in Java for Android and published it on Google Play",
+      "stack": ["Java", "Android Studio", "Material Design 3", "Firebase Auth", "Cloud Firestore", "MongoDB", "Express.js", "React.js", "Node.js"],
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.hsakacompany.grocify",
+        "source": "https://github.com/HSAKA25/Grocify"
+      },
+      "users_or_downloads": { "verified": false, "value": null }
+    },
+    {
+      "verified": true,
+      "name": "QuizzAI",
+      "type": "Native Android app",
+      "what_it_does": "Quiz app covering 10 programming languages, with flashcard revision and an AI chatbot",
+      "my_role": "Built it",
+      "stack": ["Java", "Android Studio", "Firebase Auth", "Cloud Firestore", "Dialogflow", "MVVM", "Material Design 3"],
+      "links": { "source": "https://github.com/HSAKA25/QuizzAI" },
+      "team_or_solo": { "verified": false, "value": null }
+    },
+    {
+      "verified": true,
+      "name": "TaskFlow",
+      "type": "Android app",
+      "what_it_does": "Notes and checklists inspired by Google Keep, with cloud sync, search and colour tags",
+      "my_role": "Built it",
+      "stack": ["Java", "Android Studio", "Firebase Auth", "Google Sign-In", "Cloud Firestore", "Material Design 3"],
+      "links": { "source": "https://github.com/HSAKA25/TaskFlow" }
+    },
+    {
+      "verified": true,
+      "name": "Smart College Lost and Found",
+      "type": "Full-stack web portal",
+      "what_it_does": "Reporting and claiming lost items on campus, with category filtering, location tagging and a claim status",
+      "my_role": "Built it",
+      "stack": ["HTML5", "CSS3", "JavaScript", "REST APIs"],
+      "links": {
+        "live_app": "https://hsaka25.github.io/smart-college-lost-and-found-portal/",
+        "source": "https://github.com/HSAKA25/Lost-and-Found-Portal"
+      },
+      "backend_details": { "verified": false, "value": null }
+    },
+    {
+      "verified": true,
+      "name": "AdaptiGrid",
+      "type": "Hackathon prototype written in Python",
+      "links": { "source": "https://github.com/HSAKA25/AdaptiGrid" },
+      "what_it_does": { "verified": false, "value": null },
+      "my_role": { "verified": false, "value": null }
+    }
+  ],
+
+  "research": {
+    "verified": true,
+    "topic": "IEEE-format research paper on Grocify",
+    "stage": "in progress",
+    "title_coauthors_venue": { "verified": false, "value": null }
+  },
+
+  "recognition": [
+    {
+      "verified": true,
+      "event": "Smart India Hackathon 2025",
+      "result": "Grand Finalist",
+      "team": "Team UnderCover Coders",
+      "my_role": { "verified": false, "value": null }
+    }
+  ],
+
+  "certifications": [
+    { "verified": true, "title": "Mobile App Development using Android", "issuer": "NIELIT", "date": "Jun 2025", "link": "https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf" },
+    { "verified": true, "title": "JavaScript By Example", "issuer": "Infosys Springboard", "date": "Jul 2026" },
+    { "verified": true, "title": "IBM MTA: Introduction to Programming Using Python", "issuer": "IBM", "date": "Sep 2025", "link": "https://courses.srmcem.skillsnetwork.site/certificates/2aedd2113adc46e799c9b61d1a0e3739" },
+    { "verified": true, "title": "Artificial Intelligence Analyst", "issuer": "IBM", "date": "Sep 2025", "link": "https://courses.srmcem.skillsnetwork.site/certificates/df5f239c79ff4dafaedaff2864bdc2a2" },
+    { "verified": true, "title": "Data Science and Artificial Intelligence (DS & AI)", "issuer": "IBM", "date": "Sep 2025", "link": "https://srmcem.skillsnetwork.site/certificates/cdfee5f0-376f-4f55-86c9-d197b1df384e" },
+    { "verified": true, "title": "Data Analysis Using Python", "issuer": "IBM", "date": "Sep 2025", "link": "https://courses.srmcem.skillsnetwork.site/certificates/33f076e05a6c43299491c8d03eff6f09" },
+    { "verified": true, "title": "Data Visualization", "issuer": "IBM", "date": "Sep 2025", "link": "https://courses.srmcem.skillsnetwork.site/certificates/84380cd117e54c0f8bba1b9f4af7df77" },
+    { "verified": true, "title": "Scientific Computing with Python", "issuer": "freeCodeCamp", "date": "Jun 2025", "link": "https://www.freecodecamp.org/certification/fcc79d22125-bf5a-4aa9-9f04-4f4987e04fdd/scientific-computing-with-python-v7" },
+    { "verified": true, "title": "Networking and Security Professional", "issuer": "L&T EduTech", "date": "Apr 2025" },
+    { "verified": true, "title": "IBM Cognos Analytics V11.1.x Reporting Essentials", "issuer": "IBM", "date": "May 2024", "link": "https://www.credly.com/badges/ae6f9d7e-b5fc-449c-8d1d-b66e3730370e/print" }
+  ],
+
+  "ebooks": [
+    { "verified": true, "title": "Computer Organization and Architecture", "about": "Interactive e-book with flashcards, a practice quiz, search, bookmarks and a study dashboard", "link": "https://akash-cod-project.netlify.app/" },
+    { "verified": true, "title": "Introductory Notes on Sets", "about": "Interactive e-book with flashcards", "link": "https://stately-malasada-53a019.netlify.app/" },
+    { "verified": true, "title": "DevOps Model (Software Engineering)", "link": "https://hsaka25.github.io/DevOps-E-Book/", "about": { "verified": false, "value": "Marked 'please confirm' in index.html" } }
+  ]
+}
