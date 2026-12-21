@@ -1,6 +1,6 @@
 # Akash Singh | Personal Portfolio
 
-**Live site:** [https://hsaka25.github.io/](https://hsaka25.github.io/)
+**Live site:** [https://akash-portfolio.vercel.app](https://akash-portfolio.vercel.app)
 
 I'm **Akash Singh**, currently pursuing a **Master of Computer Applications (MCA) at CHRIST (Deemed to be University), Delhi NCR**, with a background in Computer Applications, Data Science, and Artificial Intelligence. This repository is the source of my portfolio website: my skills, projects, academic journey and achievements.
 
@@ -19,7 +19,7 @@ I'm **Akash Singh**, currently pursuing a **Master of Computer Applications (MCA
 - [Transformers.js](https://github.com/huggingface/transformers.js) with the `Xenova/all-MiniLM-L6-v2` model, for the assistant
 - [FormSubmit](https://formsubmit.co/) for the contact form
 - Google Fonts (Plus Jakarta Sans, JetBrains Mono)
-- GitHub Pages for hosting, GitHub Actions for health checks
+- Vercel for hosting, GitHub Actions for health checks
 
 ## Project structure
 
@@ -94,7 +94,7 @@ The contact form sends messages through FormSubmit, and the contact email addres
 
 ## Deployment
 
-GitHub Pages publishes the `main` branch. The repository must be named `HSAKA25.github.io` for the site to be served at `https://hsaka25.github.io/`.
+The site is hosted on Vercel. Every push to the `main` branch on GitHub is deployed automatically, and pushes to other branches get their own preview link. The project is plain static files, so there is no build command and the root directory is `./`.
 
 The **Portfolio health** workflow runs after each deployment, weekly and on demand. It checks required files, placeholders, wording, key links, the sitemap date, broken links and Lighthouse scores, and reports into one GitHub issue.
 
@@ -105,6 +105,7 @@ The **Portfolio health** workflow runs after each deployment, weekly and on dema
 3. Add a question for anything new to `eval/assistant-questions.json`, then run the tests.
 4. Update `lastmod` in `sitemap.xml`.
 5. To update the resume, replace `assets/resume.pdf` and keep the same file name.
+6. Commit and push to `main`; Vercel publishes the change.
 
 ---
 
@@ -123,7 +124,7 @@ The **Portfolio health** workflow runs after each deployment, weekly and on dema
 - **Databases:** MySQL, MongoDB, Firebase
 - **Data Science:** NumPy, Pandas, Matplotlib, Seaborn, scikit-learn
 - **Android Development:** Android Studio, Firebase, MVVM
-- **Tools and Platforms:** Git, GitHub, Google Colab, Netlify, GitHub Pages
+- **Tools and Platforms:** Git, GitHub, Google Colab, Netlify, Vercel, GitHub Pages
 
 ## Featured Projects
 
@@ -162,7 +163,7 @@ A web-based project designed to help users report and find lost items within a c
 ## Contact
 
 - **GitHub:** [@HSAKA25](https://github.com/HSAKA25)
-- **Portfolio:** [hsaka25.github.io](https://hsaka25.github.io/)
+- **Portfolio:** [https://akash-portfolio.vercel.app](https://akash-portfolio.vercel.app)
 - **LinkedIn:** [akash-singh-b32bb42b8](https://www.linkedin.com/in/akash-singh-b32bb42b8/)
 
 ---
