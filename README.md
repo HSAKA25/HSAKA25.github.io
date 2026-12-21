@@ -1,7 +1,6 @@
 # Akash Singh | Personal Portfolio
 
-**Live site:** [https://akash-portfolio.vercel.app](https://akash-portfolio.vercel.app)
-
+**Live site:** https://akash-portfolio-hsaka.vercel.app/
 I'm **Akash Singh**, currently pursuing a **Master of Computer Applications (MCA) at CHRIST (Deemed to be University), Delhi NCR**, with a background in Computer Applications, Data Science, and Artificial Intelligence. This repository is the source of my portfolio website: my skills, projects, academic journey and achievements.
 
 ## Features
