@@ -1,6 +1,7 @@
 # Akash Singh | Personal Portfolio
 
-**Live site:** https://akash-portfolio-hsaka.vercel.app/
+**Live site:** [https://akash-portfolio-hsaka.vercel.app/](https://akash-portfolio-hsaka.vercel.app/)
+
 I'm **Akash Singh**, currently pursuing a **Master of Computer Applications (MCA) at CHRIST (Deemed to be University), Delhi NCR**, with a background in Computer Applications, Data Science, and Artificial Intelligence. This repository is the source of my portfolio website: my skills, projects, academic journey and achievements.
 
 ## Features
@@ -162,7 +163,7 @@ A web-based project designed to help users report and find lost items within a c
 ## Contact
 
 - **GitHub:** [@HSAKA25](https://github.com/HSAKA25)
-- **Portfolio:** [https://akash-portfolio.vercel.app](https://akash-portfolio.vercel.app)
+- **Portfolio:** [https://akash-portfolio-hsaka.vercel.app/](https://akash-portfolio-hsaka.vercel.app/)
 - **LinkedIn:** [akash-singh-b32bb42b8](https://www.linkedin.com/in/akash-singh-b32bb42b8/)
 
 ---
