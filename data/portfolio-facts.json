@@ -1,6 +1,6 @@
 {
   "about_this_file": "Single source of truth for the smart assistant. Entries with verified set to false are removed before the assistant sees the data. This file is public once deployed.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
 
   "profile": {
     "verified": true,
@@ -51,6 +51,7 @@
       "organisation": "NIELIT (National Institute of Electronics and Information Technology)",
       "programme": "Mobile App Development using Android",
       "date": "Jun 2025",
+      "listed_on_site_as": "internship",
       "credential": "https://regn.nielitvte.edu.in/user/student_uploaded_docs/Certificates/2025_24840_Cert_Akash_Singh_c32e57398a4a3d95cb29ce12ae30e18f.pdf",
       "type": { "verified": false, "value": "The site says internship; the README says certified training" }
     }
@@ -59,6 +60,7 @@
   "skills": {
     "verified": true,
     "level_meaning": "Levels describe the evidence on the portfolio. They are not proficiency ratings.",
+    "programming_languages": ["Java", "Python", "JavaScript", "C", "SQL"],
     "used_in_projects": [
       { "name": "Java", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
       { "name": "Android Studio", "projects": ["Grocify", "QuizzAI", "TaskFlow"] },
@@ -86,12 +88,13 @@
       "verified": true,
       "name": "Grocify",
       "type": "Full-stack web app, then a native Android rebuild",
+      "problem": "Household food waste and grocery overspending occur because consumers lack real-time visibility into pantry stocks, expiration cycles, and recipe suggestions tailored to ingredients on hand.",
       "what_it_does": "Inventory tracking, shopping lists, expense management and AI-powered recipe suggestions, to reduce household food waste and overspending",
       "my_role": "Built the MERN web app, rebuilt it natively in Java for Android and published it on Google Play",
       "stack": ["Java", "Android Studio", "Material Design 3", "Firebase Auth", "Cloud Firestore", "MongoDB", "Express.js", "React.js", "Node.js"],
       "links": {
         "google_play": "https://play.google.com/store/apps/details?id=com.hsakacompany.grocify",
-        "source": "https://github.com/HSAKA25/Grocify"
+        "source": { "verified": false, "value": "https://github.com/HSAKA25/Grocify" }
       },
       "users_or_downloads": { "verified": false, "value": null }
     },
@@ -99,6 +102,7 @@
       "verified": true,
       "name": "QuizzAI",
       "type": "Native Android app",
+      "problem": "Computer science students and aspiring developers needed a streamlined, interactive mobile application to test programming proficiency across multiple languages with intelligent tutoring.",
       "what_it_does": "Quiz app covering 10 programming languages, with flashcard revision and an AI chatbot",
       "my_role": "Built it",
       "stack": ["Java", "Android Studio", "Firebase Auth", "Cloud Firestore", "Dialogflow", "MVVM", "Material Design 3"],
@@ -109,15 +113,17 @@
       "verified": true,
       "name": "TaskFlow",
       "type": "Android app",
+      "problem": "Users need an unencumbered, lightweight note-taking experience with instant cloud synchronization and zero visual clutter.",
       "what_it_does": "Notes and checklists inspired by Google Keep, with cloud sync, search and colour tags",
       "my_role": "Built it",
       "stack": ["Java", "Android Studio", "Firebase Auth", "Google Sign-In", "Cloud Firestore", "Material Design 3"],
-      "links": { "source": "https://github.com/HSAKA25/TaskFlow" }
+      "links": { "source": { "verified": false, "value": "https://github.com/HSAKA25/TaskFlow" } }
     },
     {
       "verified": true,
       "name": "Smart College Lost and Found",
       "type": "Full-stack web portal",
+      "problem": "Lost articles across large college campuses (identification badges, notebooks, calculators) are scattered across informal groups, leaving recovery rates low and uncoordinated.",
       "what_it_does": "Reporting and claiming lost items on campus, with category filtering, location tagging and a claim status",
       "my_role": "Built it",
       "stack": ["HTML5", "CSS3", "JavaScript", "REST APIs"],
@@ -131,7 +137,7 @@
       "verified": true,
       "name": "AdaptiGrid",
       "type": "Hackathon prototype written in Python",
-      "links": { "source": "https://github.com/HSAKA25/AdaptiGrid" },
+      "links": { "source": { "verified": false, "value": "https://github.com/HSAKA25/AdaptiGrid" } },
       "what_it_does": { "verified": false, "value": null },
       "my_role": { "verified": false, "value": null }
     }

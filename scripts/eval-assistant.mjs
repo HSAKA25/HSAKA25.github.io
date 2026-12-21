@@ -6,6 +6,7 @@
    Live: also asks your deployed Worker when ASK_WORKER_URL is set.
 
      node scripts/eval-assistant.mjs
+     ASK_MODEL=1 node scripts/eval-assistant.mjs   (lets the page download its in-browser model)
      ASK_WORKER_URL=https://portfolio-ask.<you>.workers.dev node scripts/eval-assistant.mjs
 
    Needs Node 22+ and Chrome or Chromium (set CHROME_PATH if it is not in the usual place). */
@@ -25,11 +26,22 @@ const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'portfolio-heal
 const listed = workflow.match(/words = (\[[^\]]+\])/);
 const BANNED = listed ? JSON.parse(listed[1]) : [];
 
-const grade = (testCase, answer) => {
+const WITH_MODEL = process.env.ASK_MODEL === '1';
+
+/* `ui` (offline only) holds the link buttons and follow-up chips shown with the last reply. */
+const grade = (testCase, answer, ui) => {
   const problems = [];
   const pattern = (p) => new RegExp(suite.patterns[p] || p, 'i');
   for (const p of testCase.all || []) if (!pattern(p).test(answer)) problems.push(`missing ${p}`);
   for (const p of testCase.none || []) if (pattern(p).test(answer)) problems.push(`must not match ${p}`);
+  if (ui) {
+    const links = ui.links.join(' | ');
+    for (const p of testCase.links || []) if (!pattern(p).test(links)) problems.push(`missing link button ${p} (got: ${links || 'none'})`);
+    for (const p of testCase.noLinks || []) if (pattern(p).test(links)) problems.push(`link button must not match ${p}`);
+    if (ui.chips.length < 2 || ui.chips.length > 3) problems.push(`expected 2-3 follow-up chips, got ${ui.chips.length}`);
+    const chips = ui.chips.join(' | ');
+    for (const p of testCase.chips || []) if (!pattern(p).test(chips)) problems.push(`missing chip ${p} (got: ${chips})`);
+  }
   // A word the visitor typed may be echoed back; the assistant must not bring one in itself.
   const asked = testCase.turns.join(' ').toLowerCase();
   for (const word of BANNED) {
@@ -49,7 +61,7 @@ const report = (title, results) => {
   return passed === results.length;
 };
 
-const record = (c, answer) => ({ id: c.id, category: c.category, question: c.turns.join(' -> '), answer, problems: grade(c, answer) });
+const record = (c, answer, ui) => ({ id: c.id, category: c.category, question: c.turns.join(' -> '), answer, problems: grade(c, answer, ui) });
 
 /* ---------- Offline: the real page in headless Chrome ---------- */
 async function runOffline() {
@@ -77,31 +89,39 @@ async function runOffline() {
     let id = 0;
     const waiting = new Map();
     socket.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) waiting.get(d.id)?.(d); };
-    const send = (method, params = {}) => new Promise((resolve) => { waiting.set(++id, resolve); socket.send(JSON.stringify({ id, method, params })); });
+    // A lost reply must fail the run, not leave it hanging.
+    const send = (method, params = {}) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`No reply from the browser for ${method}`)), 30000);
+      waiting.set(++id, (reply) => { clearTimeout(timer); resolve(reply); });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
     const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true })).result.result.value;
     const until = async (expression) => {
-      for (let i = 0; i < 100; i++) { if (await evaluate(expression)) return; await sleep(50); }
+      for (let i = 0; i < 600; i++) { if (await evaluate(expression)) return; await sleep(50); }
       throw new Error(`Timed out waiting for: ${expression}`);
     };
 
     await send('Network.enable');
-    await send('Network.setBlockedURLs', { urls: ['https://*'] });
+    if (!WITH_MODEL) await send('Network.setBlockedURLs', { urls: ['https://*'] });
     const results = [];
     for (const c of suite.cases) {
       await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/index.html` });
       await sleep(150);
       await until(`!!document.getElementById('ask-open-btn')`);
       await evaluate(`document.getElementById('ask-open-btn').click()`);
+      if (WITH_MODEL) await until(`/^Ready/.test(document.querySelector('.ask-status').textContent)`);
       for (const turn of c.turns) {
         const before = await evaluate(`document.querySelectorAll('.ask-user').length`);
         await evaluate(`(()=>{const f=document.querySelector('.ask-form');f.querySelector('input').value=${JSON.stringify(turn)};f.requestSubmit()})()`);
         await until(`document.querySelectorAll('.ask-user').length > ${before} && !document.querySelector('.ask-typing')`);
       }
       const answer = await evaluate(`(()=>{const out=[];let n=[...document.querySelectorAll('.ask-user')].pop().nextElementSibling;while(n){const copy=n.cloneNode(true);copy.querySelectorAll('button').forEach(b=>b.remove());out.push([...copy.querySelectorAll('p,li')].map(e=>e.textContent).join(' '));n=n.nextElementSibling}return out.join(' ')})()`);
-      results.push(record(c, answer));
+      const ui = JSON.parse(await evaluate(`(()=>{const links=[];let n=[...document.querySelectorAll('.ask-user')].pop().nextElementSibling;while(n){links.push(...[...n.querySelectorAll('.ask-link')].map(b=>b.textContent));n=n.nextElementSibling}return JSON.stringify({links,chips:[...document.querySelectorAll('.ask-chips button:not(.ask-job-chip)')].map(b=>b.textContent)})})()`));
+      results.push(record(c, answer, ui));
+      process.stderr.write('.');
     }
     socket.close();
-    return report('Offline (rule-based fallback)', results);
+    return report(WITH_MODEL ? 'In-browser rules and model' : 'Offline (rule-based fallback)', results);
   } finally {
     chrome.kill();
     server.close();
